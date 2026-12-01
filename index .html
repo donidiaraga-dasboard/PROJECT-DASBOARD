@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Data</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5/papaparse.min.js"></script>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 2rem; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard Data</h1>
+  <canvas id="chart"></canvas>
+  <table id="tabel"></table>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQy4IL_7QQGpdz1B4XuOfts_Z7qO3G9wpdKCMo1Hhc_iYA2oq9awE3RxVEohxku5lM5MUOvT86JN3C-/pub?output=csv";
+
+    Papa.parse(CSV_URL, {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: (hasil) => {
+        const data = hasil.data;
+        const kolom = Object.keys(data[0]);
+
+        // Grafik: kolom pertama = label, kolom kedua = nilai
+        new Chart(document.getElementById("chart"), {
+          type: "bar",
+          data: {
+            labels: data.map(d => d[kolom[0]]),
+            datasets: [{
+              label: kolom[1],
+              data: data.map(d => Number(d[kolom[1]]))
+            }]
+          }
+        });
+
+        // Tabel
+        const tabel = document.getElementById("tabel");
+        tabel.innerHTML =
+          "<tr>" + kolom.map(k => `<th>${k}</th>`).join("") + "</tr>" +
+          data.map(r => "<tr>" + kolom.map(k => `<td>${r[k]}</td>`).join("") + "</tr>").join("");
+      }
+    });
+  </script>
+</body>
+</html>
