@@ -162,6 +162,18 @@ tr:hover td{background:#f8faff}
 .sk{color:transparent !important;background:linear-gradient(90deg,#edf1f8 25%,#f7f9fd 50%,#edf1f8 75%);background-size:200% 100%;animation:shm 1.2s infinite;border-radius:8px}
 @keyframes shm{to{background-position:-200% 0}}
 
+
+.nv{cursor:pointer}.nv:hover{background:#eef3ff}.nv.on:hover{background:var(--primary)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:2px dashed #c5d0e8;border-radius:16px;padding:38px 20px;cursor:pointer;color:var(--muted);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--primary2);background:#f3f7ff}
+.drop b{color:var(--text);font-size:15.5px}.drop.busy{opacity:.6;cursor:wait}
+.sel{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px;color:var(--text);margin-left:auto}
+.brow{display:grid;grid-template-columns:170px 1fr 120px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0}
+.bbar{height:10px;border-radius:999px;background:#edf1f8;overflow:hidden}.bbar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:999px}
+.brow span:last-child{text-align:right;font-weight:600}
+.okbox{background:var(--goodbg);color:var(--good);border-radius:14px;padding:12px 16px;font-size:13.5px}
+.mut{color:var(--muted);font-size:12.5px}
 @media (max-width:900px){
   #login{grid-template-columns:1fr}
   .l-brand{display:none}
@@ -170,6 +182,7 @@ tr:hover td{background:#f8faff}
   .grid2{grid-template-columns:1fr}
 }
 @media (max-width:640px){
+  .brow{grid-template-columns:1fr 90px}.brow .bbar{grid-column:1/-1;order:3}
   .hbar{padding:10px 14px;gap:10px;flex-wrap:wrap}
   .brand span{display:none}
   .userchip{padding-left:12px}.userchip .nm{max-width:78px}
@@ -247,13 +260,13 @@ tr:hover td{background:#f8faff}
       </div>
     </div>
     <nav class="menu" aria-label="Menu utama">
-      <button class="nv on" aria-current="page"><span data-i="chart" style="display:flex"></span>Monitoring Sales</button>
-      <button class="nv" disabled title="Segera hadir"><span data-i="upload" style="display:flex"></span>Item DSR <em class="soon" style="font-style:normal">Segera</em></button>
-      <button class="nv" disabled title="Segera hadir"><span data-i="calendar" style="display:flex"></span>Bulanan <em class="soon" style="font-style:normal">Segera</em></button>
+      <button class="nv on" data-p="sales" aria-current="page"><span data-i="chart" style="display:flex"></span>Monitoring Sales</button>
+      <button class="nv" data-p="dsr"><span data-i="upload" style="display:flex"></span>Item DSR</button>
+      <button class="nv" data-p="bulan"><span data-i="calendar" style="display:flex"></span>Bulanan</button>
     </nav>
   </header>
 
-  <main>
+  <main id="pgSales">
     <div class="phead">
       <div><h1>Monitoring Sales</h1><p id="periode">Memuat data...</p></div>
       <div class="sp"></div>
@@ -310,6 +323,41 @@ tr:hover td{background:#f8faff}
       <p class="note" id="info"></p>
     </section>
   </main>
+
+  <main id="pgDsr" hidden>
+    <div class="phead"><div><h1>Item DSR</h1><p>Unggah file Item DSR Report (.xlsx) untuk menambah data penjualan.</p></div></div>
+    <section class="card sec">
+      <label class="drop" id="dz" for="dsrFile">
+        <span data-i="upload" data-s="30" style="display:flex"></span>
+        <b id="dzTxt">Pilih file atau seret ke sini</b>
+        <small>Format .xlsx dari Item DSR Report. Nama dan kontak pelanggan tidak ikut dikirim.</small>
+        <input type="file" id="dsrFile" accept=".xlsx,.xls" hidden>
+      </label>
+      <div class="warnbox" id="dsrErr" hidden style="margin:14px 0 0"></div>
+    </section>
+    <section class="card sec" id="dsrHasil" hidden>
+      <div class="sh"><h2>Hasil bacaan file</h2><span class="tag" id="dsrNama">-</span></div>
+      <div class="kpis" id="dsrKpi" style="margin-bottom:14px"></div>
+      <div class="tw"><table id="dsrTab"></table></div>
+      <p class="note">Jika tanggal yang sama sudah ada di spreadsheet, datanya ditimpa dengan isi file ini. Tanggal lain tidak berubah.</p>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px">
+        <button class="btn-main" id="dsrKirim" type="button" style="width:auto;padding:0 28px">Simpan ke spreadsheet</button>
+        <span id="dsrMsg" class="mut" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <main id="pgBulan" hidden>
+    <div class="phead"><div><h1>Ringkasan Bulanan</h1><p id="blnSub">Memuat data...</p></div><div class="sp"></div>
+      <div class="chips"><span class="pill load" id="blnStatus"><i></i><span>Memuat...</span></span></div></div>
+    <div class="warnbox" id="blnWarn" hidden></div>
+    <section class="kpis" id="blnKpi"></section>
+    <section class="card sec"><div class="sh"><h2>Penjualan netto per bulan</h2></div><div class="cv" id="cvBln"></div></section>
+    <section class="card sec"><div class="sh"><h2>Rincian per bulan</h2></div><div class="tw"><table id="blnTab"></table></div>
+      <p class="note">Bulan berlabel "berjalan" belum penuh, jadi tidak dibandingkan dengan bulan lain.</p></section>
+    <section class="card sec"><div class="sh"><h2>Kategori terlaris</h2><select id="blnPilih" class="sel" aria-label="Pilih bulan"></select></div><div id="blnKat"></div></section>
+  </main>
+
 </div>
 
 <script>
@@ -393,6 +441,7 @@ async function api(body){
   if (!resp.ok) throw new Error("HTTP " + resp.status);
   return resp.json();
 }
+const demoDsr = {hari:[], kategori:[]};
 function demoApi(body){
   return new Promise(res => setTimeout(() => {
     if (body.aksi === "login"){
@@ -401,6 +450,14 @@ function demoApi(body){
       return res({ok:true, token:"demo", nama:body.user, exp:Date.now() + 12*3600*1000});
     }
     if (body.token !== "demo") return res({error:"unauthorized"});
+    if (body.aksi === "dsr_simpan"){
+      const pm = {}; demoDsr.hari.forEach(r => pm[r[0]] = r); body.hari.forEach(r => pm[r[0]] = r);
+      demoDsr.hari = Object.keys(pm).sort().map(k => pm[k]);
+      const pk = {}; demoDsr.kategori.forEach(r => pk[r[0] + "|" + r[1]] = r); body.kategori.forEach(r => pk[r[0] + "|" + r[1]] = r);
+      demoDsr.kategori = Object.keys(pk).sort().map(k => pk[k]);
+      return res({ok:true, hari:body.hari.length, kategori:body.kategori.length, totalHari:demoDsr.hari.length, totalKategori:demoDsr.kategori.length});
+    }
+    if (body.aksi === "dsr_baca") return res({hari:demoDsr.hari, kategori:demoDsr.kategori});
     res(demoRows());
   }, 350));
 }
@@ -619,7 +676,7 @@ function showLogin(msg){
   setTimeout(() => $("fUser").focus(), 50);
 }
 function showApp(){
-  const s = readSess();
+  const s = readSess(); goPage("sales");
   $("login").hidden = true; $("app").hidden = false;
   $("uNama").textContent = s ? s.nama : "-";
   load(); startTimer();
@@ -674,12 +731,219 @@ $("fEye").addEventListener("click", () => {
   $("fEye").innerHTML = icon(show ? "eyeoff" : "eye", 18);
   $("fEye").setAttribute("aria-label", show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
 });
-$("bReload").addEventListener("click", load);
+$("bReload").addEventListener("click", () => { if (page === "bulan") loadBulan(); else if (page === "sales") load(); });
 $("bOut").addEventListener("click", () => { clearSess(); state.model = null; showLogin(""); $("fUser").value = ""; });
 $("chkHide").addEventListener("change", () => { if (state.model && !state.model.error) renderTable(state.model); });
 let rt = null;
 window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (state.model && !state.model.error && !$("app").hidden){ chartDay(state.model); chartCum(state.model); } }, 150); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("app").hidden && !isDemo) load(); });
+
+
+/* ---------- Item DSR dan Bulanan ---------- */
+let page = "sales";
+function goPage(p){
+  page = p;
+  ["Sales","Dsr","Bulan"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
+  document.querySelectorAll("nav.menu .nv").forEach(b => {
+    const on = b.dataset.p === p; b.classList.toggle("on", on);
+    if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  if (p === "bulan") loadBulan();
+  if (p === "sales" && state.model && !state.model.error) setTimeout(() => { chartDay(state.model); chartCum(state.model); }, 0);
+  window.scrollTo(0, 0);
+}
+const bln = k => BLN_NAMA[+k.slice(5, 7)] + " " + k.slice(0, 4);
+const signPct = v => isFinite(v) ? (v > 0 ? "+" : "") + pct(v) : "-";
+
+function tglIso(v){
+  if (v == null || v === "") return null;
+  const z = n => String(n).padStart(2, "0");
+  if (v instanceof Date) return v.getFullYear() + "-" + z(v.getMonth() + 1) + "-" + z(v.getDate());
+  if (typeof v === "number" && v > 20000 && v < 80000){ const d = new Date(Math.round((v - 25569) * 86400000)); return d.getUTCFullYear() + "-" + z(d.getUTCMonth() + 1) + "-" + z(d.getUTCDate()); }
+  const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[1] + "-" + m[2] + "-" + m[3] : null;
+}
+const numv = v => { const x = typeof v === "number" ? v : parseFloat(v); return isFinite(x) ? x : 0; };
+const r2 = x => Math.round(x * 100) / 100;
+
+function agregasiDsr(aoa){
+  let h = -1;
+  for (let i = 0; i < Math.min(aoa.length, 40); i++) if (aoa[i] && String(aoa[i][0]).trim() === "Order No"){ h = i; break; }
+  if (h < 0) return {error:"Format tidak dikenali: baris judul 'Order No' tidak ditemukan. Pastikan ini file Item DSR Report."};
+  const head = aoa[h].map(x => String(x == null ? "" : x).trim());
+  const c = {inv:head.indexOf("Invoice No"), tgl:head.indexOf("Order Date"), qty:head.indexOf("Quantity"), gross:head.indexOf("Gross Amount"), promo:head.indexOf("Promotion Value"), net:head.indexOf("Net Amount"), kat:head.indexOf("Category Lv.3")};
+  const miss = Object.keys(c).filter(k => c[k] < 0);
+  if (miss.length) return {error:"Kolom tidak ditemukan di file: " + miss.join(", ")};
+  const hari = {}, kat = {}; let baris = 0;
+  for (let i = h + 1; i < aoa.length; i++){
+    const r = aoa[i]; if (!r) continue;
+    const tg = tglIso(r[c.tgl]); if (!tg) continue;
+    baris++;
+    const d = hari[tg] || (hari[tg] = {inv:new Set(), qty:0, bruto:0, promo:0, net:0});
+    d.inv.add(String(r[c.inv])); d.qty += numv(r[c.qty]); d.bruto += numv(r[c.gross]); d.promo += numv(r[c.promo]); d.net += numv(r[c.net]);
+    const nk = String(r[c.kat] == null ? "-" : r[c.kat]).trim() || "-";
+    const kk = tg + "|" + nk, e = kat[kk] || (kat[kk] = {t:tg, k:nk, qty:0, net:0});
+    e.qty += numv(r[c.qty]); e.net += numv(r[c.net]);
+  }
+  if (!baris) return {error:"Tidak ada baris transaksi yang terbaca di file ini."};
+  const hs = Object.keys(hari).sort();
+  return {
+    baris, dari:hs[0], sampai:hs[hs.length - 1],
+    hari: hs.map(t => { const d = hari[t]; return [t, d.inv.size, r2(d.qty), r2(d.bruto), r2(d.promo), r2(d.net)]; }),
+    kategori: Object.keys(kat).sort().map(k => { const e = kat[k]; return [e.t, e.k, r2(e.qty), r2(e.net)]; })
+  };
+}
+
+function muatXlsx(){
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((ok, gagal) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+    s.onload = ok; s.onerror = () => gagal(new Error("Pembaca Excel gagal dimuat. Periksa koneksi internet lalu coba lagi."));
+    document.head.appendChild(s);
+  });
+}
+
+const dsr = {data:null};
+function dsrErr(msg){ const e = $("dsrErr"); e.hidden = !msg; e.textContent = msg || ""; }
+
+async function bacaFile(file){
+  dsrErr(""); $("dsrHasil").hidden = true; $("dsrMsg").textContent = ""; dsr.data = null;
+  if (!file) return;
+  if (!/\.xlsx?$/i.test(file.name)){ dsrErr("File harus berformat .xlsx."); return; }
+  if (file.size > 25 * 1024 * 1024){ dsrErr("Ukuran file terlalu besar (maksimal 25 MB)."); return; }
+  $("dz").classList.add("busy"); $("dzTxt").textContent = "Membaca " + file.name + "...";
+  try {
+    await muatXlsx();
+    const wb = XLSX.read(await file.arrayBuffer(), {type:"array"});
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, raw:true, defval:null});
+    const r = agregasiDsr(aoa);
+    if (r.error) throw new Error(r.error);
+    dsr.data = r; $("dsrNama").textContent = file.name; tampilDsr(r);
+  } catch (e) { dsrErr(e.message || "Gagal membaca file."); }
+  finally { $("dz").classList.remove("busy"); $("dzTxt").textContent = "Pilih file atau seret ke sini"; $("dsrFile").value = ""; }
+}
+
+function perBulan(hari){
+  const M = {};
+  hari.forEach(r => {
+    const k = r[0].slice(0, 7), m = M[k] || (M[k] = {k, hari:0, struk:0, qty:0, bruto:0, promo:0, net:0});
+    m.hari++; m.struk += r[1]; m.qty += r[2]; m.bruto += r[3]; m.promo += r[4]; m.net += r[5];
+  });
+  const list = Object.keys(M).sort().map(k => M[k]);
+  list.forEach(m => {
+    const y = +m.k.slice(0, 4), mo = +m.k.slice(5, 7);
+    m.jml = new Date(y, mo, 0).getDate(); m.lengkap = m.hari >= m.jml;
+    m.atv = m.struk > 0 ? m.net / m.struk : NaN; m.upt = m.struk > 0 ? m.qty / m.struk : NaN; m.pp = m.bruto > 0 ? m.promo / m.bruto : NaN;
+  });
+  return list;
+}
+
+function tampilDsr(r){
+  const list = perBulan(r.hari);
+  const tot = r.hari.reduce((a, x) => ({struk:a.struk + x[1], net:a.net + x[5]}), {struk:0, net:0});
+  const tiles = [["Rentang tanggal", r.dari + " s/d " + r.sampai], ["Jumlah hari", nf0(r.hari.length) + " hari"], ["Total struk", nf0(tot.struk)], ["Total netto", rp(tot.net)]];
+  $("dsrKpi").innerHTML = tiles.map(t => `<article class="card kpi"><small>${esc(t[0])}</small><b style="font-size:18px">${esc(t[1])}</b></article>`).join("");
+  $("dsrTab").innerHTML = `<tr><th>Bulan</th><th>Hari</th><th>Struk</th><th>Qty</th><th>Netto</th></tr>` +
+    list.map(m => `<tr><td><b>${esc(bln(m.k))}</b>${m.lengkap ? "" : ' <span class="chip cm">sebagian</span>'}</td><td>${m.hari}</td><td>${nf0(m.struk)}</td><td>${nf0(m.qty)}</td><td>${nf0(m.net)}</td></tr>`).join("");
+  $("dsrHasil").hidden = false; $("dsrKirim").disabled = false;
+}
+
+async function kirimDsr(){
+  if (!dsr.data) return;
+  const s = readSess(); if (!s){ showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+  const b = $("dsrKirim"), m = $("dsrMsg"); b.disabled = true; m.className = "mut"; m.textContent = "Menyimpan...";
+  try {
+    const r = await api({aksi:"dsr_simpan", token:s.token, hari:dsr.data.hari, kategori:dsr.data.kategori});
+    if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+    if (!r || !r.ok) throw new Error((r && r.error) || "Gagal menyimpan.");
+    m.className = "okbox"; m.textContent = "Tersimpan: " + nf0(r.hari) + " hari dan " + nf0(r.kategori) + " baris kategori. Buka menu Bulanan untuk melihat ringkasannya.";
+  } catch (e) { m.className = "mut neg"; m.textContent = "Gagal menyimpan: " + e.message; b.disabled = false; }
+}
+
+const bl = {list:[], kat:[]};
+function blStatus(kind, t){ const e = $("blnStatus"); e.className = "pill " + kind; e.lastElementChild.textContent = t; }
+async function loadBulan(){
+  const s = readSess(); if (!s){ showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+  blStatus("load", "Memuat...");
+  try {
+    const r = await api({aksi:"dsr_baca", token:s.token});
+    if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+    if (!r || !Array.isArray(r.hari)) throw new Error((r && r.error) || "Format data tidak dikenal");
+    const hari = r.hari.map(x => [String(x[0]), numv(x[1]), numv(x[2]), numv(x[3]), numv(x[4]), numv(x[5])]).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x[0]));
+    bl.list = perBulan(hari);
+    bl.kat = (r.kategori || []).map(x => [String(x[0]), String(x[1]), numv(x[2]), numv(x[3])]);
+    renderBulan(); blStatus(isDemo ? "demo" : "ok", isDemo ? "Data contoh" : "Live");
+  } catch (e) { blStatus("err", "Gagal memuat"); $("blnWarn").hidden = false; $("blnWarn").textContent = "Gagal memuat data: " + e.message; }
+}
+
+function renderBulan(){
+  const L = bl.list, w = $("blnWarn");
+  if (!L.length){
+    w.hidden = false; w.textContent = "Belum ada data. Unggah file Item DSR di menu Item DSR terlebih dahulu.";
+    $("blnSub").textContent = "Belum ada data"; $("blnKpi").innerHTML = ""; $("cvBln").innerHTML = ""; $("blnTab").innerHTML = ""; $("blnKat").innerHTML = ""; $("blnPilih").innerHTML = ""; return;
+  }
+  w.hidden = true;
+  $("blnSub").textContent = bln(L[0].k) + " sampai " + bln(L[L.length - 1].k) + " · " + L.length + " bulan";
+  const full = L.filter(m => m.lengkap), tot = L.reduce((a, m) => a + m.net, 0);
+  const best = full.length ? full.reduce((a, m) => m.net > a.net ? m : a) : null;
+  const avg = full.length ? full.reduce((a, m) => a + m.net, 0) / full.length : NaN;
+  const tiles = [
+    ["Total netto", rp(tot), "seluruh bulan yang ada"],
+    ["Rata-rata per bulan", rp(avg), full.length ? "dari " + full.length + " bulan penuh" : "belum ada bulan penuh"],
+    ["Bulan terbaik", best ? rp(best.net) : "-", best ? bln(best.k) : "-"]
+  ];
+  $("blnKpi").innerHTML = tiles.map(t => `<article class="card kpi"><small>${esc(t[0])}</small><b>${esc(t[1])}</b><span>${esc(t[2])}</span></article>`).join("");
+  chartBulan();
+  $("blnTab").innerHTML = `<tr><th>Bulan</th><th>Hari</th><th>Struk</th><th>Qty</th><th>Bruto</th><th>Promosi</th><th>Netto</th><th>Promo %</th><th>ATV</th><th>UPT</th><th>vs bln lalu</th></tr>` +
+    L.map((m, i) => {
+      const pv = L[i - 1], d = (i > 0 && m.lengkap && pv.lengkap) ? m.net / pv.net - 1 : NaN;
+      return `<tr><td><b>${esc(bln(m.k))}</b>${m.lengkap ? "" : ' <span class="chip cm">berjalan</span>'}</td><td>${m.hari}</td><td>${nf0(m.struk)}</td><td>${nf0(m.qty)}</td><td>${nf0(m.bruto)}</td><td>${nf0(m.promo)}</td><td><b>${nf0(m.net)}</b></td><td>${pct(m.pp)}</td><td>${isFinite(m.atv) ? nf0(m.atv) : "-"}</td><td>${isFinite(m.upt) ? nf2(m.upt) : "-"}</td><td class="${d < 0 ? "neg" : d > 0 ? "pos" : ""}">${signPct(d)}</td></tr>`;
+    }).join("");
+  const ks = Array.from(new Set(bl.kat.map(x => x[0].slice(0, 7)))).sort().reverse();
+  const cur = $("blnPilih").value;
+  $("blnPilih").innerHTML = ks.map(k => `<option value="${k}">${esc(bln(k))}</option>`).join("");
+  const lastFull = full.length ? full[full.length - 1].k : "";
+  if (ks.indexOf(cur) >= 0) $("blnPilih").value = cur; else if (ks.indexOf(lastFull) >= 0) $("blnPilih").value = lastFull;
+  renderKat();
+}
+
+function chartBulan(){
+  const host = $("cvBln"), L = bl.list, n = L.length;
+  if (!n){ host.innerHTML = ""; return; }
+  const W = Math.max(300, Math.floor(host.clientWidth || 640)), H = W < 520 ? 250 : 300, m = {l:12, r:12, t:26, b:34};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, band = iw / n, bw = Math.min(46, band * 0.62);
+  const mx = Math.max.apply(null, L.map(x => x.net)) || 1, y = v => m.t + ih - (v / mx) * ih;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik batang penjualan netto per bulan"><line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/>`;
+  L.forEach((x, i) => {
+    const cx = m.l + band * i + band / 2;
+    s += `<rect x="${cx - bw / 2}" y="${y(x.net)}" width="${bw}" height="${Math.max(1, y(0) - y(x.net))}" rx="4" fill="${x.lengkap ? "#2557d6" : "#9db4e8"}"/>`;
+    if (band >= 38) s += `<text class="ax" x="${cx}" y="${y(x.net) - 7}" text-anchor="middle">${nf0(x.net / 1e6)}</text>`;
+    s += `<text class="ax" x="${cx}" y="${H - 11}" text-anchor="middle">${esc(BLN_NAMA[+x.k.slice(5, 7)].slice(0, 3))}</text>`;
+  });
+  host.innerHTML = s + `</svg>`;
+}
+
+function renderKat(){
+  const k = $("blnPilih").value, box = $("blnKat");
+  if (!k){ box.innerHTML = '<p class="mut">Belum ada data kategori.</p>'; return; }
+  const rows = bl.kat.filter(x => x[0].slice(0, 7) === k), by = {};
+  rows.forEach(x => { const e = by[x[1]] || (by[x[1]] = {k:x[1], qty:0, net:0}); e.qty += x[2]; e.net += x[3]; });
+  const arr = Object.keys(by).map(n => by[n]).sort((a, b) => b.net - a.net), tot = arr.reduce((a, e) => a + e.net, 0), mx = arr.length ? arr[0].net : 1;
+  box.innerHTML = arr.slice(0, 8).map(e => `<div class="brow"><span><b>${esc(e.k)}</b> <span class="mut">${nf0(e.qty)} pcs</span></span><span class="bbar"><i style="width:${Math.max(2, e.net / mx * 100)}%"></i></span><span>${rp(e.net)} <span class="mut">${tot > 0 ? nf1(e.net / tot * 100) : "0"}%</span></span></div>`).join("") || '<p class="mut">Belum ada data kategori.</p>';
+}
+
+document.querySelectorAll("nav.menu .nv").forEach(b => b.addEventListener("click", () => goPage(b.dataset.p)));
+$("dsrFile").addEventListener("change", e => bacaFile(e.target.files[0]));
+$("dsrKirim").addEventListener("click", kirimDsr);
+$("blnPilih").addEventListener("change", renderKat);
+const dz = $("dz");
+["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("over"); }));
+dz.addEventListener("drop", e => bacaFile(e.dataTransfer.files[0]));
+let rt2 = null;
+window.addEventListener("resize", () => { clearTimeout(rt2); rt2 = setTimeout(() => { if (page === "bulan" && bl.list.length) chartBulan(); }, 150); });
+window.__dsrTest = {agregasiDsr, perBulan};
 
 if (readSess()) showApp(); else showLogin("");
 })();
