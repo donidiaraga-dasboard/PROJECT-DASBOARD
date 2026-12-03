@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Data</title>
+<title>Dashboard Toko Eiger Klaten</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--line:#e5e9f2;--text:#1c2433;--muted:#6b7588;--blue:#1d3f9e;--blue2:#2a5bd7;--orange:#e8590c;--green:#16a34a;--red:#dc2626}
@@ -23,24 +23,32 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .upd{font-size:12px;color:var(--muted)}
 .btn{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--blue);color:#fff}
 .btn:hover{background:var(--blue2)}
-.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
-.btn.ghost.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 main{max-width:1200px;margin:0 auto;padding:20px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;font:inherit;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+.tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:14px;line-height:1.5}
+.warn[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .kpi small{color:var(--muted);font-size:13px}
-.kpi b{display:block;font-size:26px;font-weight:600;margin:6px 0 2px;overflow-wrap:anywhere}
+.kpi b{display:block;font-size:24px;font-weight:600;margin:6px 0 2px;overflow-wrap:anywhere}
 .kpi span{font-size:12px;color:var(--muted)}
-.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.kpi b.neg{color:var(--red)}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .head h2{margin:0;font-size:16px;font-weight:600}
-select,input{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
-.cv{position:relative;height:320px}
-.tw{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{position:sticky;top:0;background:#f8faff;font-weight:600;cursor:pointer;user-select:none;font-size:13px;color:#334155}
+.chk{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+input[type=search]{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.cv{position:relative;height:340px}
+.tw{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:#f8faff;font-weight:600;cursor:pointer;user-select:none;font-size:12px;color:#334155}
 td.n,th.n{text-align:right}
+td.neg{color:var(--red)}
 tr:hover td{background:#f8faff}
+.chip{display:inline-block;min-width:52px;text-align:center;padding:2px 10px;border-radius:999px;font-weight:600;font-size:12px}
+.cg{background:#dcfce7;color:#166534}.ca{background:#fef3c7;color:#92400e}.cr{background:#fee2e2;color:#991b1b}.cm{background:#f1f5f9;color:#64748b}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .msg{margin-top:10px;font-size:13px;color:var(--muted)}
 .mt{margin-top:16px}
@@ -50,7 +58,7 @@ tr:hover td{background:#f8faff}
 <header>
   <div class="bar">
     <div class="logo">K</div>
-    <div class="ttl"><h1 id="judul">Dashboard Data</h1><p id="sub"></p></div>
+    <div class="ttl"><h1 id="judul"></h1><p id="sub"></p></div>
     <div class="sp"></div>
     <span class="upd" id="upd"></span>
     <span class="pill load" id="status"><i></i><span>Memuat...</span></span>
@@ -59,23 +67,20 @@ tr:hover td{background:#f8faff}
 </header>
 
 <main>
+  <div class="tabs" id="tabs"></div>
+  <div class="warn" id="warn" hidden></div>
   <section class="kpis" id="kpis"></section>
 
-  <section class="card">
-    <div class="head">
-      <h2>Grafik</h2>
-      <div class="sp"></div>
-      <select id="pilihNilai" aria-label="Pilih kolom nilai"></select>
-      <button class="btn ghost on" id="tBatang">Batang</button>
-      <button class="btn ghost" id="tGaris">Garis</button>
-    </div>
-    <div class="cv"><canvas id="chart" role="img" aria-label="Grafik data dari spreadsheet"></canvas></div>
+  <section class="card" id="chartCard">
+    <div class="head"><h2 id="chartTitle">Grafik</h2></div>
+    <div class="cv"><canvas id="chart" role="img" aria-label="Grafik harian realisasi dibandingkan target"></canvas></div>
   </section>
 
   <section class="card mt">
     <div class="head">
       <h2>Tabel data</h2>
       <div class="sp"></div>
+      <label class="chk" id="chkWrap"><input type="checkbox" id="chk" checked> Sembunyikan hari yang belum berjalan</label>
       <input id="cari" type="search" placeholder="Cari data...">
     </div>
     <div class="tw"><table id="tabel"></table></div>
@@ -89,26 +94,46 @@ const CONFIG = {
   JUDUL: "Dashboard Toko Eiger Klaten",
   SUBJUDUL: "Data penjualan langsung dari Google Sheets",
   REFRESH_DETIK: 30,
-  KOLOM_LABEL: "",
-  KOLOM_NILAI: ""
+
+  SHEETS: [
+    {
+      nama: "Harian",
+      sheet: "2_DAILY_",
+      header: 5,
+      start: 7,
+      label: "TGL",
+      filterLabel: "\\d{4}",
+      kolomTerisi: "REALISASI",
+      kolom: ["TGL","Nama Hari","Jenis Hari","QTY","STRUK/TRANSAKSI","BRUTTO","PROMOTION","NETTO","TARGET (Rp)","TARGET (%)","REALISASI","GAP","ACHV %"],
+      badge: "ACHV %",
+      chart: {
+        judul: "Realisasi dibanding target per hari",
+        series: [
+          {kolom: "REALISASI", tipe: "bar", warna: "#2a78d6"},
+          {kolom: "TARGET (Rp)", tipe: "line", warna: "#eb6834"}
+        ]
+      },
+      kpi: [
+        {judul: "Realisasi s/d hari ini", hitung: "sum", kolom: "REALISASI", format: "rp", sub: "{n} dari {total} hari berjalan"},
+        {judul: "Target bulan ini", hitung: "sum", kolom: "TARGET (Rp)", format: "rp", sub: "total target semua hari"},
+        {judul: "Pencapaian bulan", hitung: "rasio", atas: {kolom: "REALISASI"}, bawah: {kolom: "TARGET (Rp)"}, format: "persen", sub: "realisasi dibanding target bulan"},
+        {judul: "Pencapaian berjalan", hitung: "rasio", atas: {kolom: "REALISASI"}, bawah: {kolom: "TARGET (Rp)", hanyaTerisi: "REALISASI"}, format: "persen", sub: "dibanding target hari yang sudah lewat"},
+        {judul: "Total qty", hitung: "sum", kolom: "QTY", format: "angka"},
+        {judul: "Total transaksi", hitung: "sum", kolom: "STRUK/TRANSAKSI", format: "angka"}
+      ]
+    }
+  ]
 };
 
-const DEMO = [
-  {Kategori:"Jaket",Penjualan:18500000,Target:20000000,Qty:24},
-  {Kategori:"Tas & Ransel",Penjualan:26400000,Target:22000000,Qty:41},
-  {Kategori:"Sepatu",Penjualan:15200000,Target:18000000,Qty:19},
-  {Kategori:"Apparel",Penjualan:12800000,Target:12000000,Qty:52},
-  {Kategori:"Aksesori",Penjualan:6300000,Target:7000000,Qty:68},
-  {Kategori:"Outdoor Gear",Penjualan:9700000,Target:9000000,Qty:15}
-];
-
 const $ = id => document.getElementById(id);
-const state = {rows:[],cols:[],numCols:[],labelCol:"",valueCol:"",sortCol:"",sortDir:1,query:"",type:"bar",chart:null,busy:false};
-const isDemo = CONFIG.API_URL.indexOf("GANTI_DENGAN") === 0 || !CONFIG.API_URL;
+const isDemo = !CONFIG.API_URL || CONFIG.API_URL.indexOf("GANTI_DENGAN") === 0;
+const state = {active:0, rows:[], keys:[], map:{}, labelKey:"", numCols:[], sortCol:"", sortDir:1, query:"", chart:null, chartSig:"", busy:false};
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = n => Number(n).toLocaleString("id-ID",{maximumFractionDigits:2});
-const isDate = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v);
+const norm = s => String(s == null ? "" : s).toLowerCase().replace(/\s+/g,"");
+const cfg = () => CONFIG.SHEETS[state.active];
+const col = name => name ? (state.map[norm(name)] || null) : null;
 
 function toNum(v){
   if (typeof v === "number") return isFinite(v) ? v : NaN;
@@ -120,26 +145,18 @@ function toNum(v){
   return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN;
 }
 
-function fmtCell(col, v){
-  if (v === "" || v == null) return "";
-  if (isDate(v)) return new Date(v).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
-  if (state.numCols.indexOf(col) > -1){ const n = toNum(v); if (!isNaN(n)) return nf(n); }
-  return esc(v);
+function rp(n){
+  if (isNaN(n)) return "-";
+  const a = Math.abs(n), sg = n < 0 ? "-" : "";
+  if (a >= 1e9) return sg + "Rp " + (a/1e9).toLocaleString("id-ID",{maximumFractionDigits:2}) + " M";
+  if (a >= 1e6) return sg + "Rp " + (a/1e6).toLocaleString("id-ID",{maximumFractionDigits:1}) + " jt";
+  return sg + "Rp " + a.toLocaleString("id-ID",{maximumFractionDigits:0});
 }
-
-function analyze(){
-  const rows = state.rows;
-  state.cols = rows.length ? Object.keys(rows[0]) : [];
-  state.numCols = state.cols.filter(c => {
-    const vals = rows.map(r => r[c]).filter(v => v !== "" && v != null);
-    return vals.length > 0 && vals.filter(v => !isNaN(toNum(v))).length / vals.length >= 0.7;
-  });
-  state.labelCol = state.cols.indexOf(CONFIG.KOLOM_LABEL) > -1 ? CONFIG.KOLOM_LABEL
-    : (state.cols.find(c => state.numCols.indexOf(c) < 0) || state.cols[0] || "");
-  if (state.numCols.indexOf(state.valueCol) < 0){
-    state.valueCol = state.numCols.indexOf(CONFIG.KOLOM_NILAI) > -1 ? CONFIG.KOLOM_NILAI
-      : (state.numCols.find(c => c !== state.labelCol) || state.numCols[0] || "");
-  }
+function fmt(v, f){
+  if (v == null || isNaN(v)) return "-";
+  if (f === "rp") return rp(v);
+  if (f === "persen") return (v*100).toLocaleString("id-ID",{maximumFractionDigits:1}) + "%";
+  return nf(v);
 }
 
 function setStatus(kind, text){
@@ -148,106 +165,229 @@ function setStatus(kind, text){
   el.lastElementChild.textContent = text;
 }
 
-function renderSelect(){
-  const sel = $("pilihNilai");
-  sel.innerHTML = state.numCols.map(c => `<option value="${esc(c)}"${c === state.valueCol ? " selected" : ""}>${esc(c)}</option>`).join("");
-  sel.style.display = state.numCols.length > 1 ? "" : "none";
+function setData(raw){
+  const c = cfg();
+  const keys = raw.length ? Object.keys(raw[0]) : [];
+  state.keys = keys;
+  state.map = {};
+  keys.forEach(k => { const n = norm(k); if (!state.map[n]) state.map[n] = k; });
+  const lk = col(c.label) || keys[0] || "";
+  state.labelKey = lk;
+  let rows = raw;
+  if (c.filterLabel){
+    const re = new RegExp(c.filterLabel);
+    rows = raw.filter(r => re.test(String(r[lk] == null ? "" : r[lk])));
+  }
+  state.rows = rows;
+  state.numCols = keys.filter(k => {
+    const v = rows.map(r => r[k]).filter(x => String(x).trim() !== "");
+    return v.length > 0 && v.filter(x => !isNaN(toNum(x))).length / v.length >= 0.7;
+  });
+}
+
+function filled(r){
+  const k = col(cfg().kolomTerisi);
+  return k ? !isNaN(toNum(r[k])) : true;
+}
+
+function checkCols(){
+  const c = cfg();
+  const need = [].concat(c.label || [], c.kolom || [], c.kolomTerisi || [], c.chart ? c.chart.series.map(s => s.kolom) : []);
+  const miss = need.filter((n,i) => need.indexOf(n) === i && !col(n));
+  const w = $("warn");
+  if (!miss.length || !state.keys.length){ w.hidden = true; return; }
+  w.hidden = false;
+  w.innerHTML = "<b>Kolom ini tidak ditemukan di sheet:</b> " + miss.map(esc).join(", ") +
+    ".<br>Kolom yang terbaca: " + state.keys.slice(0,25).map(esc).join(", ") +
+    ".<br>Sesuaikan nama kolom di bagian CONFIG, atau cek nilai header dan start di CONFIG.";
+}
+
+function sumCol(spec){
+  const k = col(spec.kolom);
+  const only = spec.hanyaTerisi ? col(spec.hanyaTerisi) : null;
+  let s = 0, n = 0;
+  state.rows.forEach(r => {
+    if (only && isNaN(toNum(r[only]))) return;
+    const v = k ? toNum(r[k]) : NaN;
+    if (!isNaN(v)){ s += v; n++; }
+  });
+  return {s, n};
+}
+function evalSpec(spec){
+  const {s, n} = sumCol(spec);
+  if (spec.hitung === "avg") return n ? s/n : NaN;
+  if (spec.hitung === "count") return n;
+  return n ? s : NaN;
 }
 
 function renderKpi(){
+  const c = cfg();
   const box = $("kpis");
-  const col = state.valueCol;
-  if (!col){ box.innerHTML = '<div class="card kpi"><small>Jumlah baris</small><b>' + state.rows.length + '</b></div>'; return; }
-  const items = state.rows.map(r => ({l:r[state.labelCol], v:toNum(r[col])})).filter(x => !isNaN(x.v));
-  if (!items.length){ box.innerHTML = ""; return; }
-  const total = items.reduce((a,x) => a + x.v, 0);
-  const max = items.reduce((a,x) => x.v > a.v ? x : a, items[0]);
-  const min = items.reduce((a,x) => x.v < a.v ? x : a, items[0]);
-  const lab = x => esc(isDate(x.l) ? fmtCell(state.labelCol, x.l) : x.l);
-  box.innerHTML =
-    `<div class="card kpi"><small>Total ${esc(col)}</small><b>${nf(total)}</b><span>${items.length} baris data</span></div>` +
-    `<div class="card kpi"><small>Rata-rata</small><b>${nf(total / items.length)}</b><span>per baris</span></div>` +
-    `<div class="card kpi"><small>Tertinggi</small><b>${nf(max.v)}</b><span>${lab(max)}</span></div>` +
-    `<div class="card kpi"><small>Terendah</small><b>${nf(min.v)}</b><span>${lab(min)}</span></div>`;
+  if (!c.kpi || !state.rows.length){ box.innerHTML = ""; return; }
+  const nFilled = state.rows.filter(filled).length;
+  box.innerHTML = c.kpi.map(k => {
+    let v;
+    if (k.hitung === "rasio"){
+      const b = evalSpec(k.bawah);
+      v = b ? evalSpec(k.atas) / b : NaN;
+    } else v = evalSpec(k);
+    const sub = (k.sub || "").replace("{n}", nFilled).replace("{total}", state.rows.length);
+    return `<div class="card kpi"><small>${esc(k.judul)}</small><b class="${v < 0 ? "neg" : ""}">${esc(fmt(v, k.format))}</b><span>${esc(sub)}</span></div>`;
+  }).join("");
+}
+
+const shortLabel = s => String(s).replace(/\s*\d{4}\s*$/,"").replace(/([A-Za-z]{3})[A-Za-z]*/,"$1");
+function tick(v){
+  const a = Math.abs(v);
+  if (a >= 1e6) return (v/1e6).toLocaleString("id-ID",{maximumFractionDigits:1}) + " jt";
+  return nf(v);
 }
 
 function renderChart(){
-  const col = state.valueCol;
-  if (!col || typeof Chart === "undefined") return;
-  const labels = state.rows.map(r => isDate(r[state.labelCol]) ? fmtCell(state.labelCol, r[state.labelCol]) : String(r[state.labelCol]));
-  const data = state.rows.map(r => { const n = toNum(r[col]); return isNaN(n) ? null : n; });
-  const color = "#2a5bd7";
-  if (state.chart && state.chart.config.type === state.type){
+  const c = cfg();
+  const card = $("chartCard");
+  if (!c.chart || typeof Chart === "undefined" || !state.rows.length){ card.style.display = "none"; return; }
+  card.style.display = "";
+  $("chartTitle").textContent = c.chart.judul || "Grafik";
+  const labels = state.rows.map(r => shortLabel(r[state.labelKey]));
+  const sets = c.chart.series.map(s => {
+    const k = col(s.kolom);
+    if (!k) return null;
+    const data = state.rows.map(r => { const n = toNum(r[k]); return isNaN(n) ? null : n; });
+    if (s.tipe === "line") return {type:"line", label:s.kolom, data, borderColor:s.warna, backgroundColor:s.warna, borderWidth:2, borderDash:[6,4], pointRadius:0, tension:0.2, order:1};
+    return {type:"bar", label:s.kolom, data, backgroundColor:s.warna, borderRadius:4, maxBarThickness:28, order:2};
+  }).filter(Boolean);
+  const sig = c.sheet + "|" + sets.map(d => d.label).join(",");
+  if (state.chart && state.chartSig === sig){
     state.chart.data.labels = labels;
-    state.chart.data.datasets[0].label = col;
-    state.chart.data.datasets[0].data = data;
+    sets.forEach((d,i) => { state.chart.data.datasets[i].data = d.data; });
     state.chart.update();
     return;
   }
   if (state.chart) state.chart.destroy();
+  state.chartSig = sig;
   state.chart = new Chart($("chart"), {
-    type: state.type,
-    data: {labels, datasets:[{
-      label: col, data,
-      backgroundColor: state.type === "bar" ? color : "rgba(42,91,215,0.12)",
-      borderColor: color, borderWidth: 2, borderRadius: 6, maxBarThickness: 44,
-      tension: 0.3, fill: state.type === "line", pointRadius: 3
-    }]},
-    options: {responsive:true, maintainAspectRatio:false, scales:{y:{beginAtZero:true}}}
+    type: "bar",
+    data: {labels, datasets: sets},
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:"index", intersect:false},
+      plugins:{legend:{position:"top"}, tooltip:{callbacks:{label: x => x.dataset.label + ": " + nf(x.parsed.y)}}},
+      scales:{y:{beginAtZero:true, ticks:{callback:tick}}, x:{ticks:{autoSkip:false, maxRotation:60, minRotation:0}}}
+    }
   });
 }
 
 function renderTable(){
-  const cols = state.cols;
+  const c = cfg();
+  const keys = c.kolom ? c.kolom.map(col).filter((k,i,a) => k && a.indexOf(k) === i) : state.keys;
+  const badgeKey = col(c.badge);
   let rows = state.rows.slice();
+  if (c.kolomTerisi && $("chk").checked) rows = rows.filter(filled);
   const q = state.query.trim().toLowerCase();
-  if (q) rows = rows.filter(r => cols.some(c => String(r[c]).toLowerCase().indexOf(q) > -1));
-  if (state.sortCol){
-    const c = state.sortCol, num = state.numCols.indexOf(c) > -1, d = state.sortDir;
-    rows.sort((a,b) => num ? (toNum(a[c]) - toNum(b[c])) * d : String(a[c]).localeCompare(String(b[c]), "id") * d);
+  if (q) rows = rows.filter(r => keys.some(k => String(r[k]).toLowerCase().indexOf(q) > -1));
+  if (state.sortCol && keys.indexOf(state.sortCol) > -1){
+    const k = state.sortCol, num = state.numCols.indexOf(k) > -1, d = state.sortDir;
+    rows.sort((a,b) => num ? (toNum(a[k]) - toNum(b[k])) * d : String(a[k]).localeCompare(String(b[k]), "id", {numeric:true}) * d);
   }
-  const arrow = c => state.sortCol === c ? (state.sortDir === 1 ? " ▲" : " ▼") : "";
-  const head = "<tr>" + cols.map(c => `<th class="${state.numCols.indexOf(c) > -1 ? "n" : ""}" data-c="${esc(c)}">${esc(c)}${arrow(c)}</th>`).join("") + "</tr>";
-  const body = rows.map(r => "<tr>" + cols.map(c => `<td class="${state.numCols.indexOf(c) > -1 ? "n" : ""}">${fmtCell(c, r[c])}</td>`).join("") + "</tr>").join("");
-  $("tabel").innerHTML = head + body;
+  const arrow = k => state.sortCol === k ? (state.sortDir === 1 ? " ▲" : " ▼") : "";
+  const isN = k => state.numCols.indexOf(k) > -1;
+  const head = "<tr>" + keys.map(k => `<th class="${isN(k) ? "n" : ""}" data-c="${esc(k)}">${esc(k)}${arrow(k)}</th>`).join("") + "</tr>";
+  const cell = (r,k) => {
+    const v = r[k];
+    if (k === badgeKey){
+      const n = toNum(v);
+      let cls = "cm";
+      if (filled(r) && !isNaN(n)) cls = n >= 100 ? "cg" : n >= 80 ? "ca" : "cr";
+      return `<td class="n"><span class="chip ${cls}">${esc(v)}</span></td>`;
+    }
+    const neg = isN(k) && /^-\s?\d/.test(String(v).trim());
+    return `<td class="${isN(k) ? "n" : ""}${neg ? " neg" : ""}">${esc(v)}</td>`;
+  };
+  const body = rows.map(r => "<tr>" + keys.map(k => cell(r,k)).join("") + "</tr>").join("");
+  $("tabel").innerHTML = head + (rows.length ? body : `<tr><td class="empty" colspan="${Math.max(keys.length,1)}">Tidak ada data yang cocok.</td></tr>`);
   $("info").textContent = rows.length ? "Menampilkan " + rows.length + " dari " + state.rows.length + " baris." : "";
-  if (!rows.length) $("tabel").innerHTML = head + '<tr><td class="empty" colspan="' + Math.max(cols.length,1) + '">Tidak ada data yang cocok.</td></tr>';
   $("tabel").querySelectorAll("th").forEach(th => th.onclick = () => {
-    const c = th.getAttribute("data-c");
-    state.sortDir = state.sortCol === c ? -state.sortDir : 1;
-    state.sortCol = c;
+    const k = th.getAttribute("data-c");
+    state.sortDir = state.sortCol === k ? -state.sortDir : 1;
+    state.sortCol = k;
     renderTable();
   });
 }
 
+function renderTabs(){
+  const t = $("tabs");
+  if (CONFIG.SHEETS.length < 2){ t.style.display = "none"; return; }
+  t.innerHTML = CONFIG.SHEETS.map((s,i) => `<button class="tab${i === state.active ? " on" : ""}" data-i="${i}">${esc(s.nama || s.sheet)}</button>`).join("");
+  t.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    state.active = Number(b.getAttribute("data-i"));
+    state.sortCol = ""; state.query = ""; $("cari").value = "";
+    state.chartSig = "";
+    renderTabs();
+    load();
+  });
+}
+
 function renderAll(){
-  analyze();
-  renderSelect();
+  $("chkWrap").style.display = cfg().kolomTerisi ? "" : "none";
+  checkCols();
   renderKpi();
   renderChart();
   renderTable();
+}
+
+function demoRows(){
+  const hari = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+  const id = n => Math.round(n).toLocaleString("id-ID");
+  const real = [6688000,11153000,9878000,6036000,7010000,7684000,6353000,5550000];
+  const qty = [22,37,32,24,20,26,17,20], struk = [15,26,22,17,15,19,14,14];
+  const promo = [281750,260900,198600,129950,463800,160600,267500,153400];
+  const rows = [];
+  for (let d = 1; d <= 31; d++){
+    const nama = hari[(d - 1 + 3) % 7];
+    const jenis = (nama === "Sabtu" || nama === "Minggu") ? "Weekend" : "Weekday";
+    const target = jenis === "Weekend" ? 12288900 : nama === "Jumat" ? 9777300 : 8192600;
+    const i = d - 1, ada = i < real.length;
+    rows.push({
+      "TGL": d + " Oktober 2026", "Nama Hari": nama, "Jenis Hari": jenis,
+      "QTY": ada ? String(qty[i]) : "", "STRUK/TRANSAKSI": ada ? String(struk[i]) : "0",
+      "BRUTTO": ada ? id(real[i]) : "", "PROMOTION": ada ? id(promo[i]) : "",
+      "NETTO": ada ? id(real[i] - promo[i]) : "0",
+      "TARGET (Rp)": id(target),
+      "TARGET (%)": (target / 299000000 * 100).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2}) + "%",
+      "REALISASI": ada ? id(real[i]) : "",
+      "GAP": ada ? id(real[i] - target) : "-" + id(target),
+      "ACHV %": ada ? Math.round(real[i] / target * 100) + "%" : "0%"
+    });
+  }
+  return rows;
 }
 
 async function load(){
   if (state.busy) return;
   state.busy = true;
   setStatus("load", "Memuat...");
+  const c = cfg();
   try {
     let data;
     if (isDemo){
-      data = DEMO;
+      data = state.active === 0 ? demoRows() : [];
     } else {
-      const url = CONFIG.API_URL + (CONFIG.API_URL.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();
-      const res = await fetch(url, {cache:"no-store"});
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      data = await res.json();
+      const h = c.header || 1, s = c.start || (h + 1);
+      const q = "sheet=" + encodeURIComponent(c.sheet) + "&header=" + h + "&start=" + s + "&t=" + Date.now();
+      const url = CONFIG.API_URL + (CONFIG.API_URL.indexOf("?") > -1 ? "&" : "?") + q;
+      const resp = await fetch(url, {cache:"no-store"});
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      data = await resp.json();
+      if (data && data.error) throw new Error(data.error + (data.sheet_tersedia ? " (sheet yang ada: " + data.sheet_tersedia.join(", ") + ")" : ""));
       if (!Array.isArray(data)) throw new Error("Format data bukan daftar baris");
     }
-    state.rows = data;
+    setData(data);
     renderAll();
     const now = new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     $("upd").textContent = "Diperbarui " + now;
     setStatus(isDemo ? "demo" : "", isDemo ? "Data contoh" : "Live");
+    if (!data.length) $("info").textContent = "Sheet terbaca tapi tidak ada baris data. Cek nilai header dan start di CONFIG.";
   } catch (e) {
     setStatus("err", "Gagal memuat");
     $("info").textContent = "Gagal memuat data: " + e.message + ". Data terakhir tetap ditampilkan.";
@@ -261,10 +401,8 @@ document.title = CONFIG.JUDUL;
 $("sub").textContent = isDemo ? "Mode contoh: isi API_URL di bagian CONFIG untuk memakai data spreadsheet kamu" : CONFIG.SUBJUDUL;
 $("reload").onclick = load;
 $("cari").oninput = e => { state.query = e.target.value; renderTable(); };
-$("pilihNilai").onchange = e => { state.valueCol = e.target.value; renderKpi(); renderChart(); };
-$("tBatang").onclick = () => { state.type = "bar"; $("tBatang").classList.add("on"); $("tGaris").classList.remove("on"); renderChart(); };
-$("tGaris").onclick = () => { state.type = "line"; $("tGaris").classList.add("on"); $("tBatang").classList.remove("on"); renderChart(); };
-
+$("chk").onchange = renderTable;
+renderTabs();
 load();
 if (!isDemo){
   setInterval(() => { if (!document.hidden) load(); }, Math.max(5, CONFIG.REFRESH_DETIK) * 1000);
