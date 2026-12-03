@@ -352,10 +352,10 @@ tr:hover td{background:#f8faff}
       <div class="chips"><span class="pill load" id="blnStatus"><i></i><span>Memuat...</span></span></div></div>
     <div class="warnbox" id="blnWarn" hidden></div>
     <section class="kpis" id="blnKpi"></section>
-    <section class="card sec"><div class="sh"><h2>Penjualan netto per bulan</h2></div><div class="cv" id="cvBln"></div></section>
+    <section class="card sec"><div class="sh"><h2>Penjualan (bruto) per bulan</h2></div><div class="cv" id="cvBln"></div></section>
     <section class="card sec"><div class="sh"><h2>Rincian per bulan</h2></div><div class="tw"><table id="blnTab"></table></div>
       <p class="note">Bulan berlabel "berjalan" belum penuh, jadi tidak dibandingkan dengan bulan lain.</p></section>
-    <section class="card sec"><div class="sh"><h2>Kategori terlaris</h2><select id="blnPilih" class="sel" aria-label="Pilih bulan"></select></div><div id="blnKat"></div></section>
+    <section class="card sec"><div class="sh"><h2>Kategori terlaris (netto)</h2><select id="blnPilih" class="sel" aria-label="Pilih bulan"></select></div><div id="blnKat"></div></section>
   </main>
 
 </div>
@@ -693,12 +693,12 @@ function gabungDsr(raw, hari){
   return raw.map(row => {
     const p = parseTgl(row[kT]), o = Object.assign({}, row);
     const x = p ? peta[p.y + "-" + z(p.m) + "-" + z(p.d)] : null;
-    o[kR] = x ? nf0(numv(x[5])) : ""; o[kS] = x ? String(numv(x[1])) : "0"; o[kQ] = x ? String(numv(x[2])) : "";
+    o[kR] = x ? nf0(numv(x[3])) : ""; o[kS] = x ? String(numv(x[1])) : "0"; o[kQ] = x ? String(numv(x[2])) : "";
     return o;
   });
 }
 function infoDsr(m, hari){
-  $("periode").textContent += " · realisasi dari Item DSR (netto)";
+  $("periode").textContent += " · realisasi dari Item DSR (bruto, tanpa paper bag)";
   const w = $("warn"), z = n => String(n).padStart(2, "0"), akhir = m.rows[m.rows.length - 1].p;
   const batas = akhir.y + "-" + z(akhir.m) + "-" + z(akhir.d);
   const terbaru = hari.length ? String(hari[hari.length - 1][0]) : "";
@@ -864,19 +864,19 @@ function perBulan(hari){
   list.forEach(m => {
     const y = +m.k.slice(0, 4), mo = +m.k.slice(5, 7);
     m.jml = new Date(y, mo, 0).getDate(); m.lengkap = m.hari >= m.jml;
-    m.atv = m.struk > 0 ? m.net / m.struk : NaN; m.upt = m.struk > 0 ? m.qty / m.struk : NaN; m.pp = m.bruto > 0 ? m.promo / m.bruto : NaN;
+    m.atv = m.struk > 0 ? m.bruto / m.struk : NaN; m.upt = m.struk > 0 ? m.qty / m.struk : NaN; m.pp = m.bruto > 0 ? m.promo / m.bruto : NaN;
   });
   return list;
 }
 
 function tampilDsr(r){
   const list = perBulan(r.hari);
-  const tot = r.hari.reduce((a, x) => ({struk:a.struk + x[1], net:a.net + x[5]}), {struk:0, net:0});
-  const tiles = [["Rentang tanggal", r.dari + " s/d " + r.sampai], ["Jumlah hari", nf0(r.hari.length) + " hari"], ["Total struk", nf0(tot.struk)], ["Total netto", rp(tot.net)]];
+  const tot = r.hari.reduce((a, x) => ({struk:a.struk + x[1], bruto:a.bruto + x[3]}), {struk:0, bruto:0});
+  const tiles = [["Rentang tanggal", r.dari + " s/d " + r.sampai], ["Jumlah hari", nf0(r.hari.length) + " hari"], ["Total struk", nf0(tot.struk)], ["Total bruto", rp(tot.bruto)]];
   if (r.dikecualikan) tiles.push(["Paper bag dikecualikan", nf0(r.dikecualikan) + " baris"]);
   $("dsrKpi").innerHTML = tiles.map(t => `<article class="card kpi"><small>${esc(t[0])}</small><b style="font-size:18px">${esc(t[1])}</b></article>`).join("");
-  $("dsrTab").innerHTML = `<tr><th>Bulan</th><th>Hari</th><th>Struk</th><th>Qty</th><th>Netto</th></tr>` +
-    list.map(m => `<tr><td><b>${esc(bln(m.k))}</b>${m.lengkap ? "" : ' <span class="chip cm">sebagian</span>'}</td><td>${m.hari}</td><td>${nf0(m.struk)}</td><td>${nf0(m.qty)}</td><td>${nf0(m.net)}</td></tr>`).join("");
+  $("dsrTab").innerHTML = `<tr><th>Bulan</th><th>Hari</th><th>Struk</th><th>Qty</th><th>Bruto</th><th>Netto</th></tr>` +
+    list.map(m => `<tr><td><b>${esc(bln(m.k))}</b>${m.lengkap ? "" : ' <span class="chip cm">sebagian</span>'}</td><td>${m.hari}</td><td>${nf0(m.struk)}</td><td>${nf0(m.qty)}</td><td>${nf0(m.bruto)}</td><td>${nf0(m.net)}</td></tr>`).join("");
   $("dsrHasil").hidden = false; $("dsrKirim").disabled = false;
 }
 
@@ -916,20 +916,20 @@ function renderBulan(){
   }
   w.hidden = true;
   $("blnSub").textContent = bln(L[0].k) + " sampai " + bln(L[L.length - 1].k) + " · " + L.length + " bulan";
-  const full = L.filter(m => m.lengkap), tot = L.reduce((a, m) => a + m.net, 0);
-  const best = full.length ? full.reduce((a, m) => m.net > a.net ? m : a) : null;
-  const avg = full.length ? full.reduce((a, m) => a + m.net, 0) / full.length : NaN;
+  const full = L.filter(m => m.lengkap), tot = L.reduce((a, m) => a + m.bruto, 0);
+  const best = full.length ? full.reduce((a, m) => m.bruto > a.bruto ? m : a) : null;
+  const avg = full.length ? full.reduce((a, m) => a + m.bruto, 0) / full.length : NaN;
   const tiles = [
-    ["Total netto", rp(tot), "seluruh bulan yang ada"],
+    ["Total penjualan (bruto)", rp(tot), "seluruh bulan yang ada"],
     ["Rata-rata per bulan", rp(avg), full.length ? "dari " + full.length + " bulan penuh" : "belum ada bulan penuh"],
-    ["Bulan terbaik", best ? rp(best.net) : "-", best ? bln(best.k) : "-"]
+    ["Bulan terbaik", best ? rp(best.bruto) : "-", best ? bln(best.k) : "-"]
   ];
   $("blnKpi").innerHTML = tiles.map(t => `<article class="card kpi"><small>${esc(t[0])}</small><b>${esc(t[1])}</b><span>${esc(t[2])}</span></article>`).join("");
   chartBulan();
   $("blnTab").innerHTML = `<tr><th>Bulan</th><th>Hari</th><th>Struk</th><th>Qty</th><th>Bruto</th><th>Promosi</th><th>Netto</th><th>Promo %</th><th>ATV</th><th>UPT</th><th>vs bln lalu</th></tr>` +
     L.map((m, i) => {
-      const pv = L[i - 1], d = (i > 0 && m.lengkap && pv.lengkap) ? m.net / pv.net - 1 : NaN;
-      return `<tr><td><b>${esc(bln(m.k))}</b>${m.lengkap ? "" : ' <span class="chip cm">berjalan</span>'}</td><td>${m.hari}</td><td>${nf0(m.struk)}</td><td>${nf0(m.qty)}</td><td>${nf0(m.bruto)}</td><td>${nf0(m.promo)}</td><td><b>${nf0(m.net)}</b></td><td>${pct(m.pp)}</td><td>${isFinite(m.atv) ? nf0(m.atv) : "-"}</td><td>${isFinite(m.upt) ? nf2(m.upt) : "-"}</td><td class="${d < 0 ? "neg" : d > 0 ? "pos" : ""}">${signPct(d)}</td></tr>`;
+      const pv = L[i - 1], d = (i > 0 && m.lengkap && pv.lengkap) ? m.bruto / pv.bruto - 1 : NaN;
+      return `<tr><td><b>${esc(bln(m.k))}</b>${m.lengkap ? "" : ' <span class="chip cm">berjalan</span>'}</td><td>${m.hari}</td><td>${nf0(m.struk)}</td><td>${nf0(m.qty)}</td><td><b>${nf0(m.bruto)}</b></td><td>${nf0(m.promo)}</td><td>${nf0(m.net)}</td><td>${pct(m.pp)}</td><td>${isFinite(m.atv) ? nf0(m.atv) : "-"}</td><td>${isFinite(m.upt) ? nf2(m.upt) : "-"}</td><td class="${d < 0 ? "neg" : d > 0 ? "pos" : ""}">${signPct(d)}</td></tr>`;
     }).join("");
   const ks = Array.from(new Set(bl.kat.map(x => x[0].slice(0, 7)))).sort().reverse();
   const cur = $("blnPilih").value;
@@ -944,12 +944,12 @@ function chartBulan(){
   if (!n){ host.innerHTML = ""; return; }
   const W = Math.max(300, Math.floor(host.clientWidth || 640)), H = W < 520 ? 250 : 300, m = {l:12, r:12, t:26, b:34};
   const iw = W - m.l - m.r, ih = H - m.t - m.b, band = iw / n, bw = Math.min(46, band * 0.62);
-  const mx = Math.max.apply(null, L.map(x => x.net)) || 1, y = v => m.t + ih - (v / mx) * ih;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik batang penjualan netto per bulan"><line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/>`;
+  const mx = Math.max.apply(null, L.map(x => x.bruto)) || 1, y = v => m.t + ih - (v / mx) * ih;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik batang penjualan bruto per bulan"><line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/>`;
   L.forEach((x, i) => {
     const cx = m.l + band * i + band / 2;
-    s += `<rect x="${cx - bw / 2}" y="${y(x.net)}" width="${bw}" height="${Math.max(1, y(0) - y(x.net))}" rx="4" fill="${x.lengkap ? "#2557d6" : "#9db4e8"}"/>`;
-    if (band >= 38) s += `<text class="ax" x="${cx}" y="${y(x.net) - 7}" text-anchor="middle">${nf0(x.net / 1e6)}</text>`;
+    s += `<rect x="${cx - bw / 2}" y="${y(x.bruto)}" width="${bw}" height="${Math.max(1, y(0) - y(x.bruto))}" rx="4" fill="${x.lengkap ? "#2557d6" : "#9db4e8"}"/>`;
+    if (band >= 38) s += `<text class="ax" x="${cx}" y="${y(x.bruto) - 7}" text-anchor="middle">${nf0(x.bruto / 1e6)}</text>`;
     s += `<text class="ax" x="${cx}" y="${H - 11}" text-anchor="middle">${esc(BLN_NAMA[+x.k.slice(5, 7)].slice(0, 3))}</text>`;
   });
   host.innerHTML = s + `</svg>`;
