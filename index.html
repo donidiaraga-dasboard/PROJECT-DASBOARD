@@ -330,7 +330,7 @@ tr:hover td{background:#f8faff}
       <label class="drop" id="dz" for="dsrFile">
         <span data-i="upload" data-s="30" style="display:flex"></span>
         <b id="dzTxt">Pilih file atau seret ke sini</b>
-        <small>Format .xlsx dari Item DSR Report. Nama dan kontak pelanggan tidak ikut dikirim.</small>
+        <small>Format .xlsx dari Item DSR Report. Nama dan kontak pelanggan tidak ikut dikirim, dan paper bag harga 3.000 dan 5.000 tidak dihitung.</small>
         <input type="file" id="dsrFile" accept=".xlsx,.xls" hidden>
       </label>
       <div class="warnbox" id="dsrErr" hidden style="margin:14px 0 0"></div>
@@ -684,16 +684,45 @@ function showApp(){
 function startTimer(){ stopTimer(); if (!isDemo) state.timer = setInterval(() => { if (!document.hidden) load(); }, Math.max(15, CONFIG.REFRESH_DETIK) * 1000); }
 function stopTimer(){ if (state.timer){ clearInterval(state.timer); state.timer = null; } }
 
+function gabungDsr(raw, hari){
+  if (!raw.length) return raw;
+  const keys = Object.keys(raw[0]), f = n => keys.find(k => norm(k) === norm(n));
+  const kT = f("TGL"), kR = f("REALISASI") || "REALISASI", kS = f("STRUK/TRANSAKSI") || "STRUK/TRANSAKSI", kQ = f("QTY") || "QTY";
+  const peta = {}; hari.forEach(x => { peta[String(x[0])] = x; });
+  const z = n => String(n).padStart(2, "0");
+  return raw.map(row => {
+    const p = parseTgl(row[kT]), o = Object.assign({}, row);
+    const x = p ? peta[p.y + "-" + z(p.m) + "-" + z(p.d)] : null;
+    o[kR] = x ? nf0(numv(x[5])) : ""; o[kS] = x ? String(numv(x[1])) : "0"; o[kQ] = x ? String(numv(x[2])) : "";
+    return o;
+  });
+}
+function infoDsr(m, hari){
+  $("periode").textContent += " · realisasi dari Item DSR (netto)";
+  const w = $("warn"), z = n => String(n).padStart(2, "0"), akhir = m.rows[m.rows.length - 1].p;
+  const batas = akhir.y + "-" + z(akhir.m) + "-" + z(akhir.d);
+  const terbaru = hari.length ? String(hari[hari.length - 1][0]) : "";
+  if (m.hariJalan === 0){ w.hidden = false; w.textContent = "Belum ada data DSR untuk " + BLN_NAMA[m.bulan] + " " + m.tahun + ". Unggah file di menu Item DSR."; }
+  else if (terbaru > batas){ w.hidden = false; w.textContent = "Data DSR sudah sampai " + terbaru + ", tetapi target bulan itu belum ada di sheet 2_DAILY_. Perbarui sheet target agar bulan berjalan tampil di sini."; }
+}
+
 async function load(){
   if (state.busy) return;
   const s = readSess();
   if (!s){ showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
   state.busy = true; setStatus("load", "Memuat...");
   try {
-    const r = await api({aksi:"data", token:s.token, sheet:CONFIG.SHEET.nama, header:CONFIG.SHEET.header, start:CONFIG.SHEET.start});
-    if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+    const [r, d] = await Promise.all([
+      api({aksi:"data", token:s.token, sheet:CONFIG.SHEET.nama, header:CONFIG.SHEET.header, start:CONFIG.SHEET.start}),
+      api({aksi:"dsr_baca", token:s.token})
+    ]);
+    if ((r && r.error === "unauthorized") || (d && d.error === "unauthorized")){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
     if (!Array.isArray(r)) throw new Error((r && r.error) || "Format data tidak dikenal");
-    state.raw = r; state.model = buildModel(r); renderAll();
+    let raw = r, dsrAda = false;
+    if (d && Array.isArray(d.hari) && (d.hari.length || !isDemo)){ raw = gabungDsr(r, d.hari); dsrAda = true; }
+    else if (!isDemo) throw new Error((d && d.error) || "Data DSR tidak bisa dibaca");
+    state.raw = raw; state.model = buildModel(raw); renderAll();
+    if (dsrAda && state.model && !state.model.error) infoDsr(state.model, d.hari);
     $("tUpd").textContent = "Diperbarui " + new Date().toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
     setStatus(isDemo ? "demo" : "ok", isDemo ? "Data contoh" : "Live");
   } catch (e) {
@@ -771,13 +800,14 @@ function agregasiDsr(aoa){
   for (let i = 0; i < Math.min(aoa.length, 40); i++) if (aoa[i] && String(aoa[i][0]).trim() === "Order No"){ h = i; break; }
   if (h < 0) return {error:"Format tidak dikenali: baris judul 'Order No' tidak ditemukan. Pastikan ini file Item DSR Report."};
   const head = aoa[h].map(x => String(x == null ? "" : x).trim());
-  const c = {inv:head.indexOf("Invoice No"), tgl:head.indexOf("Order Date"), qty:head.indexOf("Quantity"), gross:head.indexOf("Gross Amount"), promo:head.indexOf("Promotion Value"), net:head.indexOf("Net Amount"), kat:head.indexOf("Category Lv.3")};
+  const c = {inv:head.indexOf("Invoice No"), tgl:head.indexOf("Order Date"), qty:head.indexOf("Quantity"), gross:head.indexOf("Gross Amount"), promo:head.indexOf("Promotion Value"), net:head.indexOf("Net Amount"), kat:head.indexOf("Category Lv.3"), sku:head.indexOf("Sku Name"), harga:head.indexOf("Sale Price")};
   const miss = Object.keys(c).filter(k => c[k] < 0);
   if (miss.length) return {error:"Kolom tidak ditemukan di file: " + miss.join(", ")};
-  const hari = {}, kat = {}; let baris = 0;
+  const hari = {}, kat = {}; let baris = 0, dikecualikan = 0;
   for (let i = h + 1; i < aoa.length; i++){
     const r = aoa[i]; if (!r) continue;
     const tg = tglIso(r[c.tgl]); if (!tg) continue;
+    if (/paper\s*bag/i.test(String(r[c.sku] || "")) && (numv(r[c.harga]) === 3000 || numv(r[c.harga]) === 5000)){ dikecualikan++; continue; }
     baris++;
     const d = hari[tg] || (hari[tg] = {inv:new Set(), qty:0, bruto:0, promo:0, net:0});
     d.inv.add(String(r[c.inv])); d.qty += numv(r[c.qty]); d.bruto += numv(r[c.gross]); d.promo += numv(r[c.promo]); d.net += numv(r[c.net]);
@@ -788,7 +818,7 @@ function agregasiDsr(aoa){
   if (!baris) return {error:"Tidak ada baris transaksi yang terbaca di file ini."};
   const hs = Object.keys(hari).sort();
   return {
-    baris, dari:hs[0], sampai:hs[hs.length - 1],
+    baris, dikecualikan, dari:hs[0], sampai:hs[hs.length - 1],
     hari: hs.map(t => { const d = hari[t]; return [t, d.inv.size, r2(d.qty), r2(d.bruto), r2(d.promo), r2(d.net)]; }),
     kategori: Object.keys(kat).sort().map(k => { const e = kat[k]; return [e.t, e.k, r2(e.qty), r2(e.net)]; })
   };
@@ -843,6 +873,7 @@ function tampilDsr(r){
   const list = perBulan(r.hari);
   const tot = r.hari.reduce((a, x) => ({struk:a.struk + x[1], net:a.net + x[5]}), {struk:0, net:0});
   const tiles = [["Rentang tanggal", r.dari + " s/d " + r.sampai], ["Jumlah hari", nf0(r.hari.length) + " hari"], ["Total struk", nf0(tot.struk)], ["Total netto", rp(tot.net)]];
+  if (r.dikecualikan) tiles.push(["Paper bag dikecualikan", nf0(r.dikecualikan) + " baris"]);
   $("dsrKpi").innerHTML = tiles.map(t => `<article class="card kpi"><small>${esc(t[0])}</small><b style="font-size:18px">${esc(t[1])}</b></article>`).join("");
   $("dsrTab").innerHTML = `<tr><th>Bulan</th><th>Hari</th><th>Struk</th><th>Qty</th><th>Netto</th></tr>` +
     list.map(m => `<tr><td><b>${esc(bln(m.k))}</b>${m.lengkap ? "" : ' <span class="chip cm">sebagian</span>'}</td><td>${m.hari}</td><td>${nf0(m.struk)}</td><td>${nf0(m.qty)}</td><td>${nf0(m.net)}</td></tr>`).join("");
