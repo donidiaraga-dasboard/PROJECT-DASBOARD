@@ -431,6 +431,37 @@ tr.latest td:first-child{box-shadow:inset 4px 0 0 #ea580c}
 @media(max-width:1100px){.sx-body{grid-template-columns:auto 1fr}.sx-last{grid-column:1/-1}}
 @media(max-width:640px){.sx-hero{padding:20px 18px 22px;border-radius:24px}.sx-top h1{font-size:25px}.sx-hero .chips{margin-left:0;width:100%}.sx-body{grid-template-columns:1fr;gap:20px;justify-items:center}.sx-mid{width:100%}.sx-last{width:100%}.sx-mid .rl{font-size:30px}.kpi b{font-size:22px}.sec{padding:18px 14px 14px;border-radius:20px}}
 .sx-hero .plbl span{opacity:1;color:rgba(255,255,255,.85)}
+/* ---------- PERBANDINGAN ---------- */
+.cp-hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 28px;color:#fff;background:radial-gradient(700px 320px at 95% -40%,rgba(52,211,153,.45),transparent 60%),radial-gradient(600px 300px at 0% 130%,rgba(251,146,60,.45),transparent 60%),linear-gradient(135deg,#0b1a45,#13307a 60%,#1d4bb8);box-shadow:0 18px 40px -20px rgba(16,41,107,.7)}
+.cp-hero h2{margin:0;font-size:28px;letter-spacing:-.5px}.cp-hero p{margin:4px 0 0;opacity:.78;font-size:14px}
+.cp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.cp-k{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px 16px;backdrop-filter:blur(8px)}
+.cp-k small{display:block;color:rgba(255,255,255,.72);font-size:12px;font-weight:600}
+.cp-k b{display:block;font-size:24px;margin-top:4px;letter-spacing:-.4px}
+.cp-k span{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.cp-up{color:#34d399}.cp-dn{color:#fb7185}
+.cp-sec{margin-top:18px}
+.cp-sec h3{margin:0 0 4px;font-size:16px}.cp-sec .sub{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.cp-leg{display:flex;gap:16px;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:6px;flex-wrap:wrap}
+.cp-leg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.cp-ins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.cp-in{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#f8faff;font-size:13px;line-height:1.45}
+.cp-in b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.cp-tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+.cp-t{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+.cp-t th{background:#f1f4fb;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;text-align:right;padding:10px 12px;white-space:nowrap;position:sticky;top:0}
+.cp-t th:first-child,.cp-t td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;font-weight:700}
+.cp-t th:first-child{background:#f1f4fb;z-index:2}
+.cp-t td{padding:10px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp-t tr.mut td{color:#9aa4b8}
+.cp-t tr.tot td{background:#eef3ff;font-weight:800}.cp-t tr.tot td:first-child{background:#eef3ff}
+.cp-t td small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.cp-g{display:inline-block;padding:3px 9px;border-radius:99px;font-weight:800;font-size:12px}
+.cp-g.u{background:var(--goodbg);color:var(--good)}.cp-g.d{background:var(--badbg);color:var(--bad)}.cp-g.n{background:#eef1f7;color:var(--muted)}
+.cp-sel{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.cp-sel select{height:42px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-weight:700;background:#fff;color:var(--text)}
+.cp-note{margin:12px 2px 0;color:var(--muted);font-size:12.5px;line-height:1.55}
+@media(max-width:820px){.cp-kpis{grid-template-columns:repeat(2,1fr)}.cp-ins{grid-template-columns:1fr}.cp-hero{padding:20px 18px}.cp-hero h2{font-size:23px}}
 </style>
 </head>
 <body>
@@ -504,6 +535,7 @@ tr.latest td:first-child{box-shadow:inset 4px 0 0 #ea580c}
       <button class="nv" data-p="dsr"><span data-i="upload" style="display:flex"></span>Item DSR</button>
       <button class="nv" data-p="harian"><span data-i="trend" style="display:flex"></span>Harian</button>
       <button class="nv" data-p="bulan"><span data-i="calendar" style="display:flex"></span>Bulanan</button>
+      <button class="nv" data-p="band"><span data-i="trend" style="display:flex"></span>Perbandingan</button>
       <button class="nv" data-p="link"><span data-i="layers" style="display:flex"></span>Link</button>
     </nav>
       <div class="sp"></div>
@@ -629,6 +661,29 @@ tr.latest td:first-child{box-shadow:inset 4px 0 0 #ea580c}
     <div class="lk-tabs" id="lkTabs" role="tablist"></div>
     <div id="lkBody"></div>
     <p class="lk-note">Ketuk bintang untuk menyematkan link yang sering dipakai ke bagian Favorit. Link terbuka di tab baru.</p>
+  </main>
+
+  <main id="pgBand" hidden>
+    <section class="cp-hero">
+      <h2>Perbandingan 2025 vs 2026</h2><p id="cpSub">Pertumbuhan penjualan Store 7005 dibanding tahun lalu pada periode yang sama</p>
+      <div class="cp-kpis" id="cpKpi"></div>
+    </section>
+    <section class="card cp-sec">
+      <h3>Penjualan per bulan</h3><p class="sub">Realisasi bruto, 2025 dan 2026 berdampingan</p>
+      <div class="cp-leg"><span><i style="background:#b7c2dc"></i>2025</span><span><i style="background:#2557d6"></i>2026</span></div>
+      <div id="cpChart"></div>
+      <div class="cp-ins" id="cpIns"></div>
+    </section>
+    <section class="card cp-sec">
+      <h3>Tabel analisa per bulan</h3><p class="sub">Bulan berjalan dibandingkan dengan tanggal yang sama di 2025</p>
+      <div class="cp-tw"><table class="cp-t" id="cpTab"></table></div>
+      <p class="cp-note" id="cpNote"></p>
+    </section>
+    <section class="card cp-sec">
+      <h3>Perbandingan harian</h3>
+      <div class="cp-sel"><label for="cpBln" style="font-weight:700;font-size:13px">Bulan</label><select id="cpBln"></select></div>
+      <div class="cp-tw"><table class="cp-t" id="cpDay" style="min-width:640px"></table></div>
+    </section>
   </main>
 
   <main id="pgBulan" hidden>
@@ -1095,7 +1150,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 let page = "sales";
 function goPage(p){
   page = p;
-  ["Sales","Dsr","Harian","Bulan","Link"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
+  ["Sales","Dsr","Harian","Bulan","Link","Band"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
   document.querySelectorAll("nav.menu .nv").forEach(b => {
     const on = b.dataset.p === p; b.classList.toggle("on", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -1103,6 +1158,7 @@ function goPage(p){
   if (p === "bulan") loadBulan();
   if (p === "harian") renderHarian();
   if (p === "link") renderLink();
+  if (p === "band") renderBand();
   if (p === "sales" && state.model && !state.model.error) setTimeout(() => { chartDay(state.model); chartCum(state.model); }, 0);
   window.scrollTo(0, 0);
 }
@@ -1468,6 +1524,95 @@ $("lkBody").addEventListener("click", e => {
   const f = lkFav(), t = b.dataset.t, i = f.indexOf(t); if (i > -1) f.splice(i, 1); else f.push(t);
   lkSave(); renderLink();
 });
+/* ---------- PERBANDINGAN ---------- */
+const H25 = {"1":[[1,46,32,10868002,1067002,11700000],[2,56,31,14264007,1324707,12900000],[3,56,15,11116001,1497201,12900000],[4,82,38,17976000,1852600,9600000],[5,67,29,21819000,2423600,9600000],[6,27,14,6893000,409150,9600000],[7,27,15,7513000,395600,9600000],[8,26,13,5910000,810000,11400000],[9,38,21,8718000,368700,13200000],[10,44,23,13364000,832200,13200000],[11,40,16,10594000,310600,10800000],[12,36,20,8618000,376500,9000000],[13,16,9,4392000,731200,9000000],[14,18,10,3420000,638300,9000000],[15,27,16,6007000,708460,9300000],[16,31,16,8481000,547600,10800000],[17,20,8,5250000,623500,10800000],[18,40,22,9920000,721200,8400000],[19,20,10,4296000,711090,8400000],[20,15,10,4133000,654000,8400000],[21,31,18,6687000,null,8400000],[22,105,23,22651000,2948900,8700000],[23,36,16,6808000,907800,10200000],[24,41,28,9301000,1795300,10200000],[25,74,34,15890000,3845600,8700000],[26,53,28,12707000,3378900,8700000],[27,40,28,9446000,1036500,8700000],[28,46,20,12084000,1850600,8700000],[29,60,31,11272000,824300,9300000],[30,25,15,6259000,836000,10800000],[31,37,0,9169000,1848300,null]],"2":[[1,42,26,8682000,735600,10725000],[2,33,20,7903000,376100,11825000],[3,47,22,13827000,611500,11825000],[4,38,22,9338000,377300,10400000],[5,36,22,7854000,544600,8800000],[6,24,16,6943000,168700,8800000],[7,28,20,7272000,228400,8800000],[8,32,18,8330000,1328900,10450000],[9,50,26,12004000,1551700,12100000],[10,31,13,6819000,586500,12100000],[11,30,20,6618000,583800,9900000],[12,27,15,4789000,547000,8250000],[13,16,11,3064000,49000,8250000],[14,31,14,7421000,1000010,8250000],[15,32,21,8486000,821025,8525000],[16,51,26,12541000,1112500,9900000],[17,11,4,2321000,25000,9900000],[18,20,8,5636000,4591300,7700000],[19,29,22,5933000,131700,7700000],[20,30,19,7480000,493300,7700000],[21,34,16,7466000,260725,7700000],[22,29,18,5931000,493925,7975000],[23,31,22,7477000,1223300,9350000],[24,20,11,3812000,152760,9350000],[25,39,19,8419000,178900,7975000],[26,17,12,3881000,246660,7975000],[27,26,14,4864000,448465,7975000],[28,16,8,2798000,89400,7975000]],"3":[[1,38,24,11006000,505150,10073880.9],[2,56,12,12736000,1201250,13865126.4],[3,23,12,4069000,423700,13865126.4],[4,16,15,3246000,161850,10073880.9],[5,24,13,4830000,487900,10073880.9],[6,17,6,3707000,521100,10073880.9],[7,24,6,4362000,368550,10073880.9],[8,27,16,6959000,561750,11337629.4],[9,29,18,6863000,432450,12601377.9],[10,20,11,5418000,683100,12601377.9],[11,30,17,7240000,489750,11987557.2],[12,46,15,10514000,1488250,8810132.4],[13,11,6,2993000,369750,8810132.4],[14,23,12,6526000,394500,8810132.4],[15,31,17,8115000,770400,10109988],[16,52,20,12423000,1040750,11337629.4],[17,42,12,13620000,1682250,11337629.4],[18,37,26,8299000,717900,8810132.4],[19,28,20,5900000,353450,8810132.4],[20,35,21,8931000,1051800,8810132.4],[21,58,30,11798000,718250,8810132.4],[22,52,33,12724000,1426400,11337629.4],[23,69,45,14651000,1689650,14153983.2],[24,55,6,14827000,1526100,14153983.2],[25,60,37,13506000,1931850,12601377.9],[26,81,47,16803000,2328850,12601377.9],[27,102,47,22276000,3170650,12601377.9],[28,45,20,11653000,1528150,12601377.9],[29,203,123,46113000,5989700,14442840],[30,178,113,41852000,1567050,17656371.9],[31,16,11,3276000,326700,17836907.4]],"4":[[1,50,33,11843000,1291150,18675000],[2,57,35,12639000,1015800,10275000],[3,109,50,26375000,2935900,9575000],[4,85,54,21967000,1804150,6975000],[5,76,44,17842000,1481600,6975000],[6,67,39,13755000,1371050,6975000],[7,61,37,12131000,1068100,6975000],[8,66,44,14458000,494400,7850000],[9,46,28,11698000,428000,8725000],[10,40,24,8870000,768400,8725000],[11,26,18,8084000,368400,8300000],[12,14,21,8862000,130600,6100000],[13,30,21,6400000,124500,6100000],[14,32,20,8200000,499600,6100000],[15,35,23,7619000,100000,7000000],[16,49,27,12189000,205600,7850000],[17,52,28,11262000,366350,7850000],[18,33,19,8468000,1140200,6100000],[19,29,15,7745000,837600,6100000],[20,53,28,13481000,1207300,6100000],[21,26,15,5600000,138450,6100000],[22,22,15,4528000,493300,7850000],[23,41,22,10039000,964600,9800000],[24,18,13,3418000,296000,9800000],[25,34,19,8722000,685300,8725000],[26,20,14,4718000,526400,8725000],[27,44,25,12034000,280100,8725000],[28,38,22,13174000,1244850,8725000],[29,29,17,7217000,1115250,10000000],[30,41,25,9249000,554550,12225000]],"5":[[1,44,22,9530000,729250,22410000],[2,30,15,7968000,608150,12330000],[3,54,33,13040000,1228800,11490000],[4,29,19,7771000,803400,8370000],[5,42,27,9209001,1235606,8370000],[6,42,27,7099001,656501,8370000],[7,28,20,6446000,246400,8370000],[8,45,27,11685000,920800,9420000],[9,36,20,13034000,1113875,10470000],[10,51,32,12025000,884450,10470000],[11,34,22,7827001,768601,9960000],[12,38,28,11954000,1286500,7320000],[13,12,11,3654000,126700,7320000],[14,8,16,6036001,164601,7320000],[15,23,16,6038000,391000,8400000],[16,25,15,7063000,482200,9420000],[17,28,20,6694000,145400,9420000],[18,26,17,6518000,207500,7320000],[19,29,19,5304001,672501,7320000],[20,23,17,9933000,207800,7320000],[21,27,18,7045000,501650,7320000],[22,17,6,1830000,165800,9420000],[23,32,20,7204000,882900,11760000],[24,31,18,7097000,789250,11760000],[25,50,27,12768000,2141235,10470000],[26,21,12,6047000,617050,10470000],[27,41,22,9051000,970750,10470000],[28,33,21,8505000,1185775,10470000],[29,32,19,11067000,969950,12000000],[30,26,17,7016000,754900,14670000],[31,28,17,6372000,504250,14670000]],"6":[[1,43,33,9475000,1364850,22410000],[2,24,18,5058000,304300,12330000],[3,24,16,4732000,532300,11490000],[4,26,19,6106000,387450,8370000],[5,35,24,6919000,421350,8370000],[6,42,20,10450000,1546452,8370000],[7,36,21,9865000,1633191,8370000],[8,38,20,9276000,1035010,9420000],[9,36,25,9526000,1223800,10470000],[10,25,17,5947000,701950,10470000],[11,51,26,10638001,561251,9960000],[12,22,13,5346000,170850,7320000],[13,18,13,5056000,139750,7320000],[14,37,20,8297000,325250,7320000],[15,22,16,4880000,146150,8400000],[16,35,21,8709000,342150,9420000],[17,28,18,8472000,287250,9420000],[18,41,24,10915000,1403550,7320000],[19,41,25,11329000,489100,7320000],[20,70,32,16640000,1630450,7320000],[21,51,30,12089000,685550,7320000],[22,53,30,14562001,916751,9420000],[23,29,19,7985000,728050,11760000],[24,32,21,8448000,1219300,11760000],[25,49,27,10936001,981101,10470000],[26,30,19,9142000,717650,10470000],[27,56,30,15282000,2217900,10470000],[28,68,33,15788000,2034250,10470000],[29,69,36,17249000,2294150,12000000],[30,29,21,7609000,871350,14670000]],"7":[[1,55,35,12541000,874150,11375000],[2,42,31,11692000,599200,12005000],[3,53,27,11169000,554800,12005000],[4,71,40,16807000,736550,12635000],[5,52,34,12990000,1829073,14560000],[6,76,44,18757001,2576615,14560000],[7,46,33,11552000,1516398,9625000],[8,50,33,11874000,733350,10885000],[9,41,24,10319000,926650,11375000],[10,55,31,16184001,1059851,11375000],[11,55,32,14379000,1379150,11375000],[12,85,51,21623000,2167500,13300000],[13,84,49,20286000,1592200,13300000],[14,34,22,9390000,589800,9625000],[15,63,27,18293000,2515750,10115000],[16,54,20,11672000,471300,10640000],[17,32,22,7416000,497300,11375000],[18,55,24,19039000,487950,12635000],[19,62,35,15958000,584500,13300000],[20,27,21,8513000,926700,13300000],[21,28,23,7466000,1592200,8225000],[22,44,25,11196000,531950,9450000],[23,16,13,4934000,246900,9450000],[24,28,22,7760000,25000,9485000],[25,51,27,14485000,1156000,10745000],[26,62,32,16380000,878000,14560000],[27,43,27,10889000,658000,14560000],[28,37,24,11245000,1516100,11375000],[29,27,17,5849000,582100,11375000],[30,65,26,15716000,1725600,7910000],[31,49,22,11103000,2066100,7910000]],"8":[[1,61,36,15135000,1641750,11420219.52],[2,69,29,17439000,1271160,14560779.89],[3,55,39,15952000,2230850,14560779.89],[4,23,14,5503000,173410,10385262.13],[5,29,19,5737000,145700,11420219.52],[6,52,35,12772000,607300,11420219.52],[7,28,21,5842000,668150,11420219.52],[8,37,25,7917000,1231102,12490865.1],[9,46,30,15373001,2731565,14560779.89],[10,57,31,13811000,2125402,14560779.89],[11,27,18,6999000,113800,9350304.732],[12,27,23,5885000,177450,10385262.13],[13,43,25,10631000,345350,10385262.13],[14,26,20,5404000,260700,10385262.13],[15,51,31,15659000,824350,11420219.52],[16,84,45,20808000,5342093,15595737.28],[17,68,38,13396000,2206677,15595737.28],[18,60,39,16276000,2648261,8850670.128],[19,22,15,6828000,133800,9885627.522],[20,30,20,8629000,1852800,9885627.522],[21,41,29,10871000,1331500,9885627.522],[22,44,24,12740000,1095600,9885627.522],[23,39,27,8937000,783400,10920584.92],[24,35,23,9401000,652700,10920584.92],[25,27,17,6167000,505300,9171863.802],[26,28,15,4574000,217900,10385262.13],[27,33,24,9435000,903200,10385262.13],[28,55,27,13009000,1658800,10385262.13],[29,36,21,9186000,1049900,11420219.52],[30,45,25,13237002,1774552,12490865.1],[31,54,28,10954000,1327700,12490865.1]],"9":[[1,47,26,10578000,377200,9920000],[2,26,18,5741000,220200,12648000],[3,56,38,12674000,632550,12648000],[4,53,33,12707000,1007900,9021000],[5,71,30,16470001,2450941,9920000],[6,42,26,9570000,1007580,9920000],[7,55,28,14080001,1972861,9920000],[8,18,14,4434000,435800,10850000],[9,24,18,5840000,1077449,12648000],[10,18,11,3366000,130600,12648000],[11,18,10,4794000,247900,8122000],[12,32,24,7582000,814500,9021000],[13,59,35,15757000,1919000,9021000],[14,27,20,7463000,590600,9021000],[15,37,24,8637000,713780,9920000],[16,18,12,4245001,113901,13547000],[17,19,13,3621000,315080,13547000],[18,17,12,3805000,372360,7688000],[19,37,22,7100001,367501,8587000],[20,52,26,12144002,1556362,8587000],[21,35,21,8015000,1223400,8587000],[22,25,11,8697000,136450,8587000],[23,20,13,4305000,323100,9486000],[24,19,12,4951000,515400,9486000],[25,24,15,6120000,351300,7967000],[26,58,26,14126000,2476800,9021000],[27,42,28,9974000,1323900,9021000],[28,56,29,12582000,1611100,9021000],[29,16,10,3886000,429000,10540000],[30,29,20,7237000,947030,11160000]],"10":[[1,28,19,6089000,671501,10080000],[2,36,22,9774000,749200,12852000],[3,34,24,6176000,301800,12852000],[4,45,32,11445000,1086500,9166500],[5,39,24,11769000,1268700,10080000],[6,42,26,11468000,1008102,10080000],[7,35,23,10112001,1489601,10080000],[8,34,16,9947001,836201,11025000],[9,32,18,7941003,583003,12852000],[10,53,33,12437000,1906860,12852000],[11,58,32,13835001,2030691,8253000],[12,25,17,7054001,1166761,9166500],[13,52,19,5978000,1223300,9166500],[14,26,18,6104000,727100,9166500],[15,39,23,9159000,1500450,10080000],[16,33,20,8097000,664400,13765500],[17,30,24,6710000,948400,13765500],[18,66,33,17179001,2019951,7812000],[19,31,20,7379000,958100,8725500],[20,20,15,5052000,650100,8725500],[21,20,14,5934000,530400,8725500],[22,38,20,11999000,1572400,8725500],[23,32,15,8085001,917351,9639000],[24,38,22,8242000,679000,9639000],[25,51,36,13368001,2086801,8095500],[26,48,27,13305001,2085701,9166500],[27,33,21,6543000,737100,9166500],[28,93,34,17065000,2109600,9166500],[29,35,24,11359000,985100,10710000],[30,31,18,7435000,658300,11340000],[31,25,15,4755000,225000,11340000]],"11":[[1,61,37,14963000,1142700,12210230],[2,46,24,11404002,1028402,12210230],[3,21,18,6359000,320900,8300690],[4,35,22,9311000,309806,9150590],[5,16,10,2924000,75000,9150590],[6,27,17,6729000,25000,9150590],[7,31,22,6977000,763900,9603870],[8,56,32,14684000,1924800,11785280],[9,45,28,13380000,1877480,11785280],[10,25,19,10523000,1993610,8499000],[11,25,14,6121002,911452,9150590],[12,65,15,7092001,854451,8300690],[13,28,17,6404000,689750,8300690],[14,48,22,12277001,1375001,8725640],[15,61,24,15179000,1943100,10482100],[16,42,26,8642000,915250,10482100],[17,6,4,1640000,90800,6799200],[18,24,15,5778000,205300,8045720],[19,22,14,6222000,490700,8045720],[20,18,12,4516000,700200,8045720],[21,17,17,5171000,516600,8555660],[22,30,11,8142000,1015650,10198800],[23,25,14,6454000,752900,10198800],[24,31,16,5697000,490650,6799200],[25,31,15,7047000,685400,7847410],[26,17,20,4241000,420950,7847410],[27,22,8,3386000,291550,7847410],[28,39,19,9718000,1089450,9603870],[29,44,19,10552000,1408900,13088460],[30,50,20,12137000,1180650,13088460]],"12":[[1,35,17,11109000,1422950,9240000],[2,28,11,7768000,893900,9680000],[3,30,15,8256000,1027100,9680000],[4,32,15,7090000,687400,9680000],[5,56,30,16711000,1374700,11080000],[6,49,30,14681000,1699400,13840000],[7,43,29,13719000,1391800,13840000],[8,26,14,7344000,691300,9240000],[9,55,28,13157000,1217380,10160000],[10,36,20,7828000,377000,10160000],[11,47,26,10897000,1665272,12000000],[12,36,21,9628000,1536548,12920000],[13,42,28,11772000,1722844,15240000],[14,48,28,13449000,1871752,15680000],[15,39,22,9745000,963200,9240000],[16,36,22,9736000,872600,10160000],[17,27,15,9181000,768650,10720000],[18,18,9,4890000,587050,11080000],[19,67,28,10686000,1060100,12920000],[20,30,16,7828000,7822000,15680000],[21,36,19,7492000,976000,15680000],[22,41,20,8577000,876100,12000000],[23,46,32,10582000,1346700,13840000],[24,44,23,12046000,1432900,14760000],[25,47,29,13707000,1423800,15680000],[26,35,20,9261000,1283900,15800000],[27,53,33,12109000,1507600,16160000],[28,35,27,8137000,806800,16160000],[29,28,23,7952000,799800,14760000],[30,33,26,8013000,741600,15680000],[31,51,36,12570000,1460650,17240000]]};
+const cpS = {sel:0};
+function cp26(m){
+  let rows = [];
+  if (m === 12){ try { rows = hrBuild().map(r => ({d:r.d, target:r.target, real:r.real, struk:r.struk, qty:r.qty, promo:r.promo})); } catch(e){ rows = []; } }
+  else if (HIST[m]){ const md = histModel(m); if (md && !md.error) rows = md.rows.map(r => ({d:r.d, target:r.target, real:r.filled ? r.real : null, struk:r.filled ? r.struk : null, qty:r.filled ? r.qty : null})); }
+  return rows;
+}
+function cpAgg(m){
+  const a = H25[m] || [], b = cp26(m), fl = b.filter(r => r.real != null && r.real > 0);
+  const last = fl.length ? Math.max(...fl.map(r => r.d)) : 0;
+  const s25 = a.filter(r => r[0] <= last), sum = (arr, f) => arr.reduce((s, x) => s + (f(x) || 0), 0);
+  const o = {m, last, ada:last > 0, hari:a.length,
+    b25full:sum(a, r => r[3]), t25full:sum(a, r => r[5]),
+    b25:sum(s25, r => r[3]), s25:sum(s25, r => r[2]), q25:sum(s25, r => r[1]), t25:sum(s25, r => r[5]), p25:sum(s25, r => r[4]),
+    b26:sum(fl, r => r.real), s26:sum(fl, r => r.struk), q26:sum(fl, r => r.qty), t26:sum(fl.filter(r => r.d <= last), r => r.target), t26full:sum(b, r => r.target)};
+  o.gr = o.ada && o.b25 > 0 ? o.b26 / o.b25 - 1 : null;
+  o.ach25 = o.t25 > 0 ? o.b25 / o.t25 : null; o.ach26 = o.t26 > 0 ? o.b26 / o.t26 : null;
+  o.atv25 = o.s25 > 0 ? o.b25 / o.s25 : null; o.atv26 = o.s26 > 0 ? o.b26 / o.s26 : null;
+  o.upt25 = o.s25 > 0 ? o.q25 / o.s25 : null; o.upt26 = o.s26 > 0 ? o.q26 / o.s26 : null;
+  return o;
+}
+const cpGr = v => v == null || !isFinite(v) ? '<span class="cp-g n">-</span>' : `<span class="cp-g ${v >= 0 ? "u" : "d"}">${v >= 0 ? "▲" : "▼"} ${nf1(Math.abs(v) * 100)}%</span>`;
+const cpRb = n => n == null || !isFinite(n) ? "-" : "Rp " + nf0(n / 1000) + " rb";
+const cpD = (a, b) => (a == null || b == null) ? "-" : (b >= a ? "+" : "") + nf0(b - a);
+function renderBand(){
+  const A = []; for (let m = 1; m <= 12; m++) A.push(cpAgg(m));
+  const ok = A.filter(x => x.ada);
+  const T = ok.reduce((t, x) => { t.b25 += x.b25; t.b26 += x.b26; t.s25 += x.s25; t.s26 += x.s26; t.q25 += x.q25; t.q26 += x.q26; t.t25 += x.t25; t.t26 += x.t26; return t; }, {b25:0, b26:0, s25:0, s26:0, q25:0, q26:0, t25:0, t26:0});
+  const gT = T.b25 > 0 ? T.b26 / T.b25 - 1 : null, full25 = A.reduce((s, x) => s + x.b25full, 0);
+  const atvG = T.s25 > 0 && T.s26 > 0 ? (T.b26 / T.s26) / (T.b25 / T.s25) - 1 : null;
+  const k = (l, v, s, c) => `<div class="cp-k"><small>${l}</small><b class="${c || ""}">${v}</b><span>${s}</span></div>`;
+  $("cpKpi").innerHTML =
+    k("Pertumbuhan total", gT == null ? "-" : (gT >= 0 ? "▲ " : "▼ ") + nf1(Math.abs(gT) * 100) + "%", ok.length ? "periode sama, " + ok.length + " bulan" : "belum ada data 2026", gT == null ? "" : gT >= 0 ? "cp-up" : "cp-dn") +
+    k("Realisasi 2026", rp(T.b26), "2025 periode sama " + rp(T.b25)) +
+    k("Total tahun 2025", rp(full25), "12 bulan penuh") +
+    k("ATV", atvG == null ? "-" : (atvG >= 0 ? "▲ " : "▼ ") + nf1(Math.abs(atvG) * 100) + "%", T.s26 ? cpRb(T.b25 / T.s25) + " → " + cpRb(T.b26 / T.s26) : "-", atvG == null ? "" : atvG >= 0 ? "cp-up" : "cp-dn");
+  /* grafik */
+  const W = 960, Hh = 250, pl = 44, pb = 28, pt = 12, mx = Math.max(...A.map(x => Math.max(x.b25full, x.ada ? x.b26 : 0)), 1) * 1.1, bw = (W - pl) / 12;
+  const Y = v => pt + (Hh - pt - pb) * (1 - v / mx), step = Math.ceil(mx / 4 / 5e7) * 5e7;
+  let s = `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto;display:block" role="img" aria-label="Perbandingan penjualan bulanan 2025 dan 2026">`;
+  for (let v = 0; v <= mx; v += step) s += `<line x1="${pl}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e4e9f3"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#667189">${nf0(v / 1e6)}</text>`;
+  A.forEach((x, i) => {
+    const x0 = pl + i * bw + bw * .17, w = bw * .31, v25 = x.ada ? x.b25 : x.b25full;
+    s += `<rect x="${x0}" y="${Y(v25)}" width="${w}" height="${Hh - pb - Y(v25)}" rx="4" fill="#b7c2dc"><title>${BLN_NAMA[x.m]} 2025: ${rp(v25)}</title></rect>`;
+    if (x.ada) s += `<rect x="${x0 + w + 3}" y="${Y(x.b26)}" width="${w}" height="${Hh - pb - Y(x.b26)}" rx="4" fill="#2557d6"><title>${BLN_NAMA[x.m]} 2026: ${rp(x.b26)}</title></rect>`;
+    s += `<text x="${pl + i * bw + bw / 2}" y="${Hh - 9}" text-anchor="middle" font-size="12" fill="#667189" font-weight="600">${BLN_NAMA[x.m].slice(0, 3)}</text>`;
+  });
+  $("cpChart").innerHTML = s + `</svg><div style="font-size:11.5px;color:var(--muted);margin-top:2px">Satuan: juta rupiah. Bulan berjalan memakai tanggal yang sama di 2025.</div>`;
+  /* insight */
+  const gs = ok.filter(x => x.gr != null).sort((a, b) => b.gr - a.gr), best25 = A.slice().sort((a, b) => b.b25full - a.b25full)[0];
+  const ins = [];
+  if (gs.length){ const a = gs[0], z = gs[gs.length - 1]; ins.push(["Pertumbuhan terbaik", `${BLN_NAMA[a.m]}: ${a.gr >= 0 ? "+" : ""}${nf1(a.gr * 100)}% (${rp(a.b25)} → ${rp(a.b26)})`], ["Paling lemah", `${BLN_NAMA[z.m]}: ${z.gr >= 0 ? "+" : ""}${nf1(z.gr * 100)}% (${rp(z.b25)} → ${rp(z.b26)})`]); }
+  ins.push(["Bulan terkuat 2025", `${BLN_NAMA[best25.m]} dengan ${rp(best25.b25full)}`]);
+  $("cpIns").innerHTML = ins.map(i => `<div class="cp-in"><b>${i[0]}</b>${i[1]}</div>`).join("");
+  /* tabel */
+  let h = `<thead><tr><th>Bulan</th><th>Bruto 2025</th><th>Bruto 2026</th><th>Selisih</th><th>Growth</th><th>Ach 2025</th><th>Ach 2026</th><th>Struk 25</th><th>Struk 26</th><th>ATV 25</th><th>ATV 26</th><th>UPT 25</th><th>UPT 26</th></tr></thead><tbody>`;
+  const ac = v => v == null ? "-" : `<span class="chip ${chipCls(v)}" style="padding:2px 9px">${nf1(v * 100)}%</span>`;
+  A.forEach(x => {
+    if (!x.ada){ h += `<tr class="mut"><td>${BLN_NAMA[x.m]}</td><td>${rp(x.b25full)}</td><td colspan="2" style="text-align:center">belum ada realisasi 2026</td><td>-</td><td>${x.t25full ? nf1(x.b25full / x.t25full * 100) + "%" : "-"}</td><td colspan="7"></td></tr>`; return; }
+    const part = x.last < x.hari ? `<small>s/d tgl ${x.last}</small>` : "";
+    h += `<tr><td>${BLN_NAMA[x.m]}${part}</td><td>${rp(x.b25)}</td><td>${rp(x.b26)}</td><td>${x.b26 >= x.b25 ? "+" : "-"}${rp(Math.abs(x.b26 - x.b25))}</td><td>${cpGr(x.gr)}</td><td>${ac(x.ach25)}</td><td>${ac(x.ach26)}</td><td>${nf0(x.s25)}</td><td>${x.s26 ? nf0(x.s26) : "-"}</td><td>${cpRb(x.atv25)}</td><td>${cpRb(x.atv26)}</td><td>${x.upt25 != null ? nf2(x.upt25) : "-"}</td><td>${x.upt26 != null ? nf2(x.upt26) : "-"}</td></tr>`;
+  });
+  const ta = T.t25 > 0 ? T.b25 / T.t25 : null, tb = T.t26 > 0 ? T.b26 / T.t26 : null;
+  h += `<tr class="tot"><td>Total${ok.length ? "<small>periode sama</small>" : ""}</td><td>${rp(T.b25)}</td><td>${rp(T.b26)}</td><td>${T.b26 >= T.b25 ? "+" : "-"}${rp(Math.abs(T.b26 - T.b25))}</td><td>${cpGr(gT)}</td><td>${ac(ta)}</td><td>${ac(tb)}</td><td>${nf0(T.s25)}</td><td>${nf0(T.s26)}</td><td>${T.s25 ? cpRb(T.b25 / T.s25) : "-"}</td><td>${T.s26 ? cpRb(T.b26 / T.s26) : "-"}</td><td>${T.s25 ? nf2(T.q25 / T.s25) : "-"}</td><td>${T.s26 ? nf2(T.q26 / T.s26) : "-"}</td></tr></tbody>`;
+  $("cpTab").innerHTML = h;
+  const kosong = A.filter(x => !x.ada).map(x => BLN_NAMA[x.m]).join(", ");
+  $("cpNote").textContent = "Realisasi = bruto. Ach = realisasi dibanding target pada periode yang sama. ATV = bruto per struk, UPT = qty per struk. " + (kosong ? "Bulan tanpa realisasi 2026 (" + kosong + ") tidak ikut total; Oktober dan November terisi setelah file Item DSR diunggah." : "");
+  /* harian */
+  const opt = ok.map(x => x.m), sel = $("cpBln");
+  if (!cpS.sel || opt.indexOf(cpS.sel) < 0) cpS.sel = opt.length ? opt[opt.length - 1] : 0;
+  sel.innerHTML = opt.map(m => `<option value="${m}"${m === cpS.sel ? " selected" : ""}>${BLN_NAMA[m]}</option>`).join("");
+  renderBandHari();
+}
+function renderBandHari(){
+  const m = cpS.sel, t = $("cpDay"); if (!m){ t.innerHTML = "<tbody><tr><td>Belum ada data 2026</td></tr></tbody>"; return; }
+  const a = {}; (H25[m] || []).forEach(r => { a[r[0]] = r; });
+  const rows = cp26(m).filter(r => r.real != null && r.real > 0);
+  let h = `<thead><tr><th>Tanggal</th><th>Bruto 2025</th><th>Bruto 2026</th><th>Selisih</th><th>Growth</th><th>Struk 25</th><th>Struk 26</th></tr></thead><tbody>`, t5 = 0, t6 = 0;
+  rows.forEach(r => {
+    const p = a[r.d] || [], b5 = p[3] || 0, hr = n => HARI_ID[(new Date(n, m - 1, r.d).getDay() + 6) % 7].slice(0, 3);
+    t5 += b5; t6 += r.real;
+    h += `<tr><td>${r.d} ${BLN_NAMA[m].slice(0, 3)}<small>${hr(2025)} → ${hr(2026)}</small></td><td>${b5 ? rp(b5) : "-"}</td><td>${rp(r.real)}</td><td>${b5 ? (r.real >= b5 ? "+" : "-") + rp(Math.abs(r.real - b5)) : "-"}</td><td>${cpGr(b5 ? r.real / b5 - 1 : null)}</td><td>${p[2] != null ? nf0(p[2]) : "-"}</td><td>${r.struk != null ? nf0(r.struk) : "-"}</td></tr>`;
+  });
+  h += `<tr class="tot"><td>Total</td><td>${rp(t5)}</td><td>${rp(t6)}</td><td>${t6 >= t5 ? "+" : "-"}${rp(Math.abs(t6 - t5))}</td><td>${cpGr(t5 ? t6 / t5 - 1 : null)}</td><td colspan="2"></td></tr></tbody>`;
+  t.innerHTML = h;
+}
+$("cpBln").addEventListener("change", e => { cpS.sel = +e.target.value; renderBandHari(); });
 })();
 </script>
 <script>
