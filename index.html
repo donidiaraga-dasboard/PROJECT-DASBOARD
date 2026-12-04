@@ -858,7 +858,7 @@ header.top .hbar{max-width:none}
     </section>
     <section class="card sec" id="dyCard" hidden>
       <div class="sh"><h2>Isi sheet DAILY</h2><span class="tag" id="dyTag">-</span></div>
-      <p class="note" style="margin:0 0 12px">Angka di bawah (tanpa paper bag Rp 3.000 dan Rp 5.000) ditulis ke sel hijau di spreadsheet DAILY: qty, brutto, promotion, transaksi per jam, Endless Aisle, EAC, dan sales per orang. Traffic diperkirakan dari transaksi per jam ditambah 1, dan tidak menimpa traffic yang sudah Anda isi.</p>
+      <p class="note" style="margin:0 0 12px">Angka di bawah (tanpa paper bag Rp 3.000 dan Rp 5.000) ditulis ke sel hijau di file DAILY yang tersambung (saat ini file uji coba salinan November; tanggal dihitung dari sel E1, jadi 1 Desember masuk ke baris ke-31): qty, brutto, promotion, transaksi per jam, Endless Aisle, EAC, dan sales per orang. Traffic diperkirakan dari transaksi per jam ditambah 1, dan tidak menimpa traffic yang sudah Anda isi.</p>
       <div class="tw"><table id="dyTab"></table></div>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px">
         <button class="btn-main" id="dyKirim" type="button" style="width:auto;padding:0 28px">Isi sheet DAILY</button>
@@ -2360,7 +2360,7 @@ async function dyKirim(){
     if (!r || !r.ok) throw new Error((r && r.error) || "Gagal mengisi sheet.");
     m.className = "okbox"; m.textContent = "Terisi: " + r.tanggal.length + " hari ke file " + r.file + ".";
     let html = "";
-    if (r.dilewati && r.dilewati.length) html += `<div class="df">Dilewati karena beda bulan dengan file DAILY: ${esc(r.dilewati.join(", "))}.</div>`;
+    if (r.dilewati && r.dilewati.length) html += `<div class="df">Dilewati karena di luar 31 baris tanggal pada file DAILY: ${esc(r.dilewati.join(", "))}.</div>`;
     if (r.orangTanpaBlok && r.orangTanpaBlok.length) html += `<div class="df">Tidak ada blok di tab 8_RUMUS untuk: ${esc(r.orangTanpaBlok.join(", "))}.</div>`;
     if (r.selisih && r.selisih.length) html += `<div class="df"><b>Angka lama yang diganti:</b><ul style="margin:6px 0 0 18px">${r.selisih.map(x => "<li>" + esc(x) + "</li>").join("")}</ul></div>`;
     $("dyRes").innerHTML = html;
