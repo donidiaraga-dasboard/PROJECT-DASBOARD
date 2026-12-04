@@ -1816,7 +1816,7 @@ function renderRa(){
   const T = L.reduce((t, a) => { t.s += a.struk; t.q += a.qty; t.b += a.bruto; t.us += a.us; t.uq += a.uq; return t; }, {s:0, q:0, b:0, us:0, uq:0});
   const tu = T.us > 0 ? T.uq / T.us : null, ta = T.s > 0 ? T.b / T.s : null, tg = parseFloat($("raTgt").value);
   const k = (l, v, s) => `<div class="ra-k"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
-  $("raKpi").innerHTML = k("UPT tim", tu == null ? "-" : nf2(tu), isFinite(tg) && tg > 0 && tu != null ? (tu >= tg ? "Di atas target " : "Di bawah target ") + nf2(tg) : "qty per struk") + k("ATV tim", ta == null ? "-" : "Rp " + nf0(ta / 1000) + " rb", "bruto per struk") + k("Total struk", nf0(T.s), nf0(T.q) + " qty") + k("RA aktif", L.length, raS.sel === "all" ? "tahun 2026" : BLN_NAMA[+raS.sel] + " 2026");
+  $("raKpi").innerHTML = k("UPT tim", tu == null ? "-" : nf2(tu), isFinite(tg) && tg > 0 && tu != null ? "Target " + nf2(tg) + ", tercapai " + nf0(tu / tg * 100) + "%" : "qty per struk") + k("ATV tim", ta == null ? "-" : "Rp " + nf0(ta / 1000) + " rb", "bruto per struk") + k("Total struk", nf0(T.s), nf0(T.q) + " qty") + k("RA aktif", L.length, raS.sel === "all" ? "tahun 2026" : BLN_NAMA[+raS.sel] + " 2026");
   $("raSub").textContent = L.length ? "Peringkat berdasarkan UPT, dibanding rata-rata tim " + (tu == null ? "" : nf2(tu)) : "Belum ada data. Unggah Item DSR lewat menu Item DSR.";
   const top = Math.max(...L.map(a => a.upt || 0), tg || 0, 1) * 1.12;
   const by = {upt:(a, b) => (b.upt || 0) - (a.upt || 0), n:(a, b) => a.n.localeCompare(b.n), struk:(a, b) => b.struk - a.struk, qty:(a, b) => b.qty - a.qty, bruto:(a, b) => b.bruto - a.bruto, atv:(a, b) => (b.atv || 0) - (a.atv || 0)};
@@ -1829,17 +1829,17 @@ function renderRa(){
     else if (!raS.adj && a.maxq >= 30) flags.push("Ada transaksi " + a.maxq + " qty yang menaikkan UPT.");
     return `<article class="ra-c" style="--tone:${c}"><div class="ra-h"><span class="ra-av">${esc(raIni(a.n))}</span><div><b>${esc(a.n)}</b><small>${nf0(a.struk)} struk</small></div><span class="ra-rk${i === 0 ? " r1" : ""}">#${i + 1}</span></div>
       <div class="ra-upt"><strong>${a.upt == null ? "-" : nf2(a.upt)}</strong>${dv == null ? "" : `<em class="${dv > .02 ? "u" : dv < -.02 ? "d" : "n"}">${dv >= 0 ? "▲" : "▼"} ${nf1(Math.abs(dv) * 100)}% vs tim</em>`}</div>
-      <div class="ra-lb">UPT</div>
-      <div class="ra-bar"><i style="width:${Math.min(100, (a.upt || 0) / top * 100)}%"></i>${tu ? `<s style="left:${tu / top * 100}%" title="Rata-rata tim"></s>` : ""}</div>
+      <div class="ra-lb">UPT${isFinite(tg) && tg > 0 && a.upt != null ? ` · target ${nf2(tg)} · tercapai ${nf0(a.upt / tg * 100)}%` : ""}</div>
+      <div class="ra-bar"><i style="width:${Math.min(100, (a.upt || 0) / top * 100)}%"></i>${tu ? `<s style="left:${tu / top * 100}%" title="Rata-rata tim"></s>` : ""}${isFinite(tg) && tg > 0 ? `<s style="left:calc(${Math.min(99.5, tg / top * 100)}% - 1px);background:#ea580c;width:3px" title="Target ${nf2(tg)}"></s>` : ""}</div>
       <div class="ra-st"><div><small>Struk</small><b>${nf0(a.struk)}</b></div><div><small>Qty</small><b>${nf0(a.qty)}</b></div><div><small>ATV</small><b>${a.atv ? nf0(a.atv / 1000) + " rb" : "-"}</b></div><div><small>Kontribusi</small><b>${nf1(kont * 100)}%</b></div></div>
       ${flags.map(f => `<div class="ra-flag">${esc(f)}</div>`).join("")}</article>`;
   }).join("") || `<div class="card" style="margin-top:16px">Belum ada data RA.</div>`;
   const cols = [["n", "RA"], ["struk", "Struk"], ["qty", "Qty"], ["upt", "UPT"], ["atv", "ATV"], ["bruto", "Bruto"]];
   const rows = L.slice().sort(by[raS.sort] || by.upt);
-  $("raTab").innerHTML = `<thead><tr>${cols.map(c => `<th data-s="${c[0]}" class="${raS.sort === c[0] ? "on" : ""}">${c[1]}</th>`).join("")}<th>Vs tim</th><th>Kontribusi</th></tr></thead><tbody>` + rows.map(a => {
+  $("raTab").innerHTML = `<thead><tr>${cols.map(c => `<th data-s="${c[0]}" class="${raS.sort === c[0] ? "on" : ""}">${c[1]}</th>`).join("")}<th>Vs tim</th><th>Vs target</th><th>Kontribusi</th></tr></thead><tbody>` + rows.map(a => {
     const dv = tu && a.upt != null ? a.upt / tu - 1 : null;
-    return `<tr><td>${esc(a.n)}</td><td>${nf0(a.struk)}</td><td>${nf0(a.qty)}</td><td><b>${a.upt == null ? "-" : nf2(a.upt)}</b></td><td>${a.atv ? "Rp " + nf0(a.atv / 1000) + " rb" : "-"}</td><td>${rp(a.bruto)}</td><td>${dv == null ? "-" : Math.abs(dv) < .02 ? `<span class="cp-g n">≈ setara</span>` : cpGr(dv)}</td><td>${T.b ? nf1(a.bruto / T.b * 100) + "%" : "-"}</td></tr>`;
-  }).join("") + `<tr class="tot"><td>Tim</td><td>${nf0(T.s)}</td><td>${nf0(T.q)}</td><td>${tu == null ? "-" : nf2(tu)}</td><td>${ta ? "Rp " + nf0(ta / 1000) + " rb" : "-"}</td><td>${rp(T.b)}</td><td></td><td>100%</td></tr></tbody>`;
+    return `<tr><td>${esc(a.n)}</td><td>${nf0(a.struk)}</td><td>${nf0(a.qty)}</td><td><b>${a.upt == null ? "-" : nf2(a.upt)}</b></td><td>${a.atv ? "Rp " + nf0(a.atv / 1000) + " rb" : "-"}</td><td>${rp(a.bruto)}</td><td>${dv == null ? "-" : Math.abs(dv) < .02 ? `<span class="cp-g n">≈ setara</span>` : cpGr(dv)}</td><td>${isFinite(tg) && tg > 0 && a.upt != null ? `<span class="cp-g ${a.upt >= tg ? "u" : "d"}">${a.upt >= tg ? "Tercapai" : "-" + nf2(tg - a.upt)}</span>` : "-"}</td><td>${T.b ? nf1(a.bruto / T.b * 100) + "%" : "-"}</td></tr>`;
+  }).join("") + `<tr class="tot"><td>Tim</td><td>${nf0(T.s)}</td><td>${nf0(T.q)}</td><td>${tu == null ? "-" : nf2(tu)}</td><td>${ta ? "Rp " + nf0(ta / 1000) + " rb" : "-"}</td><td>${rp(T.b)}</td><td></td><td>${isFinite(tg) && tg > 0 && tu != null ? `<span class="cp-g ${tu >= tg ? "u" : "d"}">${tu >= tg ? "Tercapai" : "-" + nf2(tg - tu)}</span>` : ""}</td><td>100%</td></tr></tbody>`;
   $("raNote").textContent = "Paper bag Rp 3.000 dan Rp 5.000 tidak dihitung. UPT = qty dibagi struk. Struk dihitung per RA yang melayani transaksi. " + (raS.adj ? "Transaksi 30 qty ke atas (borongan) dikeluarkan dari UPT supaya penilaian adil; bruto, qty, dan struk di tabel tetap utuh." : "");
   /* tren */
   const tr = ms.map(m => ({m, L:raAgg([m], raS.adj)})), names = Array.from(new Set([].concat(...tr.map(x => x.L.map(a => a.n))))).sort();
@@ -1849,8 +1849,9 @@ function renderRa(){
 }
 $("raBln").addEventListener("change", e => { raS.sel = e.target.value; renderRa(); });
 $("raAdj").addEventListener("change", e => { raS.adj = e.target.checked; renderRa(); });
-try { const t = localStorage.getItem("raTgt"); if (t) $("raTgt").value = t; } catch(e){}
-$("raTgt").addEventListener("input", e => { try { localStorage.setItem("raTgt", e.target.value); } catch(x){} renderRa(); });
+let _t = null; try { _t = localStorage.getItem("raTgt2"); } catch(e){}
+$("raTgt").value = _t != null && _t !== "" ? _t : "2";
+$("raTgt").addEventListener("input", e => { try { localStorage.setItem("raTgt2", e.target.value); } catch(x){} renderRa(); });
 $("raTab").addEventListener("click", e => { const t = e.target.closest("th[data-s]"); if (t){ raS.sort = t.dataset.s; renderRa(); } });
 })();
 </script>
