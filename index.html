@@ -297,7 +297,7 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
 .userchip .nm{color:#fff;padding:0 6px 0 2px}
 .pb.blue{background:rgba(255,255,255,.16);color:#fff}.pb.blue:hover{background:rgba(255,255,255,.28)}
 .pb.org{background:linear-gradient(135deg,#f97316,#ea580c)}
-@media(max-width:1000px){.hdate{display:none}}
+@media(max-width:1440px){.hdate{display:none}}
 @media(max-width:860px){.hbar{flex-wrap:wrap;gap:10px 12px;padding:10px 14px 12px}.sp{display:block}nav.menu{order:3;width:100%;overflow-x:auto;scrollbar-width:none}nav.menu::-webkit-scrollbar{display:none}.nv{padding:9px 14px;flex:1;justify-content:center}.userchip .nm{display:none}.userchip{padding-right:5px}}
 @media(max-width:520px){.nv{font-size:12.5px;gap:6px;padding:9px 11px}.nv svg{width:15px;height:15px}.brand b{font-size:15px}}
 .brand{flex:none}.brand b,.brand span{white-space:nowrap}
@@ -305,6 +305,35 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
 .userchip .nm{max-width:120px}
 @media(max-width:1180px){.pb.blue span:last-child{display:none}.pb.blue{padding:8px 10px}.brand span.tokoName{display:none}}
 @media(max-width:520px){.nv>span:first-child{display:none !important}.nv{padding:9px 10px}nav.menu{padding:4px}}
+@media(max-width:520px){.nv{padding:9px 7px;font-size:12px;flex:1 0 auto}nav.menu{justify-content:space-between}}
+/* ---------- LINK ---------- */
+.lk-hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 28px;color:#fff;background:radial-gradient(700px 300px at 92% -30%,rgba(251,146,60,.55),transparent 60%),radial-gradient(600px 300px at 0% 130%,rgba(99,140,255,.5),transparent 60%),linear-gradient(135deg,#0b1a45,#13307a 60%,#1d4bb8);display:flex;align-items:center;gap:22px;flex-wrap:wrap;box-shadow:0 18px 40px -20px rgba(16,41,107,.7)}
+.lk-hero h2{margin:0;font-size:28px;letter-spacing:-.5px}.lk-hero p{margin:4px 0 0;opacity:.78;font-size:14px}
+.lk-hero .sp{flex:1}
+.lk-search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:0 16px;height:50px;min-width:min(340px,100%);backdrop-filter:blur(8px)}
+.lk-search input{flex:1;border:0;outline:0;background:transparent;color:#fff;font-size:15px;min-width:0}
+.lk-search input::placeholder{color:rgba(255,255,255,.65)}
+.lk-tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}.lk-tabs::-webkit-scrollbar{display:none}
+.lk-tab{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--muted);font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.lk-tab b{font-size:11.5px;background:#eef1f7;border-radius:99px;padding:1px 8px;color:var(--muted)}
+.lk-tab.on{background:var(--primary);color:#fff;border-color:var(--primary)}.lk-tab.on b{background:rgba(255,255,255,.2);color:#fff}
+.lk-sec{margin-top:18px}
+.lk-sec h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px}
+.lk-sec h3 i{width:10px;height:22px;border-radius:6px;display:inline-block}
+.lk-sec h3 small{color:var(--muted);font-weight:500;font-size:12.5px}
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lk-c{position:relative;display:flex;gap:13px;align-items:center;text-decoration:none;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 44px 14px 14px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.lk-c:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(23,53,127,.55);border-color:#c5d2f2}
+.lk-ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;letter-spacing:.3px}
+.lk-t{min-width:0}.lk-t b{display:block;font-size:14.5px;line-height:1.25}
+.lk-t span{display:block;font-size:12.3px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk-t em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:6px;padding:2px 8px;border-radius:99px;background:#eef1f7;color:#5b667f}
+.lk-t em.ds{background:#fff0e0;color:#b45309}
+.lk-star{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:10px;background:transparent;cursor:pointer;color:#c3cadb;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.lk-star:hover{background:#f3f6fc;color:#f59e0b}.lk-star.on{color:#f59e0b}
+.lk-empty{padding:30px;text-align:center;color:var(--muted)}
+.lk-note{margin:18px 2px 0;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.lk-hero{padding:20px 18px;border-radius:22px}.lk-hero h2{font-size:23px}.lk-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -363,6 +392,7 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
       <button class="nv" data-p="dsr"><span data-i="upload" style="display:flex"></span>Item DSR</button>
       <button class="nv" data-p="harian"><span data-i="trend" style="display:flex"></span>Harian</button>
       <button class="nv" data-p="bulan"><span data-i="calendar" style="display:flex"></span>Bulanan</button>
+      <button class="nv" data-p="link"><span data-i="layers" style="display:flex"></span>Link</button>
     </nav>
       <div class="sp"></div>
       <div class="hdate" title="Tanggal hari ini"><i></i><span id="hDate">-</span></div>
@@ -475,6 +505,17 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
       <article class="hr-card"><h3>Laju bulan</h3><p class="s">Realisasi kumulatif dibanding target berjalan</p><div id="hrPaceBox"></div></article>
     </section>
     <p class="hr-src" id="hrSrc"></p>
+  </main>
+
+  <main id="pgLink" hidden>
+    <section class="lk-hero">
+      <div><h2>Link Toko</h2><p id="lkSub">Semua link kerja Store 7005 dalam satu tempat</p></div>
+      <div class="sp"></div>
+      <label class="lk-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="lkQ" type="search" placeholder="Cari link, misalnya lembur atau sales" autocomplete="off" aria-label="Cari link"></label>
+    </section>
+    <div class="lk-tabs" id="lkTabs" role="tablist"></div>
+    <div id="lkBody"></div>
+    <p class="lk-note">Ketuk bintang untuk menyematkan link yang sering dipakai ke bagian Favorit. Link terbuka di tab baru.</p>
   </main>
 
   <main id="pgBulan" hidden>
@@ -936,13 +977,14 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 let page = "sales";
 function goPage(p){
   page = p;
-  ["Sales","Dsr","Harian","Bulan"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
+  ["Sales","Dsr","Harian","Bulan","Link"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
   document.querySelectorAll("nav.menu .nv").forEach(b => {
     const on = b.dataset.p === p; b.classList.toggle("on", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   if (p === "bulan") loadBulan();
   if (p === "harian") renderHarian();
+  if (p === "link") renderLink();
   if (p === "sales" && state.model && !state.model.error) setTimeout(() => { chartDay(state.model); chartCum(state.model); }, 0);
   window.scrollTo(0, 0);
 }
@@ -1258,6 +1300,56 @@ function renderHarian(){
 }
 $("hrStrip").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b){ hrS.sel = +b.dataset.d; renderHarian(); } });
 $("hrCal").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b){ hrS.sel = +b.dataset.d; renderHarian(); window.scrollTo({top:0, behavior:"smooth"}); } });
+/* ---------- Link toko ---------- */
+const LK_DATA = [{"g":"adm","t":"SunFish","d":"Sistem HR SunFish","u":"https://hris-bnbinc.dataon.com/sf6/index.cfm"},{"g":"adm","t":"IPM","d":"Evaluasi IPM","u":"https://docs.google.com/spreadsheets/d/1Q27muBL7Fe5wkKTS_ossnsLLin32RYzvpDJvWd12U0A/edit?gid=595321826"},{"g":"adm","t":"Jadwal RA","d":"Jadwal bulanan RA","u":"https://docs.google.com/spreadsheets/d/1ft1rB5clgaz_Z9O6oC2XxUQ7iyu5T-hGMzkGBDQNN40/edit?gid=0"},{"g":"adm","t":"Input DRP","d":"Input DRP","u":"https://drp.eigerindo.co.id/login"},{"g":"adm","t":"Daily Sales","d":"Sheet sales harian (sumber dashboard ini)","u":"https://docs.google.com/spreadsheets/d/1Hzdj__0tYDKOzQNj6AXXkxnpvBoLHfRkrqUNCBUhKZU/edit?gid=900725401"},{"g":"ops","t":"Integrated Hub","d":"Integrated Hub Jateng 1","u":"https://fanydzikri.github.io/Integrated-Hub-Jateng01/"},{"g":"ops","t":"Eiger Care","d":"Portal Eiger Care","u":"https://care.pos-eigerindo.com/login"},{"g":"ops","t":"Report Operasional","d":"Data operasional","u":"https://docs.google.com/spreadsheets/d/16YDiGPd8PExVKXRZKTGQQmweC47gZ7c5fZytZAnnVNY/edit?gid=1645805911"},{"g":"ops","t":"Lost Sales","d":"Catatan lost sales Klaten","u":"https://docs.google.com/spreadsheets/d/1MQ2Af2pxWBAMaYEDr2vlcjLlsT5rAxdoBK4vlBjgMjE/edit?gid=771087776"},{"g":"ops","t":"Monitoring Direct Cost","d":"Direct cost dan OMNI","u":"https://docs.google.com/spreadsheets/d/1L_kZz6ub9wQUUcNzU76UsUCFqyQ9Vu4jNvts32eNDTM/edit?gid=1883116884"},{"g":"ops","t":"BAP","d":"Berita acara (BAP)","u":"https://docs.google.com/spreadsheets/d/1OpZsHUCgXN6Su23b1Q81lFlUYPW3YE6nzoFYjPKZTAU/edit?gid=384066049"},{"g":"ops","t":"Kamus Cost Item","d":"Daftar cost item","u":"https://eigerindo-my.sharepoint.com/:x:/g/personal/michael_lindartono_eigerindo_co_id/IQAE0TYJ4YntQYbMzcnDV7psAUDtUxCMqe0RjIoSkQyMrmM"},{"g":"ops","t":"One Drive Eigerindo","d":"Folder OneDrive toko 7005","u":"https://eigerindo-my.sharepoint.com/shared?listurl=https%3A%2F%2Feigerindo-my.sharepoint.com%2Fpersonal%2Ffany_dzikri_eigerindo_co_id%2FDocuments&id=%2Fpersonal%2Ffany_dzikri_eigerindo_co_id%2FDocuments%2FMIGRASI+JATENG+01%2F7005+-+EIGER+Store+Pemuda+Klaten"},{"g":"ops","t":"ECM","d":"Dokumen ECM","u":"https://ecm-prod-k2.eigerindo.co.id/Workspace/"},{"g":"ops","t":"Pengajuan Lembur","d":"Form pengajuan lembur","u":"https://eigerindo-my.sharepoint.com/:x:/g/personal/zafrullah_sunyaruli_eigerindo_co_id/EUe74R5sYOVMtKzJ1fTr7f8BeAafQjgxrq_klYO5mIYTlA?e=cTHOvz&isSPOFile=1"},{"g":"ops","t":"Store Visit","d":"Checklist store visit","u":"https://store-visit.pos-eigerindo.com/daily-checklist/1284477/1?page=49"},{"g":"ops","t":"CSS JNE","d":"Pengiriman JNE (CSS)","u":"https://css.jne.co.id/login"},{"g":"ops","t":"Push Order (Jateng 1)","d":"Push order Jateng 1","u":"https://docs.google.com/spreadsheets/d/17QV74n9osw5_yFfCJ7t6oUzwL-oiKRnlTTOWTkYFhtw/edit?gid=0"},{"g":"ops","t":"Outlook","d":"Email Outlook","u":"https://outlook.cloud.microsoft/mail/sentitems"},{"g":"ops","t":"ITSM","d":"Tiket ITSM","u":"https://itsm.meelink.link/web2/VtK37Ouu/N1X7LhWo/requests/cmw4zm7fp00spmff4jr0q881j"},{"g":"ops","t":"ESS Journey","d":"Portal ESS","u":"https://ess-retail.online/dashboard/roleplay"},{"g":"ops","t":"Activity Jateng 1","d":"Aktivitas Jateng 1","u":"https://docs.google.com/spreadsheets/d/1jes5BJ-0ANczRnXt1PKlga6AP0q4LGoTTbzkLErSnpU/edit?gid=502801498"},{"g":"ops","t":"VMS","d":"Daftar aset (VMS)","u":"https://carevms.eigerindo.co.id/home"},{"g":"ops","t":"BA Blind Counting","d":"Link BA blind counting","u":"https://lukianprayoga-stack.github.io/ONE-FOR-ALL/blind-counting/"},{"g":"ops","t":"Promo Eigerindo","d":"Info promo Eigerindo","u":"https://promo-eigerindo.github.io/Promo/"},{"g":"pen","t":"Kalkulator Lembur","d":"Hitung lembur","u":"https://docs.google.com/spreadsheets/d/1gJVcfhMeBuJxGX5oDDNR9uZtGMH1e-u48ySCJ7cW09I/edit?gid=0"},{"g":"pen","t":"To Do List SH","d":"To do list SH","u":"https://docs.google.com/spreadsheets/d/1ssdyLpYDchEyB4CFAIRzemTEHCuDdwNEvvHR3GmVHo4/edit?gid=1140940791"}];
+const LK_GRP = {adm:["Administrasi","#2557d6"], ops:["Operasional","#ea580c"], pen:["Penunjang","#0d9488"]};
+const LK_FAV0 = ["Daily Sales","Integrated Hub","Report Operasional","Lost Sales"];
+const lkS = {tab:"all", q:"", fav:null};
+function lkFav(){
+  if (lkS.fav) return lkS.fav;
+  let v = null; try { v = JSON.parse(localStorage.getItem("lkFav") || "null"); } catch(e){}
+  lkS.fav = Array.isArray(v) ? v : LK_FAV0.slice(); return lkS.fav;
+}
+function lkSave(){ try { localStorage.setItem("lkFav", JSON.stringify(lkS.fav)); } catch(e){} }
+function lkJenis(u){
+  let h = ""; try { h = new URL(u).hostname; } catch(e){}
+  if (u.indexOf("docs.google.com/spreadsheets") > -1) return "Google Sheets";
+  if (h.indexOf("sharepoint") > -1) return "SharePoint";
+  if (h.indexOf("outlook") > -1) return "Outlook";
+  if (h.indexOf("github.io") > -1) return "Web app";
+  return "Situs web";
+}
+function lkInisial(t){ const w = t.replace(/[()]/g, "").split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : t.slice(0, 2)).toUpperCase(); }
+function lkCard(o){
+  const fav = lkFav().indexOf(o.t) > -1, c = LK_GRP[o.g][1], ds = o.t === "Daily Sales";
+  return `<div class="lk-c-wrap" style="position:relative"><a class="lk-c" href="${esc(o.u)}" target="_blank" rel="noopener noreferrer"><span class="lk-ic" style="background:linear-gradient(135deg,${c},${c}cc)">${esc(lkInisial(o.t))}</span><span class="lk-t"><b>${esc(o.t)}</b><span>${esc(o.d)}</span><em class="${ds ? "ds" : ""}">${ds ? "Sumber dashboard" : esc(lkJenis(o.u))}</em></span></a><button class="lk-star${fav ? " on" : ""}" data-t="${esc(o.t)}" aria-label="${fav ? "Hapus dari favorit" : "Sematkan ke favorit"}" aria-pressed="${fav}">${fav ? "★" : "☆"}</button></div>`;
+}
+function renderLink(){
+  const fav = lkFav(), q = lkS.q.trim().toLowerCase();
+  const match = o => !q || (o.t + " " + o.d + " " + lkJenis(o.u)).toLowerCase().indexOf(q) > -1;
+  const tabs = [["all","Semua",LK_DATA.length],["fav","Favorit",LK_DATA.filter(o => fav.indexOf(o.t) > -1).length]].concat(Object.keys(LK_GRP).map(g => [g, LK_GRP[g][0], LK_DATA.filter(o => o.g === g).length]));
+  $("lkTabs").innerHTML = tabs.map(t => `<button class="lk-tab${lkS.tab === t[0] ? " on" : ""}" data-tab="${t[0]}" role="tab">${esc(t[1])}<b>${t[2]}</b></button>`).join("");
+  $("lkSub").textContent = LK_DATA.length + " link kerja Store 7005, dikelompokkan supaya mudah dicari";
+  let html = "";
+  const sec = (judul, warna, ket, arr) => arr.length ? `<section class="lk-sec"><h3><i style="background:${warna}"></i>${esc(judul)} <small>${esc(ket)}</small></h3><div class="lk-grid">${arr.map(lkCard).join("")}</div></section>` : "";
+  if (lkS.tab === "all" || lkS.tab === "fav"){
+    const f = LK_DATA.filter(o => fav.indexOf(o.t) > -1 && match(o));
+    html += sec("Favorit", "#f59e0b", "yang sering dipakai", f);
+    if (lkS.tab === "fav" && !f.length) html += `<div class="lk-empty">${q ? "Tidak ada favorit yang cocok." : "Belum ada favorit. Ketuk bintang pada link untuk menyematkannya."}</div>`;
+  }
+  if (lkS.tab !== "fav") Object.keys(LK_GRP).forEach(g => {
+    if (lkS.tab !== "all" && lkS.tab !== g) return;
+    html += sec(LK_GRP[g][0], LK_GRP[g][1], g === "adm" ? "kebutuhan administrasi" : g === "ops" ? "kebutuhan operasional harian" : "alat bantu", LK_DATA.filter(o => o.g === g && match(o) && (lkS.tab !== "all" || fav.indexOf(o.t) < 0)));
+  });
+  $("lkBody").innerHTML = html || `<div class="lk-empty">Tidak ada link yang cocok dengan "${esc(lkS.q)}".</div>`;
+}
+$("lkQ").addEventListener("input", e => { lkS.q = e.target.value; renderLink(); });
+$("lkTabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b){ lkS.tab = b.dataset.tab; renderLink(); } });
+$("lkBody").addEventListener("click", e => {
+  const b = e.target.closest(".lk-star"); if (!b) return;
+  const f = lkFav(), t = b.dataset.t, i = f.indexOf(t); if (i > -1) f.splice(i, 1); else f.push(t);
+  lkSave(); renderLink();
+});
 })();
 </script>
 </body>
