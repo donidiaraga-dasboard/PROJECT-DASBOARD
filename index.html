@@ -559,7 +559,7 @@ tr.latest td:first-child{box-shadow:inset 4px 0 0 #ea580c}
         </div>
       </div>
       <div class="sx-body">
-        <div class="sx-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="11"/><circle id="hRing" cx="60" cy="60" r="52" fill="none" stroke="#34d399" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 400" style="transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)"/></svg><div class="mid"><b id="hRingPct">-</b><small>berjalan</small></div></div>
+        <div class="sx-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="11"/><circle id="hRing" cx="60" cy="60" r="52" fill="none" stroke="#34d399" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 400" style="transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)"/></svg><div class="mid"><b id="hRingPct">-</b><small id="hRingLbl">berjalan</small><small id="hRingSub" style="text-transform:none;letter-spacing:0;font-size:11.5px;opacity:.85;margin-top:5px"></small></div></div>
         <div class="sx-mid">
           <div class="lbl">Realisasi kumulatif</div>
           <div class="rl" id="mReal">-</div>
@@ -896,6 +896,9 @@ function renderHero(m){
   const ab = m.achBerjalan, rc = !isFinite(ab) ? "#94a3b8" : ab >= 1 ? "#34d399" : ab >= .85 ? "#fbbf24" : "#fb7185", RC = 2 * Math.PI * 52;
   $("hRing").setAttribute("stroke", rc); $("hRing").style.color = rc; $("hRing").setAttribute("stroke-dasharray", (RC * Math.min(1, isFinite(ab) ? ab : 0)) + " " + RC);
   $("hRingPct").textContent = isFinite(ab) ? nf1(ab * 100) + "%" : "-";
+  { const ld = m.last ? m.last.d : 0, bn = BLN_NAMA[m.bulan].slice(0, 3);
+    $("hRingLbl").textContent = ld ? (ld === 1 ? "tgl 1 " + bn : "s/d tgl " + ld + " " + bn) : "belum ada data";
+    $("hRingSub").textContent = ld ? nf1(m.realMTD / 1e6) + " dari " + nf1(m.targetMTD / 1e6) + " jt" : ""; }
   $("hL1").textContent = "Realisasi " + pct(m.achBulan) + " dari target bulan";
   $("hL2").textContent = "Target berjalan " + pct(m.targetBulan > 0 ? m.targetMTD / m.targetBulan : NaN);
   $("mReal").textContent = rp(m.realMTD);
