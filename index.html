@@ -674,6 +674,18 @@ header.top .hbar{max-width:none}
 @media(max-width:900px){.ip-main{grid-template-columns:1fr;justify-items:center}.ip-kp{width:100%;grid-template-columns:1fr 1fr 1fr}.ip-two{grid-template-columns:minmax(0,1fr)}.ip-row{grid-template-columns:1fr 60px}.ip-row .nm{grid-column:1/-1}.ip-row .ip-tr{grid-column:1}}
 @media(max-width:520px){.ip-kp{grid-template-columns:1fr}}
 .ip-seg{display:flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:3px}.ip-seg button{border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;padding:0 16px;height:34px;border-radius:9px;cursor:pointer;opacity:.8}.ip-seg button.on{background:#fff;color:#13307a;opacity:1}
+.wa-box{display:grid;gap:14px;margin-top:10px}
+.wa-m{border:1px solid var(--line,#e3e8f2);border-radius:14px;background:var(--card,#fff);overflow:hidden}
+.wa-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#eef3ff;border-bottom:1px solid var(--line,#e3e8f2)}
+.wa-h b{font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wa-h button{height:34px;padding:0 16px;border:0;border-radius:10px;background:var(--primary);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.wa-h button.ok{background:#16794a}
+.wa-m pre{margin:0;padding:12px 14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;tab-size:4;max-height:360px;overflow:auto}
+#dyRes{margin-top:12px;font-size:13px}
+#dyRes .df{background:var(--warnbg);color:#7a4b06;border-radius:12px;padding:10px 14px;margin-top:8px}
+#dyRes .df li{margin:2px 0}
+@media (prefers-color-scheme:dark){.wa-h{background:#1b2540}}
+
 </style>
 </head>
 <body>
@@ -843,6 +855,25 @@ header.top .hbar{max-width:none}
         <input type="file" id="dsrFile" accept=".xlsx,.xls" hidden>
       </label>
       <div class="warnbox" id="dsrErr" hidden style="margin:14px 0 0"></div>
+    </section>
+    <section class="card sec" id="dyCard" hidden>
+      <div class="sh"><h2>Isi sheet DAILY</h2><span class="tag" id="dyTag">-</span></div>
+      <p class="note" style="margin:0 0 12px">Angka di bawah (tanpa paper bag Rp 3.000 dan Rp 5.000) ditulis ke sel hijau di spreadsheet DAILY: qty, brutto, promotion, transaksi per jam, Endless Aisle, EAC, dan sales per orang. Traffic diperkirakan dari transaksi per jam ditambah 1, dan tidak menimpa traffic yang sudah Anda isi.</p>
+      <div class="tw"><table id="dyTab"></table></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px">
+        <button class="btn-main" id="dyKirim" type="button" style="width:auto;padding:0 28px">Isi sheet DAILY</button>
+        <span id="dyMsg" class="mut" role="status"></span>
+      </div>
+      <div id="dyRes"></div>
+    </section>
+    <section class="card sec" id="waCard">
+      <div class="sh"><h2>Laporan WhatsApp</h2><span class="tag" id="waTag">dari sheet DAILY</span></div>
+      <p class="note" style="margin:0 0 12px">Teks diambil dari tab 0_COPAS WAB, jadi formatnya sama dengan yang biasa Anda salin. Ketuk Salin lalu tempel ke WhatsApp.</p>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+        <button class="btn-main" id="waMuat" type="button" style="width:auto;padding:0 28px">Muat laporan terbaru</button>
+        <span id="waMsg" class="mut" role="status"></span>
+      </div>
+      <div id="waBox" class="wa-box"></div>
     </section>
     <section class="card sec" id="dsrHasil" hidden>
       <div class="sh"><h2>Hasil bacaan file</h2><span class="tag" id="dsrNama">-</span></div>
@@ -1536,7 +1567,7 @@ const dsr = {data:null};
 function dsrErr(msg){ const e = $("dsrErr"); e.hidden = !msg; e.textContent = msg || ""; }
 
 async function bacaFile(file){
-  dsrErr(""); $("dsrHasil").hidden = true; $("dsrMsg").textContent = ""; dsr.data = null;
+  dsrErr(""); $("dsrHasil").hidden = true; $("dyCard").hidden = true; dy.data = null; $("dsrMsg").textContent = ""; dsr.data = null;
   if (!file) return;
   if (!/\.xlsx?$/i.test(file.name)){ dsrErr("File harus berformat .xlsx."); return; }
   if (file.size > 25 * 1024 * 1024){ dsrErr("Ukuran file terlalu besar (maksimal 25 MB)."); return; }
@@ -1546,6 +1577,7 @@ async function bacaFile(file){
     const wb = XLSX.read(await file.arrayBuffer(), {type:"array"});
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, raw:true, defval:null});
     const r = agregasiDsr(aoa);
+    dyHitung(aoa);
     if (r.error) throw new Error(r.error);
     dsr.data = r; $("dsrNama").textContent = file.name; tampilDsr(r);
   } catch (e) { dsrErr(e.message || "Gagal membaca file."); }
@@ -2269,6 +2301,93 @@ function renderIp(){
 }
 $("ipTab").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ ipS.t = b.dataset.t; renderIp(); } });
 $("ipBln").addEventListener("change", e => { ipS.m = e.target.value; renderIp(); });
+/* ===== ISI SHEET DAILY + LAPORAN WA ===== */
+const dy = {data:null};
+function dyJam(v){
+  if (v instanceof Date) return v.getHours() + v.getMinutes() / 60;
+  if (typeof v === "number" && v > 20000){ const f = v - Math.floor(v); return Math.round(f * 1440) / 60; }
+  const m = String(v).match(/[ T](\d{1,2}):(\d{2})/);
+  return m ? +m[1] + (+m[2]) / 60 : null;
+}
+function dySlot(j){ return j == null || j < 8 || j >= 22.5 ? -1 : j < 12 ? 0 : j < 15 ? 1 : j < 18 ? 2 : 3; }
+function dyHitung(aoa){
+  dy.data = null;
+  let h = -1;
+  for (let i = 0; i < Math.min(aoa.length, 40); i++) if (aoa[i] && String(aoa[i][0]).trim() === "Order No"){ h = i; break; }
+  if (h < 0) return;
+  const head = aoa[h].map(x => String(x == null ? "" : x).trim()), ix = n => head.indexOf(n);
+  const c = {inv:ix("Invoice No"), tgl:ix("Order Date"), tipe:ix("Transaction Type"), qty:ix("Quantity"), gross:ix("Gross Amount"), disc:ix("Discount Amount"), kup:ix("Coupon Value"), kode:ix("Coupon Code"), org:ix("Sales Person"), sku:ix("Sku Name"), harga:ix("Sale Price")};
+  if (Object.keys(c).some(k => c[k] < 0)) return;
+  const H = {};
+  for (let i = h + 1; i < aoa.length; i++){
+    const r = aoa[i]; if (!r) continue;
+    const t = tglIso(r[c.tgl]); if (!t) continue;
+    if (/paper\s*bag/i.test(String(r[c.sku] || "")) && (numv(r[c.harga]) === 3000 || numv(r[c.harga]) === 5000)) continue;
+    const d = H[t] || (H[t] = {t, qty:0, bruto:0, disc:0, kup:0, inv:{}, trx:[0, 0, 0, 0], eaQ:0, eaS:0, ecS:0, org:{}});
+    const q = numv(r[c.qty]), g = numv(r[c.gross]), iv = String(r[c.inv]);
+    const nm = String(r[c.org] == null ? "" : r[c.org]).replace(/\s+/g, " ").trim().toUpperCase();
+    d.qty += q; d.bruto += g; d.disc += numv(r[c.disc]); d.kup += numv(r[c.kup]);
+    if (String(r[c.tipe]).trim() === "Endless Aisle"){ d.eaQ += q; d.eaS += g; }
+    if (r[c.kode] != null && String(r[c.kode]).trim() !== "") d.ecS += g;
+    const o = nm ? (d.org[nm] || (d.org[nm] = [0, 0, 0])) : null;
+    if (o){ o[0] += g; o[1] += q; }
+    if (!d.inv[iv]){ d.inv[iv] = nm || true; const s = dySlot(dyJam(r[c.tgl])); if (s >= 0) d.trx[s]++; if (o) o[2]++; else d.inv[iv] = true; }
+  }
+  const all = Object.keys(H).sort(), bln0 = all.length ? all[all.length - 1].slice(0, 7) : "";
+  const ts = all.filter(t => t.slice(0, 7) === bln0);
+  dy.data = ts.map(t => {
+    const d = H[t], eac = d.kup / 25000;
+    return {t, qty:Math.round(d.qty), bruto:Math.round(d.bruto), promo:Math.round(d.disc - d.kup), struk:Object.keys(d.inv).length, trx:d.trx,
+      traffic:d.trx.map(x => x > 0 ? x + 1 : 0), ea:[Math.round(d.eaQ), Math.round(d.eaS)], eac:[Math.round(d.ecS), Math.round(d.kup), Math.round(eac)],
+      org:Object.keys(d.org).reduce((o, k) => { o[k] = d.org[k].map(Math.round); return o; }, {})};
+  });
+  dyTampil();
+}
+function dyTampil(){
+  const L = dy.data; if (!L || !L.length){ $("dyCard").hidden = true; return; }
+  $("dyTag").textContent = L.length + " hari";
+  $("dyTab").innerHTML = `<tr><th>Tanggal</th><th>Qty</th><th>Brutto</th><th>Promotion</th><th>Struk</th><th>Transaksi / jam</th><th>Traffic (perkiraan)</th><th>EA</th><th>EAC</th></tr>` +
+    L.map(d => `<tr><td><b>${esc(d.t)}</b></td><td>${nf0(d.qty)}</td><td>${nf0(d.bruto)}</td><td>${nf0(d.promo)}</td><td>${nf0(d.struk)}</td><td>${d.trx.join(" | ")}</td><td>${d.traffic.join(" | ")}</td><td>${nf0(d.ea[1])}</td><td>${nf0(d.eac[0])}</td></tr>`).join("");
+  $("dyMsg").textContent = ""; $("dyRes").innerHTML = ""; $("dyKirim").disabled = false; $("dyCard").hidden = false;
+}
+async function dyKirim(){
+  if (!dy.data) return;
+  const s = readSess(); if (!s){ showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+  const b = $("dyKirim"), m = $("dyMsg"); b.disabled = true; m.className = "mut"; m.textContent = "Mengisi sheet DAILY...";
+  try {
+    const r = await api({aksi:"daily_simpan", token:s.token, hari:dy.data});
+    if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+    if (!r || !r.ok) throw new Error((r && r.error) || "Gagal mengisi sheet.");
+    m.className = "okbox"; m.textContent = "Terisi: " + r.tanggal.length + " hari ke file " + r.file + ".";
+    let html = "";
+    if (r.dilewati && r.dilewati.length) html += `<div class="df">Dilewati karena beda bulan dengan file DAILY: ${esc(r.dilewati.join(", "))}.</div>`;
+    if (r.orangTanpaBlok && r.orangTanpaBlok.length) html += `<div class="df">Tidak ada blok di tab 8_RUMUS untuk: ${esc(r.orangTanpaBlok.join(", "))}.</div>`;
+    if (r.selisih && r.selisih.length) html += `<div class="df"><b>Angka lama yang diganti:</b><ul style="margin:6px 0 0 18px">${r.selisih.map(x => "<li>" + esc(x) + "</li>").join("")}</ul></div>`;
+    $("dyRes").innerHTML = html;
+    waMuat();
+  } catch (e) { m.className = "mut neg"; m.textContent = "Gagal: " + e.message; b.disabled = false; }
+}
+function waSalin(teks, btn){
+  const ok = () => { btn.textContent = "Tersalin"; btn.classList.add("ok"); setTimeout(() => { btn.textContent = "Salin"; btn.classList.remove("ok"); }, 1800); };
+  const fb = () => { const t = document.createElement("textarea"); t.value = teks; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (e) {} t.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(teks).then(ok, fb); else fb();
+}
+async function waMuat(){
+  const s = readSess(); if (!s){ showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+  const m = $("waMsg"), box = $("waBox"); m.className = "mut"; m.textContent = "Memuat...";
+  try {
+    const r = await api({aksi:"wa_baca", token:s.token});
+    if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+    if (!r || !r.ok) throw new Error((r && r.error) || "Gagal memuat laporan.");
+    if (!r.pesan.length) throw new Error("Tab 0_COPAS WAB belum berisi laporan.");
+    m.textContent = "Dari file " + r.file;
+    box.innerHTML = r.pesan.map((p, i) => `<article class="wa-m"><div class="wa-h"><b>${i + 1}. ${esc(p.judul)}</b><button type="button" data-i="${i}">Salin</button></div><pre>${esc(p.teks)}</pre></article>`).join("");
+    box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => waSalin(r.pesan[+b.dataset.i].teks, b)));
+  } catch (e) { m.className = "mut neg"; m.textContent = "Gagal: " + e.message; }
+}
+$("dyKirim").addEventListener("click", dyKirim);
+$("waMuat").addEventListener("click", waMuat);
+
 })();
 </script>
 <script>
