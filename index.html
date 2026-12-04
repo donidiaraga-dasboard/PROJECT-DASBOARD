@@ -370,6 +370,67 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
 .l-copy-m{display:none}
 @media(max-width:860px){.l-copy-m{display:block;margin-top:22px;text-align:center;font-size:12px;color:var(--muted)}}
 .sp-copy{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.03em}
+/* ---------- MONITORING SALES BARU ---------- */
+body{background:radial-gradient(900px 420px at 100% -80px,rgba(37,87,214,.10),transparent 70%),radial-gradient(700px 360px at -10% 320px,rgba(234,88,12,.06),transparent 70%),var(--bg)}
+.sx-hero{position:relative;overflow:hidden;border-radius:28px;padding:24px 28px 26px;color:#fff;margin-bottom:16px;background:radial-gradient(900px 380px at 92% -25%,rgba(99,140,255,.55),transparent 60%),radial-gradient(560px 300px at -8% 125%,rgba(234,88,12,.38),transparent 60%),linear-gradient(135deg,#0a1840 0%,#13307a 55%,#1d4bb8 100%);box-shadow:0 22px 44px -22px rgba(16,41,107,.75)}
+.sx-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent 10%,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 70%);pointer-events:none}
+.sx-hero>*{position:relative}
+.sx-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.sx-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:600}
+.sx-eyebrow i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.sx-top h1{margin:6px 0 2px;font-size:30px;letter-spacing:-.6px}
+.sx-top p{margin:0;opacity:.75;font-size:13.5px;max-width:560px}
+.sx-hero .chips{margin-left:auto}
+.sx-hero .sel{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);font-weight:600}
+.sx-hero .sel option{color:#16203a}
+.sx-hero .tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff}
+.sx-hero .pill.ok{background:rgba(52,211,153,.2);color:#a7f3d0}.sx-hero .pill.load{background:rgba(255,255,255,.16);color:#fff}.sx-hero .pill.err{background:rgba(251,113,133,.25);color:#fecdd3}.sx-hero .pill.demo{background:rgba(251,191,36,.22);color:#fde68a}
+.sx-body{display:grid;grid-template-columns:auto 1fr 310px;gap:30px;align-items:center;margin-top:22px}
+.sx-ring{position:relative;width:176px;height:176px}
+.sx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.sx-ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sx-ring b{font-size:35px;letter-spacing:-1px;line-height:1}
+.sx-ring small{opacity:.72;font-size:11px;margin-top:6px;letter-spacing:.09em;text-transform:uppercase;color:#fff !important}
+.sx-mid .lbl{font-size:12px;opacity:.72;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.sx-mid .rl{font-size:36px;font-weight:700;letter-spacing:-.9px;line-height:1.1;margin:4px 0 14px}
+.sx-hero .prog{height:12px;background:rgba(255,255,255,.16);margin:2px 0 8px}
+.sx-hero .prog .fill{background:linear-gradient(90deg,#60a5fa,#fff);box-shadow:0 0 16px rgba(147,197,253,.7)}
+.sx-hero .prog .pace{background:#fb923c;box-shadow:0 0 10px rgba(251,146,60,.9)}
+.sx-hero .plbl{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;opacity:.9;flex-wrap:wrap}
+.sx-hero .plbl b{color:#fdba74}
+.sx-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.sx-tiles div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;backdrop-filter:blur(6px)}
+.sx-tiles small{display:block;color:rgba(255,255,255,.7) !important;font-size:11px !important;letter-spacing:.05em;text-transform:uppercase}
+.sx-tiles b{font-size:16px}
+.sx-tiles b span{font-size:12px;opacity:.7;margin-left:1px}
+.sx-last{background:#fff;color:var(--text);border-radius:22px;padding:18px 18px 16px;box-shadow:0 18px 34px -18px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.sx-last:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,#ea580c,#fb923c)}
+.sx-last .td-title small{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.sx-last .td-big{font-size:30px;margin:10px 0 0}
+.sx-last .td-row div{background:#f3f6fd}
+.kpis{gap:14px;margin-bottom:16px}
+.kpi{position:relative;overflow:hidden;border-radius:22px;padding:18px 20px;box-shadow:0 10px 24px -20px rgba(23,53,127,.55);transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(23,53,127,.6)}
+.kpi:after{content:"";position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;background:var(--kc,#2557d6);opacity:.08}
+.kpi .ki{width:34px;height:34px;border-radius:11px;background:var(--kc,#2557d6);color:#fff;box-shadow:0 8px 16px -8px var(--kc,#2557d6)}
+.kpi .kt small{font-weight:600}
+.kpi b{font-size:26px;margin:12px 0 4px}
+.kpi:nth-child(1){--kc:#2557d6}.kpi:nth-child(2){--kc:#dc2626}.kpi:nth-child(3){--kc:#ea580c}.kpi:nth-child(4){--kc:#7c3aed}.kpi:nth-child(5){--kc:#0891b2}.kpi:nth-child(6){--kc:#16a34a}
+.sec{border-radius:24px;padding:22px 22px 18px;box-shadow:0 14px 30px -26px rgba(23,53,127,.6);margin-bottom:16px}
+.sh h2{display:flex;align-items:center;gap:10px;font-size:17px}
+.sh h2:before{content:"";width:6px;height:20px;border-radius:4px;background:linear-gradient(180deg,#2557d6,#13307a)}
+.sw-g,.sw-a,.sw-r{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.sw-g{background:#16a34a}.sw-a{background:#f59e0b}.sw-r{background:#e11d48}
+.tw{border-radius:18px;border:1px solid var(--line)}
+th{background:#eef2fb;color:#2c3a5c}
+.gh th{background:linear-gradient(180deg,#e4ebfb,#eef2fb);color:#13307a}
+tbody tr:nth-child(even) td{background:#fafbfe}
+tbody tr:hover td{background:#f0f5ff}
+tr.latest td{background:#fff4e8 !important;box-shadow:inset 0 1px 0 #fed7aa,inset 0 -1px 0 #fed7aa}
+tr.latest td:first-child{box-shadow:inset 4px 0 0 #ea580c}
+@media(max-width:1100px){.sx-body{grid-template-columns:auto 1fr}.sx-last{grid-column:1/-1}}
+@media(max-width:640px){.sx-hero{padding:20px 18px 22px;border-radius:24px}.sx-top h1{font-size:25px}.sx-hero .chips{margin-left:0;width:100%}.sx-body{grid-template-columns:1fr;gap:20px;justify-items:center}.sx-mid{width:100%}.sx-last{width:100%}.sx-mid .rl{font-size:30px}.kpi b{font-size:22px}.sec{padding:18px 14px 14px;border-radius:20px}}
+.sx-hero .plbl span{opacity:1;color:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -456,47 +517,48 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
   </header>
 
   <main id="pgSales">
-    <div class="phead">
-      <div><h1>Monitoring Sales</h1><p id="periode">Memuat data...</p></div>
-      <div class="sp"></div>
-      <div class="chips">
-        <select id="selBulanS" class="sel" aria-label="Pilih bulan" style="margin-left:0"></select>
-        <span class="tag" id="tUpd">-</span>
-        <span class="pill load" id="status"><i></i><span>Memuat...</span></span>
+    <section class="sx-hero">
+      <div class="sx-top">
+        <div><span class="sx-eyebrow"><i></i>Monitoring penjualan</span><h1>Monitoring Sales</h1><p id="periode">Memuat data...</p></div>
+        <div class="chips">
+          <select id="selBulanS" class="sel" aria-label="Pilih bulan" style="margin-left:0"></select>
+          <span class="tag" id="tUpd">-</span>
+          <span class="pill load" id="status"><i></i><span>Memuat...</span></span>
+        </div>
       </div>
-    </div>
+      <div class="sx-body">
+        <div class="sx-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="11"/><circle id="hRing" cx="60" cy="60" r="52" fill="none" stroke="#34d399" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 400" style="transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)"/></svg><div class="mid"><b id="hRingPct">-</b><small>berjalan</small></div></div>
+        <div class="sx-mid">
+          <div class="lbl">Realisasi kumulatif</div>
+          <div class="rl" id="mReal">-</div>
+          <div class="prog"><div class="fill" id="hFill" style="width:0"></div><div class="pace" id="hPace" style="left:0" title="Target berjalan"></div></div>
+          <div class="plbl"><span id="hL1">Realisasi</span><b id="hL2">Target berjalan</b></div>
+          <div class="sx-tiles">
+            <div><small>Target bulan</small><b id="mTarget">-</b></div>
+            <div><small>Sisa target</small><b id="mSisa">-</b></div>
+            <div><small>Dari target bulan</small><b id="hPct" class="sk">-</b></div>
+          </div>
+        </div>
+        <div class="sx-last">
+          <div class="td-title"><small>Update terakhir</small><span class="tag" id="tdTgl">-</span></div>
+          <div class="td-big sk" id="tdReal">Rp 00 jt</div>
+          <div class="td-sub" id="tdSub">dibanding target hari itu</div>
+          <div class="td-row">
+            <div><small>Pencapaian</small><b id="tdAch">-</b></div>
+            <div><small>Struk</small><b id="tdStruk">-</b></div>
+            <div><small>Qty</small><b id="tdQty">-</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="warnbox" id="warn" hidden></div>
-
-    <section class="grid2">
-      <article class="card">
-        <small>Pencapaian bulan ini</small>
-        <div class="big sk" id="hPct">00,0%</div>
-        <div class="prog"><div class="fill" id="hFill" style="width:0"></div><div class="pace" id="hPace" style="left:0" title="Target berjalan"></div></div>
-        <div class="plbl"><span id="hL1">Realisasi</span><b id="hL2">Target berjalan</b></div>
-        <div class="mini">
-          <div><small>Kumulatif realisasi</small><b id="mReal">-</b></div>
-          <div><small>Target bulan</small><b id="mTarget">-</b></div>
-          <div><small>Sisa target</small><b id="mSisa">-</b></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="td-title"><small>Update terakhir</small><span class="tag" id="tdTgl">-</span></div>
-        <div class="td-big sk" id="tdReal">Rp 00 jt</div>
-        <div class="td-sub" id="tdSub">dibanding target hari itu</div>
-        <div class="td-row">
-          <div><small>Pencapaian</small><b id="tdAch">-</b></div>
-          <div><small>Struk</small><b id="tdStruk">-</b></div>
-          <div><small>Qty</small><b id="tdQty">-</b></div>
-        </div>
-      </article>
-    </section>
 
     <section class="kpis" id="kpis"></section>
 
     <section class="card sec">
       <div class="sh"><h2>Harian: realisasi dibanding target</h2>
-        <div class="lg"><span><i class="sw-bar"></i>Realisasi</span><span><i class="sw-dash"></i>Target</span></div></div>
+        <div class="lg"><span><i class="sw-g"></i>Capai target</span><span><i class="sw-a"></i>Hampir</span><span><i class="sw-r"></i>Di bawah</span><span><i class="sw-dash"></i>Target</span></div></div>
       <div class="cv" id="cvDay"></div>
     </section>
 
@@ -775,6 +837,9 @@ function renderHero(m){
   $("hFill").style.width = (fill * 100) + "%";
   const pace = m.targetBulan > 0 ? Math.min(1, m.targetMTD / m.targetBulan) : 0;
   $("hPace").style.left = "calc(" + (pace * 100) + "% - 1.5px)";
+  const ab = m.achBerjalan, rc = !isFinite(ab) ? "#94a3b8" : ab >= 1 ? "#34d399" : ab >= .85 ? "#fbbf24" : "#fb7185", RC = 2 * Math.PI * 52;
+  $("hRing").setAttribute("stroke", rc); $("hRing").style.color = rc; $("hRing").setAttribute("stroke-dasharray", (RC * Math.min(1, isFinite(ab) ? ab : 0)) + " " + RC);
+  $("hRingPct").textContent = isFinite(ab) ? nf1(ab * 100) + "%" : "-";
   $("hL1").textContent = "Realisasi " + pct(m.achBulan) + " dari target bulan";
   $("hL2").textContent = "Target berjalan " + pct(m.targetBulan > 0 ? m.targetMTD / m.targetBulan : NaN);
   $("mReal").textContent = rp(m.realMTD);
@@ -840,7 +905,7 @@ function chartDay(m){
   const f = frame(host, maxV, n, W => W < 520 ? 250 : 310);
   const bw = Math.min(26, f.band * 0.62);
   let s = `<svg viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="Grafik batang realisasi harian dengan garis target">${f.grid}`;
-  rows.forEach((r,i) => { if (r.filled) s += `<rect x="${f.x(i) - bw/2}" y="${f.y(r.real)}" width="${bw}" height="${Math.max(1, f.y(0) - f.y(r.real))}" rx="4" fill="#2557d6"/>`; });
+  rows.forEach((r,i) => { if (r.filled){ const cc = r.ach >= 1 ? "#16a34a" : r.ach >= .85 ? "#f59e0b" : "#e11d48"; s += `<rect x="${f.x(i) - bw/2}" y="${f.y(r.real)}" width="${bw}" height="${Math.max(1, f.y(0) - f.y(r.real))}" rx="6" fill="${cc}"/>`; } });
   s += `<path d="${rows.map((r,i) => (i ? "L" : "M") + f.x(i) + "," + f.y(r.target)).join(" ")}" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>`;
   s += xLabels(f, rows);
   rows.forEach((r,i) => { s += `<rect class="ov" data-i="${i}" data-cx="${f.x(i)}" x="${f.m.l + f.band * i}" y="${f.m.t}" width="${f.band}" height="${f.ih}"/>`; });
