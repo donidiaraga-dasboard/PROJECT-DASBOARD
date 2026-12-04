@@ -643,6 +643,36 @@ header.top .hbar{max-width:none}
   header.top .hdate{display:flex !important}
 }
 @media(min-width:901px) and (max-width:1180px){header.top .hdate{display:none !important}}
+/* ---------- IPM STORE ---------- */
+.ip-hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 28px;color:#fff;background:radial-gradient(700px 320px at 95% -40%,rgba(251,146,60,.45),transparent 60%),radial-gradient(600px 300px at 0% 130%,rgba(52,211,153,.35),transparent 60%),linear-gradient(135deg,#0b1a45,#13307a 60%,#1d4bb8);box-shadow:0 18px 40px -20px rgba(16,41,107,.7)}
+.ip-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ip-top h2{margin:0;font-size:28px;letter-spacing:-.5px}.ip-top p{margin:4px 0 0;opacity:.78;font-size:14px}.ip-top .sp{flex:1}
+.ip-top select{height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font-weight:700;padding:0 12px;font-size:14px}.ip-top select option{color:#16203a}
+.ip-main{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:22px}
+.ip-ring{position:relative;width:176px;height:176px}.ip-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ip-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.ip-ring b{font-size:36px;letter-spacing:-1px}.ip-ring small{opacity:.75;font-size:11.5px;margin-top:2px;text-align:center;line-height:1.25}
+.ip-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ip-k{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px 16px;min-width:0}.ip-k small{display:block;color:rgba(255,255,255,.72);font-size:12px;font-weight:600}.ip-k b{display:block;font-size:24px;margin-top:4px;letter-spacing:-.4px}.ip-k span{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.ip-sec{margin-top:16px}
+.ip-ch{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.ip-row{display:grid;grid-template-columns:minmax(150px,230px) 1fr 74px;gap:12px;align-items:center}
+.ip-row .nm{font-size:13.5px;font-weight:600;line-height:1.25}.ip-row .nm small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.ip-tr{position:relative;height:18px;border-radius:10px;background:#e8ecf5}.ip-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:10px}
+.ip-tr:after{content:"";position:absolute;left:calc(100%/1.2*1);top:-4px;bottom:-4px;width:2px;background:#16203a;opacity:.55;border-radius:2px}
+.ip-row .v{text-align:right;font-weight:800;font-size:14.5px}
+.ip-g{background:linear-gradient(90deg,#34d399,#10b981)}.ip-w{background:linear-gradient(90deg,#fbbf24,#f59e0b)}.ip-b{background:linear-gradient(90deg,#fb7185,#ef4444)}
+.ip-tc{color:var(--good)}.ip-tw{color:var(--warn)}.ip-tb{color:var(--bad)}
+.ip-lg{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}.ip-lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.ip-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.ip-c{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:#fff}
+.ip-c h4{margin:0;font-size:13.5px;line-height:1.3}.ip-c .tg{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:#1b3a8f;background:#e8eefb;border-radius:99px;padding:2px 8px;margin-top:6px}
+.ip-c .big{font-size:26px;font-weight:800;letter-spacing:-.6px;margin-top:10px}
+.ip-c .rw{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px}.ip-c .rw b{color:var(--ink,#16203a)}
+.ip-fk{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ip-fk li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:var(--badbg);font-size:13.5px}.ip-fk li.w{background:var(--warnbg)}.ip-fk li b{white-space:nowrap}
+.ip-box{border-radius:16px;padding:14px 16px;background:var(--warnbg);color:#6b4a07;font-size:13.5px;line-height:1.6;margin-top:12px}
+.ip-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ip-two>*{min-width:0}
+@media(max-width:900px){.ip-main{grid-template-columns:1fr;justify-items:center}.ip-kp{width:100%;grid-template-columns:1fr 1fr 1fr}.ip-two{grid-template-columns:minmax(0,1fr)}.ip-row{grid-template-columns:1fr 60px}.ip-row .nm{grid-column:1/-1}.ip-row .ip-tr{grid-column:1}}
+@media(max-width:520px){.ip-kp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -715,6 +745,7 @@ header.top .hbar{max-width:none}
       <button class="nv" data-p="band"><span data-i="swap" style="display:flex"></span><span class="lf">Perbandingan</span><span class="ls">Banding</span></button>
       <div class="ng">Analisa</div>
       <button class="nv" data-p="ra"><span data-i="user" style="display:flex"></span><span class="lf">Evaluasi RA</span><span class="ls">RA</span></button>
+      <button class="nv" data-p="ip"><span data-i="target" style="display:flex"></span><span class="lf">IPM Store</span><span class="ls">IPM</span></button>
       <button class="nv" data-p="ar"><span data-i="basket" style="display:flex"></span><span class="lf">Artikel</span><span class="ls">Artikel</span></button>
       <div class="ng">Data &amp; alat</div>
       <button class="nv" data-p="dsr"><span data-i="upload" style="display:flex"></span><span class="lf">Item DSR</span></button>
@@ -938,6 +969,23 @@ header.top .hbar{max-width:none}
       <ul class="ar-ins" id="arIns"></ul>
       <div class="ar-box" id="arNote"></div>
     </section>
+  </main>
+
+  <main id="pgIp" hidden>
+    <section class="ip-hero">
+      <div class="ip-top"><div><h2>IPM Store</h2><p id="ipSub">Indeks Performa Manajemen, ST EG Pemuda Klaten</p></div><div class="sp"></div><select id="ipBln" aria-label="Pilih bulan IPM"></select></div>
+      <div class="ip-main"><div class="ip-ring" id="ipRing"></div><div class="ip-kp" id="ipKpi"></div></div>
+    </section>
+    <section class="card cp-sec ip-sec"><h3>Store Head: pencapaian tiap parameter</h3><p class="sub">Garis hitam menandai target 100%. Skala bar sampai 120%</p><div class="ip-ch" id="ipSh"></div><div class="ip-lg"><span style="--c:#10b981">100% ke atas</span><span style="--c:#f59e0b">85% sampai 99%</span><span style="--c:#ef4444">di bawah 85%</span></div></section>
+    <div class="ip-two ip-sec">
+      <section class="card cp-sec"><h3>Perlu perhatian</h3><p class="sub">Parameter di bawah target, dari selisih terbesar</p><ul class="ip-fk" id="ipFk"></ul></section>
+      <section class="card cp-sec"><h3>Retail Assistant</h3><p class="sub">Parameter tim RA</p><div class="ip-ch" id="ipRa"></div></section>
+    </div>
+    <div class="ip-two ip-sec">
+      <section class="card cp-sec"><h3>Product knowledge per RA</h3><p class="sub" id="ipPkSub"></p><div class="ip-ch" id="ipPk"></div></section>
+      <section class="card cp-sec"><h3>Man power performance index per RA</h3><p class="sub" id="ipMpSub"></p><div class="ip-ch" id="ipMp"></div></section>
+    </div>
+    <section class="card cp-sec ip-sec"><h3>Detail parameter Store Head</h3><div class="ip-cards" id="ipCards"></div><div class="ip-box" id="ipNote"></div></section>
   </main>
 
   <main id="pgBulan" hidden>
@@ -1412,7 +1460,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 let page = "sales";
 function goPage(p){
   page = p;
-  ["Sales","Dsr","Harian","Bulan","Link","Band","Ra","Ar"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
+  ["Sales","Dsr","Harian","Bulan","Link","Band","Ra","Ar","Ip"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
   document.querySelectorAll("nav.menu .nv").forEach(b => {
     const on = b.dataset.p === p; b.classList.toggle("on", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -1423,6 +1471,7 @@ function goPage(p){
   if (p === "band") renderBand();
   if (p === "ra") renderRa();
   if (p === "ar") renderAr();
+  if (p === "ip") renderIp();
   if (p === "sales" && state.model && !state.model.error) setTimeout(() => { chartDay(state.model); chartCum(state.model); }, 0);
   window.scrollTo(0, 0);
 }
@@ -2151,6 +2200,67 @@ $("arMet").addEventListener("click", e => { const b = e.target.closest("button")
   const upd = () => { const on = document.querySelector("nav.menu .nv.on"); if (on) $("pTitle").textContent = (on.querySelector(".lf") || on).textContent.trim(); };
   new MutationObserver(upd).observe(document.querySelector("nav.menu"), {attributes:true, subtree:true, attributeFilter:["class"]}); upd();
 })();
+/* ---------- IPM STORE ---------- */
+const IPM = {
+  "2026-10": {
+    judul: "Oktober 2026",
+    sh: [
+      ["Site Performance Index","PERFORMANCE STORE",4,4,103.36,"idx"],
+      ["Branch ESS Index","CSE",90,99,109.69,"idx"],
+      ["Man Power Performance Index","IDP + SGA",3.5,2,57.14,"idx","dihitung ulang: sheet menulis 0,0%"],
+      ["Platform Omnichannel Contribution","EA, EASAP, TAX",5.5,2.03,36.91,"pct"],
+      ["Sales Contribution Transaction EAC","EAC",188894000,140670000,74.47,"rp"],
+      ["Pencapaian Transaksi Cashless","CASHLESS",75.2,59,78.46,"pct","dihitung: sheet menulis #VALUE!"],
+      ["Penurunan Angka Defect Product","DEFECT PRODUCT",0.2,100,110,"def"],
+      ["Retail Knowledge Improvement","IDP + SGA",95,104,110,"idx"],
+      ["Budget Control as per Master Plan","BUDGETING",457653871,416850261,100,"rp"],
+      ["Pencapaian Barang Sehat","BS",86,85.8,99.77,"pct"]
+    ],
+    ra: [
+      ["Branch ESS Index","CSE",100,100,100,"idx"],
+      ["Penurunan Angka Defect Product","DEFECT PRODUCT",0.2,100,100,"def"],
+      ["Pencapaian Transaksi Cashless","CASHLESS",75.2,62.4,82.98,"pct","dihitung: sheet menulis #VALUE!"],
+      ["Sales Contribution Transaction EAC","EAC",142149000,141013000,99.2,"rp"]
+    ],
+    pk: {target:95, v:[["Restu Awang Pratama",110.2],["Akira Yudha",105.3],["Damar Dwi Prasetya",103.3],["Tiara Mustika Dewi",111.1]]},
+    mp: {target:3.5, v:[["Restu Awang Pratama",1.47],["Akira Yudha",1.47],["Damar Dwi Prasetya",1.47],["Tiara Mustika Dewi",1.47]], komp:"Index Achievement Target, Index Ratio Kehilangan Barang, Case Complain, Indeks Barang Sehat, UPT"}
+  }
+};
+const ipS = {m:"2026-10"};
+const ipE = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ipN = (n, d) => Number(n).toLocaleString("id-ID", {maximumFractionDigits:d == null ? 2 : d});
+const ipCls = h => h >= 100 ? "g" : h >= 85 ? "w" : "b";
+const ipTx = h => h >= 100 ? "tc" : h >= 85 ? "tw" : "tb";
+function ipFmt(v, u){ if (u === "rp") return "Rp " + ipN(v, 0); if (u === "pct") return ipN(v) + "%"; if (u === "def") return ipN(v); return ipN(v); }
+function ipBars(rows, max){
+  return rows.map(r => '<div class="ip-row"><div class="nm">' + ipE(r[0]) + (r[1] ? '<small>' + ipE(r[1]) + '</small>' : '') + '</div><div class="ip-tr"><i class="ip-' + ipCls(r[2]) + '" style="width:' + Math.min(100, r[2] / max * 100) + '%"></i></div><div class="v ip-' + ipTx(r[2]) + '">' + ipN(r[2], 1) + '%</div></div>').join("");
+}
+function renderIp(){
+  const sel = $("ipBln"), keys = Object.keys(IPM).sort().reverse();
+  if (!sel.options.length) sel.innerHTML = keys.map(k => '<option value="' + k + '">' + IPM[k].judul + '</option>').join("");
+  sel.value = ipS.m; const D = IPM[ipS.m]; if (!D) return;
+  $("ipSub").textContent = "Indeks Performa Manajemen " + D.judul + ", ST EG Pemuda Klaten";
+  const sh = D.sh, avg = sh.reduce((a, r) => a + r[4], 0) / sh.length, ok = sh.filter(r => r[4] >= 100).length, low = sh.filter(r => r[4] < 85).length;
+  const C = 2 * Math.PI * 70, p = Math.min(1, avg / 120), col = avg >= 100 ? "#34d399" : avg >= 85 ? "#fbbf24" : "#fb7185";
+  $("ipRing").innerHTML = '<svg viewBox="0 0 176 176"><circle cx="88" cy="88" r="70" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14"/><circle cx="88" cy="88" r="70" fill="none" stroke="' + col + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + (C * p) + ' ' + C + '"/></svg><div><b>' + ipN(avg, 1) + '%</b><small>rata-rata<br>pencapaian</small></div>';
+  const best = sh.slice().sort((a, b) => b[4] - a[4])[0], worst = sh.slice().sort((a, b) => a[4] - b[4])[0];
+  $("ipKpi").innerHTML =
+    '<div class="ip-k"><small>Parameter tercapai</small><b>' + ok + ' dari ' + sh.length + '</b><span>pencapaian 100% ke atas</span></div>' +
+    '<div class="ip-k"><small>Di bawah 85%</small><b>' + low + ' parameter</b><span>perlu perbaikan segera</span></div>' +
+    '<div class="ip-k"><small>Terendah</small><b>' + ipN(worst[4], 1) + '%</b><span>' + ipE(worst[0]) + '</span></div>';
+  $("ipSh").innerHTML = ipBars(sh.map(r => [r[0], r[1], r[4]]), 120);
+  const fk = sh.concat(D.ra.map(r => [r[0] + " (RA)", r[1], r[2], r[3], r[4], r[5]])).filter(r => r[4] < 100).sort((a, b) => a[4] - b[4]);
+  $("ipFk").innerHTML = fk.map(r => '<li class="' + (r[4] >= 85 ? "w" : "") + '"><span>' + ipE(r[0]) + '<br><small>target ' + ipFmt(r[2], r[5]) + ', realisasi ' + ipFmt(r[3], r[5]) + '</small></span><b>' + ipN(r[4], 1) + '%</b></li>').join("") || '<li class="w">Semua parameter sudah mencapai target.</li>';
+  $("ipRa").innerHTML = ipBars(D.ra.map(r => [r[0], r[1], r[4]]), 120);
+  $("ipPkSub").textContent = "Target " + D.pk.target + ". Realisasi dalam persen";
+  $("ipPk").innerHTML = ipBars(D.pk.v.map(r => [r[0], "", r[1]]), 120);
+  const mpa = D.mp.v.map(r => [r[0], "realisasi " + ipN(r[1]) + " dari target " + ipN(D.mp.target), r[1] / D.mp.target * 100]);
+  $("ipMpSub").textContent = "Target " + ipN(D.mp.target) + ", terdiri dari " + D.mp.komp;
+  $("ipMp").innerHTML = ipBars(mpa, 120);
+  $("ipCards").innerHTML = sh.map(r => '<div class="ip-c"><h4>' + ipE(r[0]) + '</h4><span class="tg">' + ipE(r[1]) + '</span><div class="big ip-' + ipTx(r[4]) + '">' + ipN(r[4], 1) + '%</div><div class="rw"><span>Target</span><b>' + ipFmt(r[2], r[5]) + '</b></div><div class="rw"><span>Realisasi</span><b>' + ipFmt(r[3], r[5]) + '</b></div>' + (r[6] ? '<div class="rw"><small>' + ipE(r[6]) + '</small></div>' : '') + '</div>').join("");
+  $("ipNote").innerHTML = '<b>Catatan data:</b> kolom bobot di sheet IPM masih kosong, jadi skor IPM berbobot belum dihitung. Angka di atas adalah pencapaian tiap parameter terhadap targetnya. Pencapaian cashless tertulis #VALUE! di sheet dan Man Power Performance Index tertulis 0,0% padahal realisasinya 2 dari target 3,5, jadi keduanya dihitung ulang dari realisasi dan target. Nama tab di file masih "IPM AGUSTUS 2026" walaupun judulnya Oktober. Data bulan lain bisa ditambahkan dengan mengirim file IPM bulan itu.';
+}
+$("ipBln").addEventListener("change", e => { ipS.m = e.target.value; renderIp(); });
 })();
 </script>
 <script>
