@@ -673,6 +673,7 @@ header.top .hbar{max-width:none}
 .ip-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ip-two>*{min-width:0}
 @media(max-width:900px){.ip-main{grid-template-columns:1fr;justify-items:center}.ip-kp{width:100%;grid-template-columns:1fr 1fr 1fr}.ip-two{grid-template-columns:minmax(0,1fr)}.ip-row{grid-template-columns:1fr 60px}.ip-row .nm{grid-column:1/-1}.ip-row .ip-tr{grid-column:1}}
 @media(max-width:520px){.ip-kp{grid-template-columns:1fr}}
+.ip-seg{display:flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:3px}.ip-seg button{border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;padding:0 16px;height:34px;border-radius:9px;cursor:pointer;opacity:.8}.ip-seg button.on{background:#fff;color:#13307a;opacity:1}
 </style>
 </head>
 <body>
@@ -973,19 +974,16 @@ header.top .hbar{max-width:none}
 
   <main id="pgIp" hidden>
     <section class="ip-hero">
-      <div class="ip-top"><div><h2>IPM Store</h2><p id="ipSub">Indeks Performa Manajemen, ST EG Pemuda Klaten</p></div><div class="sp"></div><select id="ipBln" aria-label="Pilih bulan IPM"></select></div>
+      <div class="ip-top"><div><h2 id="ipH">KPI Store Head</h2><p id="ipSub">Indeks Performa Manajemen, ST EG Pemuda Klaten</p></div><div class="sp"></div><div class="ip-seg" id="ipTab"><button data-t="sh" class="on">Store Head</button><button data-t="ra">Retail Assistant</button></div><select id="ipBln" aria-label="Pilih bulan IPM"></select></div>
       <div class="ip-main"><div class="ip-ring" id="ipRing"></div><div class="ip-kp" id="ipKpi"></div></div>
     </section>
-    <section class="card cp-sec ip-sec"><h3>Store Head: pencapaian tiap parameter</h3><p class="sub">Garis hitam menandai target 100%. Skala bar sampai 120%</p><div class="ip-ch" id="ipSh"></div><div class="ip-lg"><span style="--c:#10b981">100% ke atas</span><span style="--c:#f59e0b">85% sampai 99%</span><span style="--c:#ef4444">di bawah 85%</span></div></section>
-    <div class="ip-two ip-sec">
-      <section class="card cp-sec"><h3>Perlu perhatian</h3><p class="sub">Parameter di bawah target, dari selisih terbesar</p><ul class="ip-fk" id="ipFk"></ul></section>
-      <section class="card cp-sec"><h3>Retail Assistant</h3><p class="sub">Parameter tim RA</p><div class="ip-ch" id="ipRa"></div></section>
-    </div>
-    <div class="ip-two ip-sec">
+    <section class="card cp-sec ip-sec"><h3 id="ipT1">Pencapaian tiap parameter</h3><p class="sub">Garis hitam menandai target 100%. Skala bar sampai 120%</p><div class="ip-ch" id="ipSh"></div><div class="ip-lg"><span style="--c:#10b981">100% ke atas</span><span style="--c:#f59e0b">85% sampai 99%</span><span style="--c:#ef4444">di bawah 85%</span></div></section>
+    <section class="card cp-sec ip-sec"><h3>Perlu perhatian</h3><p class="sub">Parameter di bawah target, dari selisih terbesar</p><ul class="ip-fk" id="ipFk"></ul></section>
+    <div class="ip-two ip-sec" id="ipRaOnly">
       <section class="card cp-sec"><h3>Product knowledge per RA</h3><p class="sub" id="ipPkSub"></p><div class="ip-ch" id="ipPk"></div></section>
       <section class="card cp-sec"><h3>Man power performance index per RA</h3><p class="sub" id="ipMpSub"></p><div class="ip-ch" id="ipMp"></div></section>
     </div>
-    <section class="card cp-sec ip-sec"><h3>Detail parameter Store Head</h3><div class="ip-cards" id="ipCards"></div><div class="ip-box" id="ipNote"></div></section>
+    <section class="card cp-sec ip-sec"><h3 id="ipT2">Detail parameter</h3><div class="ip-cards" id="ipCards"></div><div class="ip-box" id="ipNote"></div></section>
   </main>
 
   <main id="pgBulan" hidden>
@@ -2226,7 +2224,7 @@ const IPM = {
     mp: {target:3.5, v:[["Restu Awang Pratama",1.47],["Akira Yudha",1.47],["Damar Dwi Prasetya",1.47],["Tiara Mustika Dewi",1.47]], komp:"Index Achievement Target, Index Ratio Kehilangan Barang, Case Complain, Indeks Barang Sehat, UPT"}
   }
 };
-const ipS = {m:"2026-10"};
+const ipS = {m:"2026-10", t:"sh"};
 const ipE = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ipN = (n, d) => Number(n).toLocaleString("id-ID", {maximumFractionDigits:d == null ? 2 : d});
 const ipCls = h => h >= 100 ? "g" : h >= 85 ? "w" : "b";
@@ -2239,27 +2237,37 @@ function renderIp(){
   const sel = $("ipBln"), keys = Object.keys(IPM).sort().reverse();
   if (!sel.options.length) sel.innerHTML = keys.map(k => '<option value="' + k + '">' + IPM[k].judul + '</option>').join("");
   sel.value = ipS.m; const D = IPM[ipS.m]; if (!D) return;
+  const sh = ipS.t === "sh", rows = sh ? D.sh : D.ra, nm = sh ? "Store Head" : "Retail Assistant";
+  [].forEach.call(document.querySelectorAll("#ipTab button"), b => b.classList.toggle("on", b.dataset.t === ipS.t));
+  $("ipH").textContent = "KPI " + nm;
   $("ipSub").textContent = "Indeks Performa Manajemen " + D.judul + ", ST EG Pemuda Klaten";
-  const sh = D.sh, avg = sh.reduce((a, r) => a + r[4], 0) / sh.length, ok = sh.filter(r => r[4] >= 100).length, low = sh.filter(r => r[4] < 85).length;
+  $("ipT1").textContent = "KPI " + nm + ": pencapaian tiap parameter";
+  $("ipT2").textContent = "Detail parameter " + nm;
+  $("ipRaOnly").hidden = sh;
+  const avg = rows.reduce((a, r) => a + r[4], 0) / rows.length, ok = rows.filter(r => r[4] >= 100).length, low = rows.filter(r => r[4] < 85).length;
   const C = 2 * Math.PI * 70, p = Math.min(1, avg / 120), col = avg >= 100 ? "#34d399" : avg >= 85 ? "#fbbf24" : "#fb7185";
   $("ipRing").innerHTML = '<svg viewBox="0 0 176 176"><circle cx="88" cy="88" r="70" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14"/><circle cx="88" cy="88" r="70" fill="none" stroke="' + col + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + (C * p) + ' ' + C + '"/></svg><div><b>' + ipN(avg, 1) + '%</b><small>rata-rata<br>pencapaian</small></div>';
-  const best = sh.slice().sort((a, b) => b[4] - a[4])[0], worst = sh.slice().sort((a, b) => a[4] - b[4])[0];
+  const worst = rows.slice().sort((a, b) => a[4] - b[4])[0];
   $("ipKpi").innerHTML =
-    '<div class="ip-k"><small>Parameter tercapai</small><b>' + ok + ' dari ' + sh.length + '</b><span>pencapaian 100% ke atas</span></div>' +
-    '<div class="ip-k"><small>Di bawah 85%</small><b>' + low + ' parameter</b><span>perlu perbaikan segera</span></div>' +
+    '<div class="ip-k"><small>Parameter tercapai</small><b>' + ok + ' dari ' + rows.length + '</b><span>pencapaian 100% ke atas</span></div>' +
+    '<div class="ip-k"><small>Di bawah 85%</small><b>' + low + ' parameter</b><span>' + (low ? "perlu perbaikan segera" : "tidak ada") + '</span></div>' +
     '<div class="ip-k"><small>Terendah</small><b>' + ipN(worst[4], 1) + '%</b><span>' + ipE(worst[0]) + '</span></div>';
-  $("ipSh").innerHTML = ipBars(sh.map(r => [r[0], r[1], r[4]]), 120);
-  const fk = sh.concat(D.ra.map(r => [r[0] + " (RA)", r[1], r[2], r[3], r[4], r[5]])).filter(r => r[4] < 100).sort((a, b) => a[4] - b[4]);
+  $("ipSh").innerHTML = ipBars(rows.map(r => [r[0], r[1], r[4]]), 120);
+  const fk = rows.filter(r => r[4] < 100).sort((a, b) => a[4] - b[4]);
   $("ipFk").innerHTML = fk.map(r => '<li class="' + (r[4] >= 85 ? "w" : "") + '"><span>' + ipE(r[0]) + '<br><small>target ' + ipFmt(r[2], r[5]) + ', realisasi ' + ipFmt(r[3], r[5]) + '</small></span><b>' + ipN(r[4], 1) + '%</b></li>').join("") || '<li class="w">Semua parameter sudah mencapai target.</li>';
-  $("ipRa").innerHTML = ipBars(D.ra.map(r => [r[0], r[1], r[4]]), 120);
-  $("ipPkSub").textContent = "Target " + D.pk.target + ". Realisasi dalam persen";
-  $("ipPk").innerHTML = ipBars(D.pk.v.map(r => [r[0], "", r[1]]), 120);
-  const mpa = D.mp.v.map(r => [r[0], "realisasi " + ipN(r[1]) + " dari target " + ipN(D.mp.target), r[1] / D.mp.target * 100]);
-  $("ipMpSub").textContent = "Target " + ipN(D.mp.target) + ", terdiri dari " + D.mp.komp;
-  $("ipMp").innerHTML = ipBars(mpa, 120);
-  $("ipCards").innerHTML = sh.map(r => '<div class="ip-c"><h4>' + ipE(r[0]) + '</h4><span class="tg">' + ipE(r[1]) + '</span><div class="big ip-' + ipTx(r[4]) + '">' + ipN(r[4], 1) + '%</div><div class="rw"><span>Target</span><b>' + ipFmt(r[2], r[5]) + '</b></div><div class="rw"><span>Realisasi</span><b>' + ipFmt(r[3], r[5]) + '</b></div>' + (r[6] ? '<div class="rw"><small>' + ipE(r[6]) + '</small></div>' : '') + '</div>').join("");
-  $("ipNote").innerHTML = '<b>Catatan data:</b> kolom bobot di sheet IPM masih kosong, jadi skor IPM berbobot belum dihitung. Angka di atas adalah pencapaian tiap parameter terhadap targetnya. Pencapaian cashless tertulis #VALUE! di sheet dan Man Power Performance Index tertulis 0,0% padahal realisasinya 2 dari target 3,5, jadi keduanya dihitung ulang dari realisasi dan target. Nama tab di file masih "IPM AGUSTUS 2026" walaupun judulnya Oktober. Data bulan lain bisa ditambahkan dengan mengirim file IPM bulan itu.';
+  if (!sh){
+    $("ipPkSub").textContent = "Target " + D.pk.target + ". Realisasi dalam persen";
+    $("ipPk").innerHTML = ipBars(D.pk.v.map(r => [r[0], "", r[1]]), 120);
+    $("ipMpSub").textContent = "Target " + ipN(D.mp.target) + ", terdiri dari " + D.mp.komp;
+    $("ipMp").innerHTML = ipBars(D.mp.v.map(r => [r[0], "realisasi " + ipN(r[1]) + " dari target " + ipN(D.mp.target), r[1] / D.mp.target * 100]), 120);
+  }
+  $("ipCards").innerHTML = rows.map(r => '<div class="ip-c"><h4>' + ipE(r[0]) + '</h4><span class="tg">' + ipE(r[1]) + '</span><div class="big ip-' + ipTx(r[4]) + '">' + ipN(r[4], 1) + '%</div><div class="rw"><span>Target</span><b>' + ipFmt(r[2], r[5]) + '</b></div><div class="rw"><span>Realisasi</span><b>' + ipFmt(r[3], r[5]) + '</b></div>' + (r[6] ? '<div class="rw"><small>' + ipE(r[6]) + '</small></div>' : '') + '</div>').join("");
+  $("ipNote").innerHTML = '<b>Catatan data:</b> kolom bobot di sheet IPM masih kosong, jadi skor IPM berbobot belum dihitung. Angka di atas adalah pencapaian tiap parameter terhadap targetnya. ' + (sh
+    ? 'Man Power Performance Index tertulis 0,0% di sheet padahal realisasinya 2 dari target 3,5, dan pencapaian cashless tertulis #VALUE!, jadi keduanya dihitung ulang dari realisasi dan target. '
+    : 'Pencapaian cashless tertulis #VALUE! di sheet, jadi dihitung ulang dari realisasi dan target. Man power performance index per RA di sheet bernilai sama untuk keempat RA (1,47), kemungkinan angka tingkat toko. ')
+    + 'Nama tab di file masih "IPM AGUSTUS 2026" walaupun judulnya Oktober. Data bulan lain bisa ditambahkan dengan mengirim file IPM bulan itu.';
 }
+$("ipTab").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ ipS.t = b.dataset.t; renderIp(); } });
 $("ipBln").addEventListener("change", e => { ipS.m = e.target.value; renderIp(); });
 })();
 </script>
