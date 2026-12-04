@@ -634,6 +634,15 @@ header.top .hbar{max-width:none}
   .ptitle{display:none}
   header.top .hbar{flex-wrap:nowrap}
 }
+/* tombol pengguna: kembali berlabel di layar lebar */
+@media(min-width:901px){
+  header.top .userchip{padding:5px 6px 5px 6px;gap:8px}
+  header.top .userchip .nm{display:block !important;max-width:150px;font-size:13.5px}
+  header.top .userchip .pb{width:auto !important;padding:0 17px !important;height:38px}
+  header.top .userchip .pb span:last-child{display:inline !important}
+  header.top .hdate{display:flex !important}
+}
+@media(min-width:901px) and (max-width:1180px){header.top .hdate{display:none !important}}
 </style>
 </head>
 <body>
