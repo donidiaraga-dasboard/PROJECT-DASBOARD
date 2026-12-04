@@ -199,6 +199,84 @@ tr:hover td{background:#f8faff}
   .card{padding:16px}
   .td-row{grid-template-columns:1fr 1fr 1fr}
 }
+/* ---------- HARIAN ---------- */
+.hr-hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 28px;color:#fff;background:radial-gradient(900px 380px at 88% -20%,rgba(99,140,255,.55),transparent 60%),radial-gradient(600px 300px at -10% 120%,rgba(234,88,12,.35),transparent 60%),linear-gradient(135deg,#0b1a45 0%,#13307a 55%,#1d4bb8 100%);box-shadow:0 18px 40px -18px rgba(16,41,107,.7);display:grid;grid-template-columns:1.1fr auto 1.2fr;gap:28px;align-items:center}
+.hr-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.hr-hero>*{position:relative}
+.hr-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:600}
+.hr-eyebrow i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.hr-date{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.6px;margin:10px 0 4px}
+.hr-sub{opacity:.75;font-size:13.5px}
+.hr-badge{display:inline-flex;margin-top:14px;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.hr-badge.g{background:rgba(52,211,153,.22);color:#a7f3d0}.hr-badge.a{background:rgba(251,191,36,.22);color:#fde68a}.hr-badge.r{background:rgba(251,113,133,.24);color:#fecdd3}
+.hr-gauge{position:relative;width:190px;height:190px}
+.hr-gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hr-gauge .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hr-gauge b{font-size:38px;letter-spacing:-1px;line-height:1}.hr-gauge b span{font-size:18px;opacity:.7}
+.hr-gauge small{opacity:.7;font-size:11.5px;margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
+.hr-nums{display:grid;gap:14px}
+.hr-nums .big{font-size:36px;font-weight:700;letter-spacing:-.8px;line-height:1.05}
+.hr-nums .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hr-nums .row div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px}
+.hr-nums small{display:block;opacity:.7;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.hr-nums .row b{font-size:18px}
+.hr-up{color:#6ee7b7}.hr-dn{color:#fda4af}
+.hr-strip{display:flex;gap:8px;overflow-x:auto;padding:14px 4px 8px;margin:6px -4px 0;scroll-snap-type:x proximity}
+.hr-strip::-webkit-scrollbar{height:6px}.hr-strip::-webkit-scrollbar-thumb{background:#cdd6ea;border-radius:9px}
+.hr-day{flex:none;width:58px;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:8px 0 9px;cursor:pointer;text-align:center;scroll-snap-align:center;transition:transform .15s,box-shadow .15s,border-color .15s;color:var(--text)}
+.hr-day:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(23,53,127,.5)}
+.hr-day small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.hr-day b{display:block;font-size:18px;line-height:1.25}
+.hr-day .bar{height:30px;margin:6px 11px 0;border-radius:8px;background:#eef2fa;display:flex;align-items:flex-end;overflow:hidden}
+.hr-day .bar i{display:block;width:100%;border-radius:8px}
+.hr-day.on{border-color:var(--primary2);background:linear-gradient(180deg,#eef3ff,#fff);box-shadow:0 10px 22px -12px rgba(37,87,214,.8)}
+.hr-day.fut{opacity:.5}
+.hr-day.we small{color:var(--accent)}
+.hr-day.today:after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:5px auto 0}
+.hr-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:14px}
+.hr-k{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 14px 10px;position:relative;overflow:hidden}
+.hr-k small{color:var(--muted);font-weight:600;font-size:12px}
+.hr-k b{display:block;font-size:22px;letter-spacing:-.4px;margin:2px 0 4px}
+.hr-k .d{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block}
+.hr-k .d.g{background:var(--goodbg);color:var(--good)}.hr-k .d.r{background:var(--badbg);color:var(--bad)}.hr-k .d.n{background:#eef1f7;color:var(--muted)}
+.hr-k svg{display:block;width:100%;height:30px;margin-top:6px}
+.hr-two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.hr-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px}
+.hr-card h3{margin:0 0 2px;font-size:16px}.hr-card p.s{margin:0 0 12px;color:var(--muted);font-size:12.5px}
+.hr-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:220px;margin-top:6px}
+.hr-slot{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.hr-cols{display:flex;gap:6px;align-items:flex-end;height:150px;width:100%;justify-content:center}
+.hr-cols i{display:block;width:34%;max-width:34px;border-radius:10px 10px 4px 4px;position:relative;min-height:3px;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.hr-cols i em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;color:var(--text)}
+.hr-cols .t{background:linear-gradient(180deg,#c9d6f5,#dfe7fb)}
+.hr-cols .x{background:linear-gradient(180deg,#2f6be0,#17357f)}
+.hr-slot.peak .x{background:linear-gradient(180deg,#fb923c,#ea580c)}
+.hr-slot .cr{margin-top:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#eef1f7;color:var(--muted)}
+.hr-slot .cr.g{background:var(--goodbg);color:var(--good)}.hr-slot .cr.r{background:var(--badbg);color:var(--bad)}
+.hr-slot span.l{margin-top:6px;font-size:12px;color:var(--muted);font-weight:600}
+.hr-leg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px}
+.hr-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hr-ins{display:grid;gap:10px}
+.hr-in{display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border-radius:16px;background:#f6f8fd;border:1px solid var(--line);font-size:13.2px}
+.hr-in i{flex:none;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#fff;background:var(--primary2)}
+.hr-in.g i{background:#16a34a}.hr-in.a i{background:#d97706}.hr-in.r i{background:#dc2626}
+.hr-in b{display:block;font-size:13px;margin-bottom:1px}
+.hr-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hr-cal .h{font-size:11px;text-align:center;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px}
+.hr-c{aspect-ratio:1/.92;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;cursor:pointer;border:2px solid transparent;background:#f1f4fa;color:var(--muted);transition:transform .12s}
+.hr-c:hover{transform:scale(1.06)}
+.hr-c b{font-size:14px;line-height:1.1}.hr-c span{font-size:10.5px;opacity:.9}
+.hr-c.l0{background:#fbd5d9;color:#8a1a2a}.hr-c.l1{background:#fde9c8;color:#85500a}.hr-c.l2{background:#d5f1de;color:#14622f}.hr-c.l3{background:#7fd6a0;color:#0b4a22}
+.hr-c.on{border-color:var(--primary);box-shadow:0 6px 14px -6px rgba(23,53,127,.7)}
+.hr-c.e{background:transparent;cursor:default}
+.hr-pace{margin-top:14px}
+.hr-pace .trk{height:12px;border-radius:99px;background:#e9eef8;position:relative;overflow:visible}
+.hr-pace .fl{height:100%;border-radius:99px;background:linear-gradient(90deg,#2f6be0,#17357f)}
+.hr-pace .pc{position:absolute;top:-5px;width:3px;height:22px;border-radius:3px;background:var(--accent)}
+.hr-pace .ln{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px;gap:8px;flex-wrap:wrap}
+.hr-src{margin:12px 2px 0;font-size:12px;color:var(--muted)}
+@media(max-width:1100px){.hr-hero{grid-template-columns:1fr auto}.hr-nums{grid-column:1/-1}.hr-kpis{grid-template-columns:repeat(3,1fr)}.hr-two{grid-template-columns:1fr}}
+@media(max-width:640px){.hr-hero{grid-template-columns:1fr;padding:20px 18px;border-radius:22px;justify-items:start}.hr-gauge{width:170px;height:170px}.hr-date{font-size:27px}.hr-nums{width:100%}.hr-nums .big{font-size:30px}.hr-kpis{grid-template-columns:repeat(2,1fr)}.hr-slots{height:200px}}
 </style>
 </head>
 <body>
@@ -262,6 +340,7 @@ tr:hover td{background:#f8faff}
     <nav class="menu" aria-label="Menu utama">
       <button class="nv on" data-p="sales" aria-current="page"><span data-i="chart" style="display:flex"></span>Monitoring Sales</button>
       <button class="nv" data-p="dsr"><span data-i="upload" style="display:flex"></span>Item DSR</button>
+      <button class="nv" data-p="harian"><span data-i="trend" style="display:flex"></span>Harian</button>
       <button class="nv" data-p="bulan"><span data-i="calendar" style="display:flex"></span>Bulanan</button>
     </nav>
   </header>
@@ -346,6 +425,27 @@ tr:hover td{background:#f8faff}
         <span id="dsrMsg" class="mut" role="status"></span>
       </div>
     </section>
+  </main>
+
+  <main id="pgHarian" hidden>
+    <div class="phead">
+      <div><h1>Harian · <span id="hrBln">Desember 2026</span></h1><p id="hrSub">Memuat data...</p></div>
+      <div class="sp"></div>
+    </div>
+    <div class="warnbox" id="hrWarn" hidden></div>
+    <section class="hr-hero" id="hrHero"></section>
+    <div class="hr-strip" id="hrStrip" role="tablist" aria-label="Pilih tanggal"></div>
+    <section class="hr-kpis" id="hrKpi"></section>
+    <section class="hr-two">
+      <article class="hr-card"><h3>Ritme per jam</h3><p class="s" id="hrSlotSub">Pengunjung dan transaksi per slot waktu</p><div class="hr-slots" id="hrSlots"></div>
+        <div class="hr-leg"><span><i style="background:#c9d6f5"></i>Pengunjung</span><span><i style="background:#17357f"></i>Transaksi</span><span><i style="background:#ea580c"></i>Slot teramai</span></div></article>
+      <article class="hr-card"><h3>Catatan otomatis</h3><p class="s">Dibaca dari angka hari yang dipilih</p><div class="hr-ins" id="hrIns"></div></article>
+    </section>
+    <section class="hr-two">
+      <article class="hr-card"><h3>Kalender pencapaian</h3><p class="s">Warna = pencapaian harian terhadap target. Ketuk tanggal untuk membuka.</p><div class="hr-cal" id="hrCal"></div></article>
+      <article class="hr-card"><h3>Laju bulan</h3><p class="s">Realisasi kumulatif dibanding target berjalan</p><div id="hrPaceBox"></div></article>
+    </section>
+    <p class="hr-src" id="hrSrc"></p>
   </main>
 
   <main id="pgBulan" hidden>
@@ -752,6 +852,7 @@ function pilihBulan(){
   if (!state.sel || ada.indexOf(state.sel) < 0) state.sel = bc || ada[ada.length - 1];
   sel.innerHTML = ada.map(m => `<option value="${m}"${m === state.sel ? " selected" : ""}>${BLN_NAMA[m]} 2026</option>`).join("");
   const w = $("warn");
+  if (page === "harian") setTimeout(renderHarian, 0);
   if (bc && state.sel === bc){
     state.model = cur; renderAll(); if (!cur.error) infoDsr(cur, state.dsr);
   } else {
@@ -793,7 +894,7 @@ $("fEye").addEventListener("click", () => {
   $("fEye").setAttribute("aria-label", show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
 });
 $("selBulanS").addEventListener("change", e => { state.sel = +e.target.value; pilihBulan(); });
-$("bReload").addEventListener("click", () => { if (page === "bulan") loadBulan(); else if (page === "sales") load(); });
+$("bReload").addEventListener("click", () => { if (page === "bulan") loadBulan(); else if (page === "sales" || page === "harian") load(); });
 $("bOut").addEventListener("click", () => { clearSess(); state.model = null; showLogin(""); $("fUser").value = ""; });
 $("chkHide").addEventListener("change", () => { if (state.model && !state.model.error) renderTable(state.model); });
 let rt = null;
@@ -805,12 +906,13 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 let page = "sales";
 function goPage(p){
   page = p;
-  ["Sales","Dsr","Bulan"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
+  ["Sales","Dsr","Harian","Bulan"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
   document.querySelectorAll("nav.menu .nv").forEach(b => {
     const on = b.dataset.p === p; b.classList.toggle("on", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   if (p === "bulan") loadBulan();
+  if (p === "harian") renderHarian();
   if (p === "sales" && state.model && !state.model.error) setTimeout(() => { chartDay(state.model); chartCum(state.model); }, 0);
   window.scrollTo(0, 0);
 }
@@ -1010,6 +1112,122 @@ window.addEventListener("resize", () => { clearTimeout(rt2); rt2 = setTimeout(()
 window.__dsrTest = {agregasiDsr, perBulan};
 
 if (readSess()) showApp(); else showLogin("");
+/* ---------- Harian ---------- */
+const HR_SNAP = [[1,"Selasa",8867300,4751000,14,19.0,552200.0,[3.0,7.0,4.0,4.0],[2.0,6.0,3.0,3.0]],[2,"Rabu",8867300,10633000,27,37.0,1402600.0,[8.0,5.0,11.0,11.0],[6.0,3.0,9.0,9.0]],[3,"Kamis",8867300,6102000,13,28.0,816600.0,[4.0,5.0,5.0,8.0],[2.0,3.0,2.0,6.0]],[4,"Jumat",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[5,"Sabtu",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[6,"Minggu",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[7,"Senin",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[8,"Selasa",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[9,"Rabu",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[10,"Kamis",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[11,"Jumat",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[12,"Sabtu",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[13,"Minggu",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[14,"Senin",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[15,"Selasa",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[16,"Rabu",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[17,"Kamis",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[18,"Jumat",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[19,"Sabtu",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[20,"Minggu",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[21,"Senin",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[22,"Selasa",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[23,"Rabu",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[24,"Kamis",8975000,null,null,null,null,[null,null,null,null],[null,null,null,null]],[25,"Jumat",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[26,"Sabtu",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[27,"Minggu",15867800,null,null,null,null,[null,null,null,null],[null,null,null,null]],[28,"Senin",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[29,"Selasa",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[30,"Rabu",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]],[31,"Kamis",8867300,null,null,null,null,[null,null,null,null],[null,null,null,null]]];
+const HR_SLOT = ["09–12","12–15","15–18","18–tutup"];
+const HR_HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const hrS = {sel:0, rows:[], src:""};
+const hrN = v => { const x = typeof v === "number" ? v : toNum(v); return isFinite(x) ? x : null; };
+const hrSum = a => (!a || a.every(v => v == null)) ? null : a.reduce((s, v) => s + (v || 0), 0);
+
+function hrBuild(){
+  const cur = state.cur, z = n => String(n).padStart(2, "0");
+  const peta = {}; state.dsr.forEach(x => { peta[String(x[0])] = x; });
+  if (cur && !cur.error && cur.bulan === 12 && state.raw.length && Object.keys(state.raw[0]).length >= 22){
+    const keys = Object.keys(state.raw[0]);
+    const kTgl = keys.find(k => norm(k) === norm("TGL")), kHr = keys.find(k => norm(k) === norm("Nama Hari")), kT = keys.find(k => norm(k) === norm("TARGET (Rp)")), kP = keys.find(k => norm(k) === norm("PROMOTION"));
+    const rows = [];
+    state.raw.forEach(r => {
+      const p = parseTgl(r[kTgl]); if (!p || p.m !== 12 || p.y !== 2026) return;
+      const real = hrN(r["REALISASI"]), tr = [13,14,15,16].map(i => hrN(r[keys[i]])), tx = [18,19,20,21].map(i => hrN(r[keys[i]]));
+      const x = peta["2026-12-" + z(p.d)];
+      rows.push({d:p.d, hari:r[kHr] || "", target:hrN(r[kT]) || 0, real:real, struk:real != null ? hrN(r["STRUK/TRANSAKSI"]) : null, qty:real != null ? hrN(r["QTY"]) : null,
+        promo:x ? numv(x[4]) : (kP ? hrN(r[kP]) : null), tr, tx});
+    });
+    hrS.src = "Sumber: sheet 2_DAILY_ (live) dengan realisasi, struk, dan qty dari Item DSR."; return rows;
+  }
+  hrS.src = "Sumber: file DAILY_DESEMBER_2026_DD di Drive (data sampai 3 Desember). Otomatis memakai data live begitu sheet 2_DAILY_ berisi Desember.";
+  return HR_SNAP.map(a => ({d:a[0], hari:a[1], target:a[2] || 0, real:a[3], struk:a[4], qty:a[5], promo:a[6], tr:a[7], tx:a[8]}));
+}
+const hrAch = r => (r && r.real != null && r.target > 0) ? r.real / r.target : null;
+const hrTone = a => a == null ? "n" : a >= 1 ? "g" : a >= .85 ? "a" : "r";
+function hrMet(r){
+  if (!r || r.real == null) return {};
+  const tr = hrSum(r.tr);
+  return {struk:r.struk, atv:r.struk > 0 ? r.real / r.struk : null, upt:r.struk > 0 && r.qty != null ? r.qty / r.struk : null,
+    traffic:tr, cr:tr > 0 && r.struk != null ? r.struk / tr : null, disc:r.real > 0 && r.promo != null ? r.promo / r.real : null};
+}
+function hrSpark(vals, i, color){
+  const pts = vals.map((v, k) => v == null ? null : [k, v]).filter(Boolean);
+  if (pts.length < 2) return '<svg viewBox="0 0 100 30"></svg>';
+  const mn = Math.min(...pts.map(p => p[1])), mx = Math.max(...pts.map(p => p[1])), sp = mx - mn || 1, n = vals.length - 1 || 1;
+  const X = k => 4 + k / n * 92, Y = v => 26 - (v - mn) / sp * 22;
+  const d = pts.map((p, j) => (j ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ");
+  const sel = vals[i] != null ? `<circle cx="${X(i).toFixed(1)}" cy="${Y(vals[i]).toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/>` : "";
+  return `<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>${sel}</svg>`;
+}
+
+function renderHarian(){
+  const rows = hrS.rows = hrBuild(); if (!rows.length){ $("hrSub").textContent = "Belum ada data Desember."; return; }
+  const fl = rows.filter(r => r.real != null);
+  if (!fl.length){ $("hrSub").textContent = "Belum ada realisasi Desember."; return; }
+  const lastI = rows.indexOf(fl[fl.length - 1]);
+  if (!hrS.sel || !rows.some(r => r.d === hrS.sel)) hrS.sel = rows[lastI].d;
+  const idx = rows.findIndex(r => r.d === hrS.sel), r = rows[idx], a = hrAch(r), m = hrMet(r);
+  const tgtB = rows.reduce((s, x) => s + x.target, 0), realM = fl.reduce((s, x) => s + x.real, 0), tgtM = fl.reduce((s, x) => s + x.target, 0);
+  const sisa = rows.length - fl.length, perlu = sisa > 0 ? Math.max(0, tgtB - realM) / sisa : 0, ach = tgtM > 0 ? realM / tgtM : null;
+  $("hrSub").textContent = fl.length + " dari " + rows.length + " hari berjalan · data sampai " + fl[fl.length - 1].d + " Desember";
+  const hariNama = HR_HARI[new Date(2026, 11, r.d).getDay()];
+
+  const col = a == null ? "#94a3b8" : a >= 1 ? "#34d399" : a >= .85 ? "#fbbf24" : "#fb7185", C = 2 * Math.PI * 78, dash = C * Math.min(1, a || 0);
+  const gap = r.real != null ? r.real - r.target : null;
+  const badge = a == null ? ["", "Belum ada data"] : a >= 1 ? ["g", "Target hari ini tercapai"] : a >= .85 ? ["a", "Hampir mencapai target"] : ["r", "Di bawah target"];
+  $("hrHero").innerHTML = `<div><span class="hr-eyebrow"><i></i>Monitoring harian</span><div class="hr-date">${hariNama}, ${r.d} Desember</div><div class="hr-sub">${r.target >= 12e6 ? "Hari ramai (Jumat–Minggu)" : "Hari biasa"} · target ${rp(r.target)}</div><span class="hr-badge ${badge[0]}">${badge[1]}</span></div>
+    <div class="hr-gauge"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="78" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="90" cy="90" r="78" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${C}" style="filter:drop-shadow(0 0 8px ${col})"/></svg>
+    <div class="mid"><b>${a == null ? "-" : nf1(a * 100)}<span>%</span></b><small>pencapaian</small></div></div>
+    <div class="hr-nums"><div><small>Realisasi (bruto)</small><div class="big">${r.real != null ? rp(r.real) : "-"}</div></div>
+      <div class="row"><div><small>Gap harian</small><b class="${gap == null ? "" : gap >= 0 ? "hr-up" : "hr-dn"}">${gap == null ? "-" : (gap > 0 ? "+" : "") + rp(gap)}</b></div><div><small>Pencapaian bulan</small><b>${ach == null ? "-" : pct(ach)}</b></div></div></div>`;
+
+  const now = new Date(), isNow = d => now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === d;
+  $("hrStrip").innerHTML = rows.map(x => {
+    const ax = hrAch(x), h = ax == null ? 0 : Math.min(1, ax / 1.3) * 100, c = ax == null ? "#dfe5f2" : ax >= 1 ? "#22c55e" : ax >= .85 ? "#f59e0b" : "#f43f5e", wd = new Date(2026, 11, x.d).getDay();
+    return `<button class="hr-day${x.d === r.d ? " on" : ""}${x.real == null ? " fut" : ""}${wd === 0 || wd === 5 || wd === 6 ? " we" : ""}${isNow(x.d) ? " today" : ""}" data-d="${x.d}" role="tab" aria-selected="${x.d === r.d}"><small>${HR_HARI[wd].slice(0, 3)}</small><b>${x.d}</b><div class="bar"><i style="height:${h}%;background:${c}"></i></div></button>`;
+  }).join("");
+  const on = $("hrStrip").querySelector(".on"); if (on){ const s = $("hrStrip"); s.scrollLeft = on.offsetLeft - s.clientWidth / 2 + on.clientWidth / 2; }
+
+  const series = k => rows.map(x => { const v = hrMet(x)[k]; return v == null ? null : v; });
+  const avg = k => { const v = series(k).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+  const defs = [["Struk","struk",v => nf0(v),"#2557d6",false],["ATV","atv",v => rp(v),"#7c3aed",false],["UPT","upt",v => nf2(v),"#0891b2",false],["Pengunjung","traffic",v => nf0(v),"#ea580c",false],["Konversi","cr",v => nf1(v * 100) + "%","#16a34a",false],["Diskon / bruto","disc",v => nf1(v * 100) + "%","#be185d",true]];
+  $("hrKpi").innerHTML = defs.map(([t, k, f, c, inv]) => {
+    const v = m[k], av = avg(k); let chip = '<span class="d n">-</span>';
+    if (v != null && av){ const dl = v / av - 1, good = inv ? dl <= 0 : dl >= 0; chip = `<span class="d ${Math.abs(dl) < .03 ? "n" : good ? "g" : "r"}">${dl >= 0 ? "▲" : "▼"} ${Math.abs(dl * 100).toFixed(0)}% vs rata-rata</span>`; }
+    return `<article class="hr-k"><small>${t}</small><b>${v != null ? f(v) : "-"}</b>${chip}${hrSpark(series(k), idx, c)}</article>`;
+  }).join("");
+
+  const tr = r.tr || [], tx = r.tx || [], mx = Math.max(1, ...tr.map(v => v || 0), ...tx.map(v => v || 0)), pk = tx.some(v => v != null) ? tx.indexOf(Math.max(...tx.map(v => v || 0))) : -1;
+  $("hrSlots").innerHTML = HR_SLOT.map((lb, i) => {
+    const t = tr[i], x = tx[i], c = t > 0 && x != null ? x / t : null, cc = c == null ? "" : c >= .7 ? "g" : c < .5 ? "r" : "";
+    return `<div class="hr-slot${i === pk ? " peak" : ""}"><div class="hr-cols"><i class="t" style="height:${(t || 0) / mx * 100}%"><em>${t != null ? t : ""}</em></i><i class="x" style="height:${(x || 0) / mx * 100}%"><em>${x != null ? x : ""}</em></i></div><div class="cr ${cc}">${c == null ? "-" : Math.round(c * 100) + "%"}</div><span class="l">${lb}</span></div>`;
+  }).join("");
+  $("hrSlotSub").textContent = r.real == null ? "Belum ada data untuk tanggal ini" : "Pengunjung dan transaksi per slot · label bulat = tingkat konversi";
+
+  const ins = [], I = (t, h, b) => ins.push(`<div class="hr-in ${t}"><i>${t === "g" ? "✓" : t === "r" ? "!" : t === "a" ? "~" : "i"}</i><div><b>${h}</b>${b}</div></div>`);
+  if (r.real != null){
+    I(hrTone(a), gap >= 0 ? "Target hari ini terlampaui" : "Kurang " + rp(Math.abs(gap)) + " dari target", "Realisasi " + rp(r.real) + " dari target " + rp(r.target) + " (" + pct(a) + ").");
+    if (pk >= 0 && hrSum(tx) > 0) I("i", "Slot teramai: " + HR_SLOT[pk], nf0(tx[pk]) + " dari " + nf0(hrSum(tx)) + " transaksi (" + Math.round(tx[pk] / hrSum(tx) * 100) + "%) terjadi di slot ini.");
+    const lows = HR_SLOT.map((lb, i) => ({lb, t:tr[i], c:tr[i] > 0 && tx[i] != null ? tx[i] / tr[i] : null})).filter(o => o.c != null && o.t >= 3).sort((p, q) => p.c - q.c);
+    if (lows.length && lows[0].c < .65) I("a", "Peluang di slot " + lows[0].lb, (lows[0].t - Math.round(lows[0].c * lows[0].t)) + " dari " + lows[0].t + " pengunjung belum membeli (konversi " + Math.round(lows[0].c * 100) + "%). Maksimalkan sapaan dan penawaran di jam ini.");
+    const av = avg("atv"); if (m.atv != null && av){ const dl = m.atv / av - 1; if (Math.abs(dl) >= .08) I(dl > 0 ? "g" : "a", "ATV " + (dl > 0 ? "di atas" : "di bawah") + " rata-rata bulan", rp(m.atv) + " per struk, rata-rata bulan " + rp(av) + ". " + (dl > 0 ? "Upselling berjalan baik." : "Dorong tambah item (bundling / aksesori) di kasir.")); }
+  } else I("i", "Belum ada realisasi", "Target hari ini " + rp(r.target) + ".");
+  if (sisa > 0) I("i", "Butuh " + rp(perlu) + " per hari", "Untuk menutup sisa target bulan dalam " + sisa + " hari tersisa" + (rows[lastI + 1] ? "; target besok " + rp(rows[lastI + 1].target) + "." : "."));
+  $("hrIns").innerHTML = ins.join("");
+
+  const off = (new Date(2026, 11, 1).getDay() + 6) % 7;
+  let cal = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(h => `<div class="h">${h}</div>`).join("") + '<div class="hr-c e"></div>'.repeat(off);
+  rows.forEach(x => { const ax = hrAch(x), lv = ax == null ? "" : ax >= 1.1 ? "l3" : ax >= 1 ? "l2" : ax >= .85 ? "l1" : "l0";
+    cal += `<div class="hr-c ${lv}${x.d === r.d ? " on" : ""}" data-d="${x.d}"><b>${x.d}</b><span>${x.real != null ? (x.real / 1e6).toFixed(1).replace(".", ",") + " jt" : "·"}</span></div>`; });
+  $("hrCal").innerHTML = cal;
+
+  const fillP = Math.min(1, realM / tgtB) * 100, pcP = Math.min(1, tgtM / tgtB) * 100, proy = ach != null ? ach * tgtB : null;
+  $("hrPaceBox").innerHTML = `<div class="hr-pace"><div class="trk"><div class="fl" style="width:${fillP}%"></div><div class="pc" style="left:calc(${pcP}% - 1.5px)" title="Target berjalan"></div></div>
+    <div class="ln"><span><b style="color:var(--text)">${rp(realM)}</b> realisasi</span><span>target bulan <b style="color:var(--text)">${rp(tgtB)}</b></span></div></div>
+    <div class="hr-ins" style="margin-top:16px">
+    <div class="hr-in ${hrTone(ach)}"><i>${ach != null && ach >= 1 ? "✓" : "~"}</i><div><b>${ach == null ? "-" : pct(ach)} dari target berjalan</b>Target berjalan ${rp(tgtM)} · gap ${(realM - tgtM > 0 ? "+" : "") + rp(realM - tgtM)}</div></div>
+    <div class="hr-in"><i>↗</i><div><b>Proyeksi akhir bulan ${proy != null ? rp(proy) : "-"}</b>${proy != null ? pct(proy / tgtB) + " dari target bulan jika ritme sama." : ""}</div></div></div>`;
+  $("hrSrc").textContent = hrS.src;
+}
+$("hrStrip").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b){ hrS.sel = +b.dataset.d; renderHarian(); } });
+$("hrCal").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b){ hrS.sel = +b.dataset.d; renderHarian(); window.scrollTo({top:0, behavior:"smooth"}); } });
 })();
 </script>
 </body>
