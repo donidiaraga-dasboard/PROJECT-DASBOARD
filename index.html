@@ -1377,7 +1377,8 @@ function gabungDsr(raw, hari){
   return raw.map(row => {
     const p = parseTgl(row[kT]), o = Object.assign({}, row);
     const x = p ? peta[p.y + "-" + z(p.m) + "-" + z(p.d)] : null;
-    o[kR] = x ? nf0(numv(x[3])) : ""; o[kS] = x ? String(numv(x[1])) : "0"; o[kQ] = x ? String(numv(x[2])) : "";
+    if (x){ o[kR] = nf0(numv(x[3])); o[kS] = String(numv(x[1])); o[kQ] = String(numv(x[2])); }
+    /* tanggal yang belum diunggah lewat Item DSR: pakai isian sheet (tim) apa adanya */
     return o;
   });
 }
@@ -1730,7 +1731,7 @@ function hrBuild(){
       rows.push({d:p.d, hari:r[kHr] || "", target:hrN(r[kT]) || 0, real:real, struk:real != null ? hrN(r["STRUK/TRANSAKSI"]) : null, qty:real != null ? hrN(r["QTY"]) : null,
         promo:x ? numv(x[4]) : (kP ? hrN(r[kP]) : null), tr, tx});
     });
-    hrS.src = "Sumber: sheet 2_DAILY_ (live) dengan realisasi, struk, dan qty dari Item DSR."; return rows;
+    hrS.src = "Sumber: sheet 2_DAILY_ (live). Realisasi dari Item DSR bila tanggalnya sudah diunggah, selain itu dari isian sheet."; return rows;
   }
   hrS.src = "Sumber: file DAILY_DESEMBER_2026_DD di Drive (data sampai 3 Desember). Otomatis memakai data live begitu sheet 2_DAILY_ berisi Desember.";
   return HR_SNAP.map(a => ({d:a[0], hari:a[1], target:a[2] || 0, real:a[3], struk:a[4], qty:a[5], promo:a[6], tr:a[7], tx:a[8]}));
