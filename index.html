@@ -1,9 +1,12 @@
 <!DOCTYPE html>
+<!-- Monitoring Toko Klaten. Dibuat oleh donidiaraga. Hak cipta (c) 2026 donidiaraga. Seluruh hak dilindungi. Dilarang menyalin, memperbanyak, atau mendistribusikan tanpa izin tertulis. -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
+<meta name="author" content="donidiaraga">
+<meta name="copyright" content="© 2026 donidiaraga. Seluruh hak dilindungi.">
 <meta name="theme-color" content="#17357f">
 <title>Monitoring Toko Klaten</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -359,6 +362,14 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
 @keyframes spRing{0%{opacity:.7;transform:scale(.92)}100%{opacity:0;transform:scale(1.35)}}
 @keyframes spBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){.sp-logo,.sp-name,.sp-sub,.sp-bar,.sp-logo:before,.sp-logo:after,.sp-bar i{animation:none !important}}
+
+/* ---------- HAK CIPTA ---------- */
+.copy{max-width:1240px;margin:0 auto;padding:6px 24px 34px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;font-size:12.5px;color:var(--muted)}
+.copy b{color:var(--text)}.copy i{width:4px;height:4px;border-radius:50%;background:#b9c3d9;display:inline-block}
+.l-foot .cp{display:block;margin-top:4px;opacity:.9}
+.l-copy-m{display:none}
+@media(max-width:860px){.l-copy-m{display:block;margin-top:22px;text-align:center;font-size:12px;color:var(--muted)}}
+.sp-copy{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -374,7 +385,7 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
 </g>
 <circle cx="44.5" cy="15.5" r="5.2" fill="url(#so)"/>
 </svg>
-</div><div class="sp-name">Monitoring Toko</div><div class="sp-sub">Store Pemuda Klaten</div><div class="sp-bar"><i></i></div></div></div>
+</div><div class="sp-name">Monitoring Toko</div><div class="sp-sub">Store Pemuda Klaten</div><div class="sp-bar"><i></i></div></div><div class="sp-copy">© 2026 donidiaraga</div></div>
 
 
 <!-- ================= LOGIN ================= -->
@@ -393,7 +404,7 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
         <div><i data-i="lock"></i>Hanya bisa dibuka oleh akun yang terdaftar</div>
       </div>
     </div>
-    <div class="l-foot">Akses terbatas untuk tim toko.</div>
+    <div class="l-foot">Akses terbatas untuk tim toko.<span class="cp">© 2026 donidiaraga. Seluruh hak dilindungi.</span></div>
   </div>
   <div class="l-form">
     <form class="l-card" id="fLogin" autocomplete="on" novalidate>
@@ -414,6 +425,7 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
       <button class="btn-main" id="fGo" type="submit"><span id="fGoTxt">Masuk</span></button>
       <p class="help">Lupa kata sandi atau belum punya akun? Hubungi admin toko.</p>
       <p class="help" id="demoHint" hidden style="color:var(--warn)">Mode contoh: masuk dengan nama bebas dan kata sandi <b>demo</b>.</p>
+    <div class="l-copy-m">© 2026 donidiaraga. Seluruh hak dilindungi.</div>
     </form>
   </div>
 </section>
@@ -567,6 +579,8 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
       <p class="note">Bulan berlabel "berjalan" belum penuh, jadi tidak dibandingkan dengan bulan lain.</p></section>
     <section class="card sec"><div class="sh"><h2>Kategori terlaris (netto)</h2><select id="blnPilih" class="sel" aria-label="Pilih bulan"></select></div><div id="blnKat"></div></section>
   </main>
+
+  <footer class="copy"><span>© 2026 <b>donidiaraga</b></span><i></i><span>Seluruh hak dilindungi</span><i></i><span>Dilarang menyalin atau menyebarkan tanpa izin tertulis</span></footer>
 
 </div>
 

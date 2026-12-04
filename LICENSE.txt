@@ -1,0 +1,15 @@
+Hak Cipta (c) 2026 donidiaraga. Seluruh hak dilindungi.
+
+Monitoring Toko Klaten (kode, desain tampilan, logo, dan seluruh isi repositori ini)
+adalah karya milik donidiaraga.
+
+Tanpa izin tertulis dari pemilik hak cipta, dilarang:
+- menyalin, memperbanyak, atau mengunggah ulang seluruh atau sebagian karya ini;
+- memodifikasi, menjual, menyewakan, atau mendistribusikannya;
+- memakai logo dan desain tampilannya untuk produk atau situs lain.
+
+Kode ini hanya boleh dipakai oleh pemiliknya untuk keperluan internal Store 7005.
+Pelanggaran dapat dikenai tindakan sesuai Undang-Undang Hak Cipta yang berlaku di Indonesia.
+
+Copyright (c) 2026 donidiaraga. All rights reserved.
+No permission is granted to copy, modify, or distribute this work without written consent.
