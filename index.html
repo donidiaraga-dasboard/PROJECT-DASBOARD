@@ -710,9 +710,9 @@ header.top .hbar{max-width:none}
       <nav class="menu" aria-label="Menu utama">
       <div class="ng">Penjualan</div>
       <button class="nv on" data-p="sales" aria-current="page"><span data-i="chart" style="display:flex"></span><span class="lf">Monitoring Sales</span></button>
-      <button class="nv" data-p="harian"><span data-i="trend" style="display:flex"></span><span class="lf">Harian</span></button>
+      <button class="nv" data-p="harian"><span data-i="sun" style="display:flex"></span><span class="lf">Harian</span></button>
       <button class="nv" data-p="bulan"><span data-i="calendar" style="display:flex"></span><span class="lf">Bulanan</span></button>
-      <button class="nv" data-p="band"><span data-i="trend" style="display:flex"></span><span class="lf">Perbandingan</span><span class="ls">Banding</span></button>
+      <button class="nv" data-p="band"><span data-i="swap" style="display:flex"></span><span class="lf">Perbandingan</span><span class="ls">Banding</span></button>
       <div class="ng">Analisa</div>
       <button class="nv" data-p="ra"><span data-i="user" style="display:flex"></span><span class="lf">Evaluasi RA</span><span class="ls">RA</span></button>
       <button class="nv" data-p="ar"><span data-i="basket" style="display:flex"></span><span class="lf">Artikel</span><span class="ls">Artikel</span></button>
@@ -994,6 +994,8 @@ function toNum(v){
 const norm = s => String(s == null ? "" : s).toLowerCase().replace(/\s+/g,"");
 
 const ICON = {
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  swap:'<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>',
   user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
