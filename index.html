@@ -498,6 +498,7 @@ nav.menu{flex:none}
 }
 .nv .ls{display:none}
 @media(max-width:430px){.nv .lf{display:none}.nv .ls{display:inline}.nv{font-size:10px}}
+.lk-ic{width:48px;height:48px;border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px -8px rgba(0,0,0,.25),0 8px 16px -8px rgba(15,23,42,.45)}.lk-c:hover .lk-ic{transform:scale(1.06) rotate(-3deg)}.lk-ic{transition:transform .18s}
 </style>
 </head>
 <body>
@@ -1536,9 +1537,53 @@ function lkJenis(u){
   return "Situs web";
 }
 function lkInisial(t){ const w = t.replace(/[()]/g, "").split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : t.slice(0, 2)).toUpperCase(); }
+const LK_G = {
+  sheet:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/>',
+  people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 10 0v1"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a4 4 0 0 1 5 3.8v2"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  hub:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/>',
+  heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  cloud:'<path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 4.5 4.5 0 0 1 17.5 18z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  truck:'<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  check:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
+  headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/>',
+  file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>',
+  grad:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
+  wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/>',
+  down:'<path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
+  cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',
+  edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+  pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'
+};
+const LK_M = {
+  "SunFish":["people","#7c3aed"],"IPM":["award","#7c3aed"],"Jadwal RA":["cal","#7c3aed"],"Input DRP":["edit","#2557d6"],"Daily Sales":["chart","#ea580c"],
+  "Integrated Hub":["hub","#0891b2"],"Eiger Care":["heart","#e11d48"],"Report Operasional":["sheet","#16a34a"],"Lost Sales":["down","#dc2626"],
+  "Monitoring Direct Cost":["wallet","#16a34a"],"BAP":["file","#16a34a"],"Kamus Cost Item":["book","#0369a1"],"One Drive Eigerindo":["cloud","#0369a1"],
+  "ECM":["archive","#475569"],"Pengajuan Lembur":["clock","#0369a1"],"Store Visit":["search","#0d9488"],"CSS JNE":["truck","#e11d48"],
+  "Push Order (Jateng 1)":["box","#16a34a"],"Outlook":["mail","#2563eb"],"ITSM":["headset","#0d9488"],"ESS Journey":["grad","#7c3aed"],
+  "Activity Jateng 1":["pulse","#16a34a"],"VMS":["box","#475569"],"BA Blind Counting":["hash","#4f46e5"],"Promo Eigerindo":["tag","#ea580c"],
+  "Kalkulator Lembur":["clock","#16a34a"],"To Do List SH":["list","#16a34a"]
+};
+function lkLogo(o){
+  let m = LK_M[o.t]; if (!m){ m = [o.u.indexOf("docs.google.com/spreadsheets") > -1 ? "sheet" : "globe", "#4f46e5"]; }
+  const c = m[1];
+  return `<span class="lk-ic" style="background:linear-gradient(145deg,${c}ee,${c})" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${LK_G[m[0]]}</svg></span>`;
+}
 function lkCard(o){
   const fav = lkFav().indexOf(o.t) > -1, c = LK_GRP[o.g][1], ds = o.t === "Daily Sales";
-  return `<div class="lk-c-wrap" style="position:relative"><a class="lk-c" href="${esc(o.u)}" target="_blank" rel="noopener noreferrer"><span class="lk-ic" style="background:linear-gradient(135deg,${c},${c}cc)">${esc(lkInisial(o.t))}</span><span class="lk-t"><b>${esc(o.t)}</b><span>${esc(o.d)}</span><em class="${ds ? "ds" : ""}">${ds ? "Sumber dashboard" : esc(lkJenis(o.u))}</em></span></a><button class="lk-star${fav ? " on" : ""}" data-t="${esc(o.t)}" aria-label="${fav ? "Hapus dari favorit" : "Sematkan ke favorit"}" aria-pressed="${fav}">${fav ? "★" : "☆"}</button></div>`;
+  return `<div class="lk-c-wrap" style="position:relative"><a class="lk-c" href="${esc(o.u)}" target="_blank" rel="noopener noreferrer">${lkLogo(o)}<span class="lk-t"><b>${esc(o.t)}</b><span>${esc(o.d)}</span><em class="${ds ? "ds" : ""}">${ds ? "Sumber dashboard" : esc(lkJenis(o.u))}</em></span></a><button class="lk-star${fav ? " on" : ""}" data-t="${esc(o.t)}" aria-label="${fav ? "Hapus dari favorit" : "Sematkan ke favorit"}" aria-pressed="${fav}">${fav ? "★" : "☆"}</button></div>`;
 }
 function renderLink(){
   const fav = lkFav(), q = lkS.q.trim().toLowerCase();
