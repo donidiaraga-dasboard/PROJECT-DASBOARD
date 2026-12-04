@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#17357f">
 <title>Monitoring Toko Klaten</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -334,9 +340,42 @@ nav.menu{max-width:none;margin:0;padding:5px;gap:2px;overflow:visible;background
 .lk-empty{padding:30px;text-align:center;color:var(--muted)}
 .lk-note{margin:18px 2px 0;font-size:12px;color:var(--muted)}
 @media(max-width:640px){.lk-hero{padding:20px 18px;border-radius:22px}.lk-hero h2{font-size:23px}.lk-grid{grid-template-columns:1fr}}
+
+/* ---------- LOGO + SPLASH ---------- */
+.mark{font-size:0 !important;color:transparent !important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 width=%2264%22 height=%2264%22%3E %3Cdefs%3E %3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230a1840%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%2313307a%22/%3E%3Cstop offset=%221%22 stop-color=%22%232557d6%22/%3E%3C/linearGradient%3E %3ClinearGradient id=%22o%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fb923c%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ea580c%22/%3E%3C/linearGradient%3E %3C/defs%3E %3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22url(%23g)%22/%3E %3Cpath d=%22M0 46 L16 33 L26 41 L40 26 L64 46 V64 H0Z%22 fill=%22%23ffffff%22 opacity=%22.08%22/%3E %3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%226.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E %3Cpath d=%22M20 14 V50%22/%3E%3Cpath d=%22M21.5 34 L38 20%22/%3E%3Cpath d=%22M27 31 L43 50%22/%3E %3C/g%3E %3Ccircle cx=%2244.5%22 cy=%2215.5%22 r=%225.2%22 fill=%22url(%23o)%22/%3E %3C/svg%3E") center/cover no-repeat !important;box-shadow:0 0 0 4px rgba(255,255,255,.14),0 8px 18px -6px rgba(0,0,0,.5)}
+#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(700px 420px at 80% -10%,rgba(99,140,255,.45),transparent 62%),radial-gradient(600px 380px at 0% 110%,rgba(234,88,12,.32),transparent 62%),linear-gradient(140deg,#070f2b,#0f2766 60%,#1b47b0);transition:opacity .55s ease,visibility .55s}
+#splash.out{opacity:0;visibility:hidden}
+.sp-box{display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding:24px}
+.sp-logo{position:relative;width:104px;height:104px;animation:spIn .9s cubic-bezier(.2,.9,.25,1.2) both}
+.sp-logo svg{width:100%;height:100%;display:block;border-radius:28px;box-shadow:0 20px 50px -12px rgba(0,0,0,.65)}
+.sp-logo:before,.sp-logo:after{content:"";position:absolute;inset:-14px;border-radius:38px;border:2px solid rgba(255,255,255,.35);animation:spRing 1.8s ease-out infinite}
+.sp-logo:after{animation-delay:.9s}
+.sp-name{margin-top:26px;font-size:24px;font-weight:700;letter-spacing:-.3px;animation:spUp .7s .25s both}
+.sp-sub{margin-top:4px;font-size:13.5px;opacity:.72;letter-spacing:.04em;animation:spUp .7s .4s both}
+.sp-bar{margin-top:30px;width:150px;height:4px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;animation:spUp .7s .5s both}
+.sp-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#fb923c,#fff);animation:spBar 1.15s ease-in-out infinite}
+@keyframes spIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spRing{0%{opacity:.7;transform:scale(.92)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes spBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){.sp-logo,.sp-name,.sp-sub,.sp-bar,.sp-logo:before,.sp-logo:after,.sp-bar i{animation:none !important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sp-box"><div class="sp-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1840"/><stop offset=".55" stop-color="#13307a"/><stop offset="1" stop-color="#2557d6"/></linearGradient>
+<linearGradient id="so" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="16" fill="url(#sg)"/>
+<path d="M0 46 L16 33 L26 41 L40 26 L64 46 V64 H0Z" fill="#ffffff" opacity=".08"/>
+<g fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 14 V50"/><path d="M21.5 34 L38 20"/><path d="M27 31 L43 50"/>
+</g>
+<circle cx="44.5" cy="15.5" r="5.2" fill="url(#so)"/>
+</svg>
+</div><div class="sp-name">Monitoring Toko</div><div class="sp-sub">Store Pemuda Klaten</div><div class="sp-bar"><i></i></div></div></div>
+
 
 <!-- ================= LOGIN ================= -->
 <section id="login" hidden>
@@ -1351,6 +1390,11 @@ $("lkBody").addEventListener("click", e => {
   lkSave(); renderLink();
 });
 })();
+</script>
+<script>
+(function(){var s=document.getElementById("splash");if(!s)return;var t0=Date.now(),done=false;
+function bye(){if(done)return;done=true;setTimeout(function(){s.classList.add("out");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},700)},Math.max(0,1400-(Date.now()-t0)))}
+if(document.readyState==="complete")bye();else window.addEventListener("load",bye);setTimeout(bye,4500)})();
 </script>
 </body>
 </html>
