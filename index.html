@@ -593,6 +593,9 @@ nav.menu{flex:none}
 .mc-t td.bad{color:var(--bad);font-weight:800}.mc-t td.good{color:var(--good);font-weight:800}
 .mc-n{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
 @media(max-width:1000px){.mc-g{grid-template-columns:minmax(0,1fr)}}
+.kt-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.kt-h h2{margin:0;font-size:22px;letter-spacing:-.4px}.kt-h p{margin:2px 0 0;color:var(--muted);font-size:13.5px}.kt-h .sp{flex:1}
+.kt-b{height:42px;padding:0 16px;border-radius:13px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}.kt-b.p{background:#13307a;color:#fff;border-color:#13307a}
+.kt-f{width:100%;height:calc(100vh - 190px);min-height:520px;border:1px solid var(--line);border-radius:22px;background:#fff;display:block}
 .ar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
 .ar-mc{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;cursor:pointer}
 .ar-mc:hover{border-color:#9db6ee}
@@ -778,6 +781,7 @@ header.top .hbar{max-width:none}
       <button class="nv" data-p="ar"><span data-i="basket" style="display:flex"></span><span class="lf">Artikel</span><span class="ls">Artikel</span></button>
       <div class="ng">Data &amp; alat</div>
       <button class="nv" data-p="dsr"><span data-i="upload" style="display:flex"></span><span class="lf">Item DSR</span></button>
+      <button class="nv" data-p="kat"><span data-i="book" style="display:flex"></span><span class="lf">Katalog</span></button>
       <button class="nv" data-p="link"><span data-i="layers" style="display:flex"></span><span class="lf">Link</span></button>
     </nav>
     <button type="button" class="sg" id="sideTg" title="Ciutkan menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg><span>Ciutkan</span></button>
@@ -930,6 +934,10 @@ header.top .hbar{max-width:none}
     <p class="hr-src" id="hrSrc"></p>
   </main>
 
+  <main id="pgKat" hidden>
+    <div class="kt-h"><div><h2>Katalog</h2><p>Katalog produk untuk pelanggan. Link yang sama bisa dibagikan, dibuka tanpa login.</p></div><div class="sp"></div><button type="button" class="kt-b" id="ktSalin">Salin link</button><a class="kt-b p" id="ktBuka" href="katalog.html" target="_blank" rel="noopener">Buka di tab baru</a></div>
+    <iframe class="kt-f" id="ktFrame" title="Katalog Eiger Store Pemuda Klaten" loading="lazy"></iframe>
+  </main>
   <main id="pgLink" hidden>
     <section class="lk-hero">
       <div><h2>Link Toko</h2><p id="lkSub">Semua link kerja Store 7005 dalam satu tempat</p></div>
@@ -1114,6 +1122,7 @@ const ICON = {
   target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   gap:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
   basket:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
   layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
 };
@@ -1517,7 +1526,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 let page = "sales";
 function goPage(p){
   page = p;
-  ["Sales","Dsr","Harian","Bulan","Link","Band","Ra","Ar","Ip"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
+  ["Sales","Dsr","Harian","Bulan","Link","Band","Ra","Ar","Ip","Kat"].forEach(k => { $("pg" + k).hidden = ("pg" + k) !== "pg" + p[0].toUpperCase() + p.slice(1); });
   document.querySelectorAll("nav.menu .nv").forEach(b => {
     const on = b.dataset.p === p; b.classList.toggle("on", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -1525,6 +1534,7 @@ function goPage(p){
   if (p === "bulan") loadBulan();
   if (p === "harian") renderHarian();
   if (p === "link") renderLink();
+  if (p === "kat") renderKatalog();
   if (p === "band") renderBand();
   if (p === "ra") renderRa();
   if (p === "ar") renderAr();
@@ -1532,6 +1542,9 @@ function goPage(p){
   if (p === "sales" && state.model && !state.model.error) setTimeout(() => { chartDay(state.model); chartCum(state.model); }, 0);
   window.scrollTo(0, 0);
 }
+function ktUrl(){ return new URL("katalog.html", location.href).href; }
+function renderKatalog(){ const f = $("ktFrame"); if (!f.getAttribute("src")) f.src = "katalog.html"; $("ktBuka").href = ktUrl(); }
+$("ktSalin").addEventListener("click", () => { const u = ktUrl(), b = $("ktSalin"), ok = () => { b.textContent = "Tersalin"; setTimeout(() => { b.textContent = "Salin link"; }, 1800); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, () => { prompt("Salin link ini", u); }); else prompt("Salin link ini", u); });
 const bln = k => BLN_NAMA[+k.slice(5, 7)] + " " + k.slice(0, 4);
 const signPct = v => isFinite(v) ? (v > 0 ? "+" : "") + pct(v) : "-";
 
