@@ -882,6 +882,12 @@ header.top .hbar{max-width:none}
       </div>
       <div id="dyRes"></div>
     </section>
+    <section class="card sec" id="abCard" hidden>
+      <div class="sh"><h2>Update absen</h2><span class="tag" id="abTag">dari Item DSR</span></div>
+      <p class="note" style="margin:0 0 12px">Nama yang muncul di kolom Sales Person Item DSR dianggap masuk dan pulang (done), yang tidak muncul dianggap off. Ketuk Salin lalu tempel ke WhatsApp.</p>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><select id="abTgl" aria-label="Pilih tanggal" style="height:40px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font-weight:700"></select><span id="abMsg" class="mut"></span></div>
+      <article class="wa-m"><div class="wa-h"><b>Update absen ST EG Klaten</b><button type="button" id="abSalin">Salin</button></div><pre id="abTeks"></pre></article>
+    </section>
     <section class="card sec" id="waCard">
       <div class="sh"><h2>Laporan WhatsApp</h2><span class="tag" id="waTag">dari sheet DAILY</span></div>
       <p class="note" style="margin:0 0 12px">Teks diambil dari tab 0_COPAS WAB, jadi formatnya sama dengan yang biasa Anda salin. Ketuk Salin lalu tempel ke WhatsApp.</p>
@@ -2405,11 +2411,11 @@ function dyHitung(aoa){
   dyTampil();
 }
 function dyTampil(){
-  const L = dy.data; if (!L || !L.length){ $("dyCard").hidden = true; return; }
+  const L = dy.data; if (!L || !L.length){ $("dyCard").hidden = true; $("abCard").hidden = true; return; }
   $("dyTag").textContent = L.length + " hari";
   $("dyTab").innerHTML = `<tr><th>Tanggal</th><th>Qty</th><th>Brutto</th><th>Promotion</th><th>Struk</th><th>Transaksi / jam</th><th>Traffic (perkiraan)</th><th>EA</th><th>EAC</th></tr>` +
     L.map(d => `<tr><td><b>${esc(d.t)}</b></td><td>${nf0(d.qty)}</td><td>${nf0(d.bruto)}</td><td>${nf0(d.promo)}</td><td>${nf0(d.struk)}</td><td>${d.trx.join(" | ")}</td><td>${d.traffic.join(" | ")}</td><td>${nf0(d.ea[1])}</td><td>${nf0(d.eac[0])}</td></tr>`).join("");
-  $("dyMsg").textContent = ""; $("dyRes").innerHTML = ""; $("dyKirim").disabled = false; $("dyCard").hidden = false;
+  $("dyMsg").textContent = ""; $("dyRes").innerHTML = ""; $("dyKirim").disabled = false; $("dyCard").hidden = false; abTampil();
 }
 async function dyKirim(){
   if (!dy.data) return;
@@ -2446,6 +2452,27 @@ async function waMuat(){
     box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => waSalin(r.pesan[+b.dataset.i].teks, b)));
   } catch (e) { m.className = "mut neg"; m.textContent = "Gagal: " + e.message; }
 }
+const AB_ORANG = [["Awang", "AWANG"], ["Akira", "AKIRA"], ["Damar", "DAMAR"], ["Tiara", "TIARA"]], AB_BLN = ["JANUARI","FEBRUARI","MARET","APRIL","MEI","JUNI","JULI","AGUSTUS","SEPTEMBER","OKTOBER","NOVEMBER","DESEMBER"];
+function abBuat(d){
+  const ada = Object.keys(d.org || {}).map(k => k.toUpperCase());
+  const st = AB_ORANG.map(([n, k]) => [n, ada.some(x => x.indexOf(k) >= 0) ? "done" : "off"]);
+  const tg = d.t.slice(8, 10) + " " + AB_BLN[+d.t.slice(5, 7) - 1] + " " + d.t.slice(0, 4), baris = st.map((x, i) => (i + 1) + ". " + x[0] + " : " + x[1]).join("\n");
+  const tak = ada.filter(x => !AB_ORANG.some(o => x.indexOf(o[1]) >= 0));
+  return {teks:"*UPDATE ABSEN ST EG KLATEN* \n\n" + tg + "\n\n*Masuk* :\n" + baris + "\n\n*PULANG*\n" + baris, tak};
+}
+function abTampil(){
+  const L = dy.data; if (!L || !L.length){ $("abCard").hidden = true; return; }
+  const sel = $("abTgl"), cur = sel.value;
+  sel.innerHTML = L.map(d => '<option value="' + d.t + '">' + esc(d.t) + '</option>').join("");
+  sel.value = L.some(d => d.t === cur) ? cur : L[L.length - 1].t; abRender(); $("abCard").hidden = false;
+}
+function abRender(){
+  const d = (dy.data || []).find(x => x.t === $("abTgl").value); if (!d) return;
+  const r = abBuat(d); $("abTeks").textContent = r.teks;
+  $("abMsg").textContent = r.tak.length ? "Nama di Item DSR yang tidak ada di daftar absen: " + r.tak.join(", ") : "";
+}
+$("abTgl").addEventListener("change", abRender);
+$("abSalin").addEventListener("click", () => waSalin($("abTeks").textContent, $("abSalin")));
 $("dyKirim").addEventListener("click", dyKirim);
 $("waMuat").addEventListener("click", waMuat);
 
