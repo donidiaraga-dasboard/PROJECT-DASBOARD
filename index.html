@@ -514,6 +514,23 @@ nav.menu{flex:none}
 .ra-k small{display:block;color:rgba(255,255,255,.72);font-size:12px;font-weight:600}
 .ra-k b{display:block;font-size:26px;margin-top:4px;letter-spacing:-.4px}.ra-k span{display:block;font-size:12px;opacity:.75;margin-top:2px}
 .ra-tg{margin:0 0 14px;padding:12px 12px 10px;border-radius:14px;background:#f3f6ff;border:1px solid #e2e8f7}.ra-tgh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--muted)}.ra-tgh b{font-size:18px;color:#16203a;letter-spacing:-.3px}.ra-tgb{height:8px;border-radius:99px;background:#dde5f6;margin:8px 0 7px;overflow:hidden}.ra-tgb i{display:block;height:100%;border-radius:99px}.ra-tgs{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#334155;font-weight:600}
+.ra-ts{margin-top:16px;padding:22px}
+.ra-ts-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+.ra-ts-h small{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.ra-ts-big{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-top:4px;color:#16203a}
+.ra-ts-big em{font-style:normal;font-size:18px;font-weight:700;color:var(--muted);margin-left:6px;letter-spacing:0}
+.ra-ts-p{height:16px;border-radius:99px;background:#e5ebf8;overflow:hidden;position:relative}
+.ra-ts-p i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#4f8cff)}
+.ra-ts-pl{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:700;color:#334155}
+.ra-ts-pl b{color:#2563eb}
+.ra-ts-l{margin-top:20px;display:grid;gap:12px}
+.ra-ts-r{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:#f7f9ff;border:1px solid #e6ecf8}
+.ra-ts-n{display:flex;align-items:center;gap:10px;min-width:0}.ra-ts-n b{display:block;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ra-ts-n small{color:var(--muted);font-size:12px}
+.ra-ts-n .ra-av{width:36px;height:36px;font-size:13px;flex:none}
+.ra-ts-b{height:12px;border-radius:99px;background:#dfe6f6;overflow:hidden}.ra-ts-b i{display:block;height:100%;border-radius:99px;background:#2563eb}.ra-ts-b i.ok{background:#16a34a}
+.ra-ts-v{text-align:right;font-size:13px;color:#475569;font-weight:600;line-height:1.35}.ra-ts-v b{display:block;font-size:17px;color:#16203a;letter-spacing:-.3px}
+.ra-ts-v em{font-style:normal;font-weight:800;color:#2563eb}.ra-ts-v em.ok{color:#16a34a}
+@media(max-width:820px){.ra-ts-h{grid-template-columns:1fr;gap:16px}.ra-ts-r{grid-template-columns:1fr;gap:10px}.ra-ts-v{text-align:left;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ra-ts-v b{display:inline}.ra-ts-big{font-size:32px}}
 .ra-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
 .ra-c{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;overflow:hidden}
 .ra-c:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--tone,#94a3b8)}
@@ -986,6 +1003,7 @@ header.top .hbar{max-width:none}
       </div>
       <div class="ra-kpis" id="raKpi"></div>
     </section>
+    <section class="card cp-sec ra-ts" id="raTs" hidden></section>
     <div class="ra-cards" id="raCards"></div>
     <section class="card cp-sec">
       <h3>Tabel detail</h3><p class="sub">Klik judul kolom untuk mengurutkan</p>
@@ -2107,6 +2125,13 @@ function renderRa(){
     Object.keys(raTg.map).forEach(k => { if (!have[k]) L.push({n:raTtl(k), struk:0, qty:0, bruto:0, promo:0, us:0, uq:0, big:0, maxq:0, upt:null, atv:null, tgt:raTg.map[k].total}); });
   }
   const TT = tgOn ? L.reduce((t, a) => t + (a.tgt || 0), 0) : 0;
+  const ts = $("raTs");
+  if (tgOn && TT > 0){
+    const R = L.reduce((t, a) => t + a.bruto, 0), pc = R / TT * 100, rows2 = L.filter(a => a.tgt).sort((a, b) => b.bruto - a.bruto);
+    ts.hidden = false;
+    ts.innerHTML = `<div class="ra-ts-h"><div><small>Realisasi tim ${BLN_NAMA[+raS.sel]} 2026</small><div class="ra-ts-big">Rp ${jt(R)}<em>dari Rp ${jt(TT)}</em></div></div><div><div class="ra-ts-p"><i style="width:${Math.min(100, pc)}%"></i></div><div class="ra-ts-pl"><span><b>${nf1(pc)}%</b> tercapai</span><span>Sisa Rp ${jt(Math.max(0, TT - R))}</span></div></div></div>
+      <div class="ra-ts-l">${rows2.map(a => { const p = a.bruto / a.tgt * 100, ok = p >= 100; return `<div class="ra-ts-r"><div class="ra-ts-n"><span class="ra-av">${esc(raIni(a.n))}</span><div><b>${esc(a.n)}</b><small>${a.struk ? nf0(a.struk) + " struk" : "Belum ada transaksi"}</small></div></div><div class="ra-ts-b"><i class="${ok ? "ok" : ""}" style="width:${Math.min(100, p)}%"></i></div><div class="ra-ts-v"><b>Rp ${jt(a.bruto)} <span style="font-weight:600;color:#64748b;font-size:13px">/ ${jt(a.tgt)}</span></b><span><em class="${ok ? "ok" : ""}">${nf1(p)}%</em> · ${ok ? "target tercapai" : "sisa Rp " + jt(a.tgt - a.bruto)}</span></div></div>`; }).join("")}</div>`;
+  } else { ts.hidden = true; ts.innerHTML = ""; }
   const T = L.reduce((t, a) => { t.s += a.struk; t.q += a.qty; t.b += a.bruto; t.us += a.us; t.uq += a.uq; return t; }, {s:0, q:0, b:0, us:0, uq:0});
   const tu = T.us > 0 ? T.uq / T.us : null, ta = T.s > 0 ? T.b / T.s : null, tg = parseFloat($("raTgt").value);
   const k = (l, v, s) => `<div class="ra-k"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
