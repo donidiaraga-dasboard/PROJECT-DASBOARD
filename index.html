@@ -2097,17 +2097,17 @@ function raAgg(months, adj){
   }); });
   return Object.keys(A).map(k => { const a = A[k]; a.upt = a.us > 0 ? a.uq / a.us : null; a.atv = a.struk > 0 ? a.bruto / a.struk : null; return a; });
 }
-const raTg = {bulan:0, map:null, memuat:false, err:""};
+const raTg = {bulan:0, map:null, real:null, memuat:false, err:""};
 const jt = n => (n / 1e6).toLocaleString("id-ID",{maximumFractionDigits:1}) + " jt";
 const raTtl = k => k.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
 async function raMuatTarget(){
-  if (raTg.memuat || raTg.map || isDemo) return;
+  if (raTg.memuat || isDemo) return;
   const s = readSess(); if (!s) return;
   raTg.memuat = true;
   try {
     const r = await api({aksi:"ra_target", token:s.token});
     if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
-    if (r && r.ok){ raTg.bulan = r.bulan; raTg.map = {}; (r.ra || []).forEach(x => { raTg.map[x.nama.toUpperCase()] = x; }); if (!$("pgRa").hidden) renderRa(); }
+    if (r && r.ok){ raTg.bulan = r.bulan; raTg.map = {}; raTg.real = {}; Object.keys(r.real || {}).forEach(k => { raTg.real[k.toUpperCase()] = r.real[k]; }); (r.ra || []).forEach(x => { raTg.map[x.nama.toUpperCase()] = x; }); if (!$("pgRa").hidden) renderRa(); }
     else raTg.err = (r && r.error) || "Target belum bisa dimuat.";
   } catch(e){ raTg.err = "Target belum bisa dimuat."; }
   finally { raTg.memuat = false; }
@@ -2123,6 +2123,11 @@ function renderRa(){
     const have = {};
     L.forEach(a => { const t = raTg.map[a.n.toUpperCase()]; a.tgt = t ? t.total : null; if (t) have[a.n.toUpperCase()] = 1; });
     Object.keys(raTg.map).forEach(k => { if (!have[k]) L.push({n:raTtl(k), struk:0, qty:0, bruto:0, promo:0, us:0, uq:0, big:0, maxq:0, upt:null, atv:null, tgt:raTg.map[k].total}); });
+  }
+  const dariSheet = !!(tgOn && raTg.real && Object.keys(raTg.real).length);
+  if (dariSheet){
+    L.length = 0;
+    Object.keys(raTg.map).forEach(k => { const r = raTg.real[k] || {sales:0, qty:0, trx:0}; L.push({n:raTtl(k), struk:r.trx, qty:r.qty, bruto:r.sales, promo:0, us:r.trx, uq:r.qty, big:0, maxq:0, upt:r.trx ? r.qty / r.trx : null, atv:r.trx ? r.sales / r.trx : null, tgt:raTg.map[k].total}); });
   }
   const TT = tgOn ? L.reduce((t, a) => t + (a.tgt || 0), 0) : 0;
   const ts = $("raTs");
@@ -2161,7 +2166,7 @@ function renderRa(){
     return `<tr><td>${esc(a.n)}</td><td>${nf0(a.struk)}</td><td>${nf0(a.qty)}</td><td><b>${a.upt == null ? "-" : nf2(a.upt)}</b></td><td>${a.atv ? "Rp " + nf0(a.atv / 1000) + " rb" : "-"}</td><td>${rp(a.bruto)}</td><td>${dv == null ? "-" : Math.abs(dv) < .02 ? `<span class="cp-g n">≈ setara</span>` : cpGr(dv)}</td><td>${isFinite(tg) && tg > 0 && a.upt != null ? `<span class="cp-g ${a.upt >= tg ? "u" : "d"}">${a.upt >= tg ? "Tercapai" : "-" + nf2(tg - a.upt)}</span>` : "-"}</td><td>${T.b ? nf1(a.bruto / T.b * 100) + "%" : "-"}</td>${tgOn ? (a.tgt ? `<td>${rp(a.tgt)}</td><td><span class="cp-g ${a.bruto >= a.tgt ? "u" : "d"}">${nf0(a.bruto / a.tgt * 100)}%</span></td>` : "<td>-</td><td>-</td>") : ""}</tr>`;
   }).join("") + `<tr class="tot"><td>Tim</td><td>${nf0(T.s)}</td><td>${nf0(T.q)}</td><td>${tu == null ? "-" : nf2(tu)}</td><td>${ta ? "Rp " + nf0(ta / 1000) + " rb" : "-"}</td><td>${rp(T.b)}</td><td></td><td>${isFinite(tg) && tg > 0 && tu != null ? `<span class="cp-g ${tu >= tg ? "u" : "d"}">${tu >= tg ? "Tercapai" : "-" + nf2(tg - tu)}</span>` : ""}</td><td>100%</td>${tgOn ? (TT > 0 ? `<td>${rp(TT)}</td><td><span class="cp-g ${T.b >= TT ? "u" : "d"}">${nf0(T.b / TT * 100)}%</span></td>` : "<td></td><td></td>") : ""}</tr></tbody>`;
   $("raNote").textContent = "Paper bag Rp 3.000 dan Rp 5.000 tidak dihitung. UPT = qty dibagi struk. Struk dihitung per RA yang melayani transaksi. " + (raS.adj ? "Transaksi 30 qty ke atas (borongan) dikeluarkan dari UPT supaya penilaian adil; bruto, qty, dan struk di tabel tetap utuh." : "");
-  if (tgOn) $("raNote").textContent += " Target sales per RA diambil dari tab 6_TARGET INDIVIDU_ (offline + endless aisle). Realisasi memakai bruto Item DSR yang sudah diunggah, tanpa paper bag.";
+  if (tgOn) $("raNote").textContent += " Target sales per RA diambil dari tab 6_TARGET INDIVIDU_ (offline + endless aisle). " + (dariSheet ? "Realisasi, struk, qty, UPT, dan ATV bulan ini diambil langsung dari tab 8_RUMUS (akumulasi sejak awal bulan)." : "Realisasi memakai bruto Item DSR yang sudah diunggah, tanpa paper bag.");
   /* tren */
   const tr = ms.map(m => ({m, L:raAgg([m], raS.adj)})), names = Array.from(new Set([].concat(...tr.map(x => x.L.map(a => a.n))))).sort();
   const tavg = tr.map(x => { const s = x.L.reduce((t, a) => (t.us += a.us, t.uq += a.uq, t), {us:0, uq:0}); return s.us ? s.uq / s.us : null; });
