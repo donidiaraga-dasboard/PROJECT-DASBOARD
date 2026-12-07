@@ -509,10 +509,11 @@ nav.menu{flex:none}
 .ra-ctl select option{color:#16203a}
 .ra-ctl input{width:128px}.ra-ctl input::placeholder{color:rgba(255,255,255,.6);font-weight:500}
 .ra-ctl label.t{display:flex;gap:8px;align-items:center;font-size:12.5px;opacity:.9;font-weight:600;cursor:pointer}
-.ra-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.ra-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
 .ra-k{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px 16px;backdrop-filter:blur(8px)}
 .ra-k small{display:block;color:rgba(255,255,255,.72);font-size:12px;font-weight:600}
 .ra-k b{display:block;font-size:26px;margin-top:4px;letter-spacing:-.4px}.ra-k span{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.ra-tg{margin:0 0 14px;padding:12px 12px 10px;border-radius:14px;background:#f3f6ff;border:1px solid #e2e8f7}.ra-tgh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--muted)}.ra-tgh b{font-size:18px;color:#16203a;letter-spacing:-.3px}.ra-tgb{height:8px;border-radius:99px;background:#dde5f6;margin:8px 0 7px;overflow:hidden}.ra-tgb i{display:block;height:100%;border-radius:99px}.ra-tgs{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#334155;font-weight:600}
 .ra-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
 .ra-c{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;overflow:hidden}
 .ra-c:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--tone,#94a3b8)}
@@ -1135,7 +1136,7 @@ let memSess = null;
 function readSess(){
   let s = memSess;
   try { const raw = sessionStorage.getItem(SKEY) || localStorage.getItem(SKEY); if (raw) s = JSON.parse(raw); } catch(e){}
-  if (!s || !s.token || !s.exp || Date.now() > s.exp){ clearSess(); return null; }
+  if (!s || !s.token || !s.exp || (Date.now() + (s.skew||0)) > s.exp){ clearSess(); return null; }
   return s;
 }
 function saveSess(s, ingat){
@@ -1496,7 +1497,7 @@ async function doLogin(ev){
   const btn = $("fGo"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span><span>Memeriksa...</span>';
   try {
     const r = await api({aksi:"login", user, pin, ingat:$("fIngat").checked});
-    if (r && r.ok){ saveSess({token:r.token, nama:r.nama, exp:r.exp}, $("fIngat").checked); $("fPass").value = ""; showApp(); }
+    if (r && r.ok){ const jamS = $("fIngat").checked ? 168 : 12; saveSess({token:r.token, nama:r.nama, exp:r.exp, skew:(r.exp - jamS*3600000) - Date.now()}, $("fIngat").checked); $("fPass").value = ""; showApp(); }
     else setErr((r && r.error) || "Gagal masuk.");
   } catch (e) { setErr("Tidak bisa terhubung ke server. Periksa koneksi internet lalu coba lagi."); }
   finally { btn.disabled = false; btn.innerHTML = "<span>Masuk</span>"; }
@@ -1536,7 +1537,7 @@ function goPage(p){
   if (p === "link") renderLink();
   if (p === "kat") renderKatalog();
   if (p === "band") renderBand();
-  if (p === "ra") renderRa();
+  if (p === "ra"){ renderRa(); raMuatTarget(); }
   if (p === "ar") renderAr();
   if (p === "ip") renderIp();
   if (p === "sales" && state.model && !state.model.error) setTimeout(() => { chartDay(state.model); chartCum(state.model); }, 0);
@@ -2078,15 +2079,38 @@ function raAgg(months, adj){
   }); });
   return Object.keys(A).map(k => { const a = A[k]; a.upt = a.us > 0 ? a.uq / a.us : null; a.atv = a.struk > 0 ? a.bruto / a.struk : null; return a; });
 }
+const raTg = {bulan:0, map:null, memuat:false, err:""};
+const jt = n => (n / 1e6).toLocaleString("id-ID",{maximumFractionDigits:1}) + " jt";
+const raTtl = k => k.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+async function raMuatTarget(){
+  if (raTg.memuat || raTg.map || isDemo) return;
+  const s = readSess(); if (!s) return;
+  raTg.memuat = true;
+  try {
+    const r = await api({aksi:"ra_target", token:s.token});
+    if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+    if (r && r.ok){ raTg.bulan = r.bulan; raTg.map = {}; (r.ra || []).forEach(x => { raTg.map[x.nama.toUpperCase()] = x; }); if (!$("pgRa").hidden) renderRa(); }
+    else raTg.err = (r && r.error) || "Target belum bisa dimuat.";
+  } catch(e){ raTg.err = "Target belum bisa dimuat."; }
+  finally { raTg.memuat = false; }
+}
 function renderRa(){
   const D = raData(), ms = Object.keys(D).map(Number).sort((a, b) => a - b), sel = $("raBln");
+  if (raTg.map && raTg.bulan && ms.indexOf(raTg.bulan) < 0){ ms.push(raTg.bulan); ms.sort((a, b) => a - b); }
   if (!raS.sel || (raS.sel !== "all" && ms.indexOf(+raS.sel) < 0)) raS.sel = ms.length ? String(ms[ms.length - 1]) : "";
   sel.innerHTML = (ms.length > 1 ? `<option value="all"${raS.sel === "all" ? " selected" : ""}>Semua bulan 2026</option>` : "") + ms.slice().reverse().map(m => `<option value="${m}"${String(m) === raS.sel ? " selected" : ""}>${BLN_NAMA[m]} 2026</option>`).join("");
   const per = raS.sel === "all" ? ms : [+raS.sel], L = raAgg(per, raS.adj);
+  const tgOn = !!(raTg.map && raS.sel !== "all" && raTg.bulan === +raS.sel);
+  if (tgOn){
+    const have = {};
+    L.forEach(a => { const t = raTg.map[a.n.toUpperCase()]; a.tgt = t ? t.total : null; if (t) have[a.n.toUpperCase()] = 1; });
+    Object.keys(raTg.map).forEach(k => { if (!have[k]) L.push({n:raTtl(k), struk:0, qty:0, bruto:0, promo:0, us:0, uq:0, big:0, maxq:0, upt:null, atv:null, tgt:raTg.map[k].total}); });
+  }
+  const TT = tgOn ? L.reduce((t, a) => t + (a.tgt || 0), 0) : 0;
   const T = L.reduce((t, a) => { t.s += a.struk; t.q += a.qty; t.b += a.bruto; t.us += a.us; t.uq += a.uq; return t; }, {s:0, q:0, b:0, us:0, uq:0});
   const tu = T.us > 0 ? T.uq / T.us : null, ta = T.s > 0 ? T.b / T.s : null, tg = parseFloat($("raTgt").value);
   const k = (l, v, s) => `<div class="ra-k"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
-  $("raKpi").innerHTML = k("UPT tim", tu == null ? "-" : nf2(tu), isFinite(tg) && tg > 0 && tu != null ? "Target " + nf2(tg) + ", tercapai " + nf0(tu / tg * 100) + "%" : "qty per struk") + k("ATV tim", ta == null ? "-" : "Rp " + nf0(ta / 1000) + " rb", "bruto per struk") + k("Total struk", nf0(T.s), nf0(T.q) + " qty") + k("RA aktif", L.length, raS.sel === "all" ? "tahun 2026" : BLN_NAMA[+raS.sel] + " 2026");
+  $("raKpi").innerHTML = k("UPT tim", tu == null ? "-" : nf2(tu), isFinite(tg) && tg > 0 && tu != null ? "Target " + nf2(tg) + ", tercapai " + nf0(tu / tg * 100) + "%" : "qty per struk") + k("ATV tim", ta == null ? "-" : "Rp " + nf0(ta / 1000) + " rb", "bruto per struk") + k("Total struk", nf0(T.s), nf0(T.q) + " qty") + k("RA aktif", L.length, raS.sel === "all" ? "tahun 2026" : BLN_NAMA[+raS.sel] + " 2026") + (tgOn && TT > 0 ? k("Target sales tim", "Rp " + jt(TT), "Realisasi Rp " + jt(T.b) + " · " + nf0(T.b / TT * 100) + "%") : "");
   $("raSub").textContent = L.length ? "Peringkat berdasarkan UPT, dibanding rata-rata tim " + (tu == null ? "" : nf2(tu)) : "Belum ada data. Unggah Item DSR lewat menu Item DSR.";
   const top = Math.max(...L.map(a => a.upt || 0), tg || 0, 1) * 1.12;
   const by = {upt:(a, b) => (b.upt || 0) - (a.upt || 0), n:(a, b) => a.n.localeCompare(b.n), struk:(a, b) => b.struk - a.struk, qty:(a, b) => b.qty - a.qty, bruto:(a, b) => b.bruto - a.bruto, atv:(a, b) => (b.atv || 0) - (a.atv || 0)};
@@ -2094,23 +2118,25 @@ function renderRa(){
   const tone = a => a.upt == null ? "#94a3b8" : (isFinite(tg) && tg > 0 ? (a.upt >= tg ? "#16a34a" : a.upt >= tg * .95 ? "#d97706" : "#dc2626") : (a.upt >= tu * 1.02 ? "#16a34a" : a.upt >= tu * .98 ? "#d97706" : "#dc2626"));
   $("raCards").innerHTML = L.map((a, i) => {
     const dv = tu && a.upt != null ? a.upt / tu - 1 : null, c = tone(a), kont = T.b > 0 ? a.bruto / T.b : 0;
-    const flags = []; if (a.struk < 30) flags.push("Sampel kecil, baru " + a.struk + " struk.");
+    const flags = []; if (a.struk === 0) flags.push("Belum ada transaksi pada periode ini."); else if (a.struk < 30) flags.push("Sampel kecil, baru " + a.struk + " struk.");
     if (a.big) flags.push("Ada " + a.big + " transaksi borongan (maks " + a.maxq + " qty) yang tidak dihitung di UPT.");
     else if (!raS.adj && a.maxq >= 30) flags.push("Ada transaksi " + a.maxq + " qty yang menaikkan UPT.");
     return `<article class="ra-c" style="--tone:${c}"><div class="ra-h"><span class="ra-av">${esc(raIni(a.n))}</span><div><b>${esc(a.n)}</b><small>${nf0(a.struk)} struk</small></div><span class="ra-rk${i === 0 ? " r1" : ""}">#${i + 1}</span></div>
       <div class="ra-upt"><strong>${a.upt == null ? "-" : nf2(a.upt)}</strong>${dv == null ? "" : `<em class="${dv > .02 ? "u" : dv < -.02 ? "d" : "n"}">${dv >= 0 ? "▲" : "▼"} ${nf1(Math.abs(dv) * 100)}% vs tim</em>`}</div>
       <div class="ra-lb">UPT${isFinite(tg) && tg > 0 && a.upt != null ? ` · target ${nf2(tg)} · tercapai ${nf0(a.upt / tg * 100)}%` : ""}</div>
       <div class="ra-bar"><i style="width:${Math.min(100, (a.upt || 0) / top * 100)}%"></i>${tu ? `<s style="left:${tu / top * 100}%" title="Rata-rata tim"></s>` : ""}${isFinite(tg) && tg > 0 ? `<s style="left:calc(${Math.min(99.5, tg / top * 100)}% - 1px);background:#ea580c;width:3px" title="Target ${nf2(tg)}"></s>` : ""}</div>
+      ${a.tgt ? `<div class="ra-tg"><div class="ra-tgh"><span>Target sales</span><b>${nf0(a.bruto / a.tgt * 100)}%</b></div><div class="ra-tgb"><i style="width:${Math.min(100, a.bruto / a.tgt * 100)}%;background:${a.bruto >= a.tgt ? "#16a34a" : "#2563eb"}"></i></div><div class="ra-tgs"><span>Realisasi Rp ${jt(a.bruto)}</span><span>Target Rp ${jt(a.tgt)}</span></div><div class="ra-tgs"><span>${a.bruto >= a.tgt ? "Target tercapai" : "Sisa Rp " + jt(a.tgt - a.bruto)}</span></div></div>` : ""}
       <div class="ra-st"><div><small>Struk</small><b>${nf0(a.struk)}</b></div><div><small>Qty</small><b>${nf0(a.qty)}</b></div><div><small>ATV</small><b>${a.atv ? nf0(a.atv / 1000) + " rb" : "-"}</b></div><div><small>Kontribusi</small><b>${nf1(kont * 100)}%</b></div></div>
       ${flags.map(f => `<div class="ra-flag">${esc(f)}</div>`).join("")}</article>`;
   }).join("") || `<div class="card" style="margin-top:16px">Belum ada data RA.</div>`;
   const cols = [["n", "RA"], ["struk", "Struk"], ["qty", "Qty"], ["upt", "UPT"], ["atv", "ATV"], ["bruto", "Bruto"]];
   const rows = L.slice().sort(by[raS.sort] || by.upt);
-  $("raTab").innerHTML = `<thead><tr>${cols.map(c => `<th data-s="${c[0]}" class="${raS.sort === c[0] ? "on" : ""}">${c[1]}</th>`).join("")}<th>Vs tim</th><th>Vs target</th><th>Kontribusi</th></tr></thead><tbody>` + rows.map(a => {
+  $("raTab").innerHTML = `<thead><tr>${cols.map(c => `<th data-s="${c[0]}" class="${raS.sort === c[0] ? "on" : ""}">${c[1]}</th>`).join("")}<th>Vs tim</th><th>Vs target UPT</th><th>Kontribusi</th>${tgOn ? "<th>Target sales</th><th>Capaian</th>" : ""}</tr></thead><tbody>` + rows.map(a => {
     const dv = tu && a.upt != null ? a.upt / tu - 1 : null;
-    return `<tr><td>${esc(a.n)}</td><td>${nf0(a.struk)}</td><td>${nf0(a.qty)}</td><td><b>${a.upt == null ? "-" : nf2(a.upt)}</b></td><td>${a.atv ? "Rp " + nf0(a.atv / 1000) + " rb" : "-"}</td><td>${rp(a.bruto)}</td><td>${dv == null ? "-" : Math.abs(dv) < .02 ? `<span class="cp-g n">≈ setara</span>` : cpGr(dv)}</td><td>${isFinite(tg) && tg > 0 && a.upt != null ? `<span class="cp-g ${a.upt >= tg ? "u" : "d"}">${a.upt >= tg ? "Tercapai" : "-" + nf2(tg - a.upt)}</span>` : "-"}</td><td>${T.b ? nf1(a.bruto / T.b * 100) + "%" : "-"}</td></tr>`;
-  }).join("") + `<tr class="tot"><td>Tim</td><td>${nf0(T.s)}</td><td>${nf0(T.q)}</td><td>${tu == null ? "-" : nf2(tu)}</td><td>${ta ? "Rp " + nf0(ta / 1000) + " rb" : "-"}</td><td>${rp(T.b)}</td><td></td><td>${isFinite(tg) && tg > 0 && tu != null ? `<span class="cp-g ${tu >= tg ? "u" : "d"}">${tu >= tg ? "Tercapai" : "-" + nf2(tg - tu)}</span>` : ""}</td><td>100%</td></tr></tbody>`;
+    return `<tr><td>${esc(a.n)}</td><td>${nf0(a.struk)}</td><td>${nf0(a.qty)}</td><td><b>${a.upt == null ? "-" : nf2(a.upt)}</b></td><td>${a.atv ? "Rp " + nf0(a.atv / 1000) + " rb" : "-"}</td><td>${rp(a.bruto)}</td><td>${dv == null ? "-" : Math.abs(dv) < .02 ? `<span class="cp-g n">≈ setara</span>` : cpGr(dv)}</td><td>${isFinite(tg) && tg > 0 && a.upt != null ? `<span class="cp-g ${a.upt >= tg ? "u" : "d"}">${a.upt >= tg ? "Tercapai" : "-" + nf2(tg - a.upt)}</span>` : "-"}</td><td>${T.b ? nf1(a.bruto / T.b * 100) + "%" : "-"}</td>${tgOn ? (a.tgt ? `<td>${rp(a.tgt)}</td><td><span class="cp-g ${a.bruto >= a.tgt ? "u" : "d"}">${nf0(a.bruto / a.tgt * 100)}%</span></td>` : "<td>-</td><td>-</td>") : ""}</tr>`;
+  }).join("") + `<tr class="tot"><td>Tim</td><td>${nf0(T.s)}</td><td>${nf0(T.q)}</td><td>${tu == null ? "-" : nf2(tu)}</td><td>${ta ? "Rp " + nf0(ta / 1000) + " rb" : "-"}</td><td>${rp(T.b)}</td><td></td><td>${isFinite(tg) && tg > 0 && tu != null ? `<span class="cp-g ${tu >= tg ? "u" : "d"}">${tu >= tg ? "Tercapai" : "-" + nf2(tg - tu)}</span>` : ""}</td><td>100%</td>${tgOn ? (TT > 0 ? `<td>${rp(TT)}</td><td><span class="cp-g ${T.b >= TT ? "u" : "d"}">${nf0(T.b / TT * 100)}%</span></td>` : "<td></td><td></td>") : ""}</tr></tbody>`;
   $("raNote").textContent = "Paper bag Rp 3.000 dan Rp 5.000 tidak dihitung. UPT = qty dibagi struk. Struk dihitung per RA yang melayani transaksi. " + (raS.adj ? "Transaksi 30 qty ke atas (borongan) dikeluarkan dari UPT supaya penilaian adil; bruto, qty, dan struk di tabel tetap utuh." : "");
+  if (tgOn) $("raNote").textContent += " Target sales per RA diambil dari tab 6_TARGET INDIVIDU_ (offline + endless aisle). Realisasi memakai bruto Item DSR yang sudah diunggah, tanpa paper bag.";
   /* tren */
   const tr = ms.map(m => ({m, L:raAgg([m], raS.adj)})), names = Array.from(new Set([].concat(...tr.map(x => x.L.map(a => a.n))))).sort();
   const tavg = tr.map(x => { const s = x.L.reduce((t, a) => (t.us += a.us, t.uq += a.uq, t), {us:0, uq:0}); return s.us ? s.uq / s.us : null; });
