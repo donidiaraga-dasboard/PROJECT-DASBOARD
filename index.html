@@ -1420,7 +1420,7 @@ function showApp(){
   $("hDate").textContent = new Date().toLocaleDateString("id-ID", {weekday:"short", day:"numeric", month:"short", year:"numeric"});
   load(); startTimer();
 }
-function startTimer(){ stopTimer(); if (!isDemo) state.timer = setInterval(() => { if (!document.hidden) load(); }, Math.max(15, CONFIG.REFRESH_DETIK) * 1000); }
+function startTimer(){ stopTimer(); if (!isDemo) state.timer = setInterval(() => { if (!document.hidden){ load(); if (page === "ra") raMuatTarget(); } }, Math.max(15, CONFIG.REFRESH_DETIK) * 1000); }
 function stopTimer(){ if (state.timer){ clearInterval(state.timer); state.timer = null; } }
 
 function gabungDsr(raw, hari){
@@ -1432,13 +1432,14 @@ function gabungDsr(raw, hari){
   return raw.map(row => {
     const p = parseTgl(row[kT]), o = Object.assign({}, row);
     const x = p ? peta[p.y + "-" + z(p.m) + "-" + z(p.d)] : null;
-    if (x){ o[kR] = nf0(numv(x[3])); o[kS] = String(numv(x[1])); o[kQ] = String(numv(x[2])); }
-    /* tanggal yang belum diunggah lewat Item DSR: pakai isian sheet (tim) apa adanya */
+    const sudahIsi = toNum(row[kR]) > 0;
+    if (x && !sudahIsi){ o[kR] = nf0(numv(x[3])); o[kS] = String(numv(x[1])); o[kQ] = String(numv(x[2])); }
+    /* hari yang sudah terisi di sheet 2_DAILY_ memakai angka sheet apa adanya (sama dengan laporan tim); Item DSR hanya mengisi hari yang masih kosong */
     return o;
   });
 }
 function infoDsr(m, hari){
-  $("periode").textContent += " · realisasi dari Item DSR (bruto, tanpa paper bag)";
+  $("periode").textContent += " · realisasi dari sheet 2_DAILY_ (hari yang belum terisi memakai Item DSR)";
   const w = $("warn"), z = n => String(n).padStart(2, "0"), akhir = m.rows[m.rows.length - 1].p;
   const batas = akhir.y + "-" + z(akhir.m) + "-" + z(akhir.d);
   const terbaru = hari.length ? String(hari[hari.length - 1][0]) : "";
@@ -1533,7 +1534,7 @@ $("fEye").addEventListener("click", () => {
   $("fEye").setAttribute("aria-label", show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
 });
 $("selBulanS").addEventListener("change", e => { state.sel = +e.target.value; pilihBulan(); });
-$("bReload").addEventListener("click", () => { if (page === "bulan") loadBulan(); else if (page === "sales" || page === "harian") load(); });
+$("bReload").addEventListener("click", () => { if (page === "bulan") loadBulan(); else if (page === "sales" || page === "harian") load(); else if (page === "ra") raMuatTarget(); });
 $("bOut").addEventListener("click", () => { clearSess(); state.model = null; showLogin(""); $("fUser").value = ""; });
 $("chkHide").addEventListener("change", () => { if (state.model && !state.model.error) renderTable(state.model); });
 let rt = null;
@@ -1680,6 +1681,7 @@ async function kirimDsr(){
     if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
     if (!r || !r.ok) throw new Error((r && r.error) || "Gagal menyimpan.");
     m.className = "okbox"; m.textContent = "Tersimpan: " + nf0(r.hari) + " hari dan " + nf0(r.kategori) + " baris kategori. Buka menu Bulanan untuk melihat ringkasannya.";
+    state.busy = false; load(); raMuatTarget();
   } catch (e) { m.className = "mut neg"; m.textContent = "Gagal menyimpan: " + e.message; b.disabled = false; }
 }
 
@@ -2501,6 +2503,7 @@ async function dyKirim(){
     if (r.selisih && r.selisih.length) html += `<div class="df"><b>Angka lama yang diganti:</b><ul style="margin:6px 0 0 18px">${r.selisih.map(x => "<li>" + esc(x) + "</li>").join("")}</ul></div>`;
     $("dyRes").innerHTML = html;
     waMuat();
+    state.busy = false; load(); raMuatTarget();
   } catch (e) { m.className = "mut neg"; m.textContent = "Gagal: " + e.message; b.disabled = false; }
 }
 function waSalin(teks, btn){
