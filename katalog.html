@@ -186,7 +186,23 @@ function render(){var r=filt();$("cnt").textContent=r.length+" produk";var h=r.s
  $("more").hidden=r.length<=S.n;$("more").textContent="Tampilkan "+Math.min(48,Math.max(0,r.length-S.n))+" produk lagi"}
 var M=null,MC=null,MZ=null;
 function sizesOf(c){return M.v.filter(function(v){return v[0]===c}).sort(function(a,b){return szo(a[1],b[1])})}
-function buka(i){M=D[i];var cs=warna(M);MC=cs[0]||"";MZ=null;$("dim").innerHTML=foto(M,1);detail();var d=$("dlg");d.showModal();d.scrollTop=0;$("dd").scrollTop=0;d.querySelector(".dg").scrollTop=0}
+
+var EN={NAV:["NAVY"],NVY:["NAVY"],GRE:["GREEN"],GRN:["GREEN"],TER:["TERRACOTTA"],YEL:["YELLOW"],YLW:["YELLOW"],DBR:["DARK BROWN","BROWN"],MAR:["MAROON"],MRN:["MAROON"],CRE:["CREAM"],CRM:["CREAM"],DGN:["DARK GREEN"],DGR:["DARK GREEN"],ORA:["ORANGE"],ORG:["ORANGE"],TOS:["TOSCA","TURQUOISE"],TQS:["TOSCA","TURQUOISE"],MUS:["MUSTARD"],MST:["MUSTARD"],LIL:["LILAC"],PUR:["PURPLE"],PRP:["PURPLE"],MIN:["MINT"],OWH:["OFF WHITE"],TAU:["TAUPE"],LIM:["LIME"],LGY:["LIGHT GREY"],CLY:["CLAY"],BBY:["BABY BLUE"],TEA:["TEAL"],BGE:["BEIGE"],BEI:["BEIGE"],BEG:["BEIGE"],BLUE:["BLUE"],BLU:["BLUE"],SIL:["SILVER"],SLV:["SILVER"],COF:["COFFEE"],CAF:["COFFEE"],BLK:["BLACK"],WHT:["WHITE"],GRY:["GREY"],OLI:["OLIVE"],RED:["RED"],BRW:["BROWN"],PNK:["PINK"],TAN:["TAN"],KHK:["KHAKI"],LGR:["LIGHT GREEN"],DBL:["DARK BLUE"],LBL:["LIGHT BLUE"],CHR:["CHARCOAL"]};
+var CI={};
+function rgb(h){h=String(h||"").replace("#","");return h.length===6?[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]:null}
+function jarak(a,b){return a&&b?Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2)+Math.pow(a[2]-b[2],2)):1e9}
+function petaWarna(m,api){var out={},used={},codes=warna(m);
+ api.forEach(function(a){a.n=String(a.n||"").toUpperCase().replace(/GRAY/g,"GREY").trim()});
+ codes.forEach(function(c){var al=EN[c]||[];for(var i=0;i<api.length;i++){if(al.indexOf(api[i].n)>=0){out[c]=api[i];used[api[i].n]=1;break}}});
+ codes.forEach(function(c){if(out[c]||!WRN[c])return;var best=null,bd=1e9,hx=rgb(WRN[c][0]);api.forEach(function(a){var d=jarak(hx,rgb(a.h));if(d<bd){bd=d;best=a}});if(best&&bd<60){out[c]=best;used[best.n]=1}});
+ var rest=codes.filter(function(c){return !out[c]}),left=api.filter(function(a){return !used[a.n]});
+ if(rest.length===1&&left.length===1)out[rest[0]]=left[0];
+ return out}
+function muatWarna(m){if(!m.u)return;var slug=m.u.split("/d/")[1];if(!slug)return;if(CI[slug]){m.ci=CI[slug];return}
+ fetch("https://api.eigeradventure.com/api/v1/app/products/"+slug+"/variant-images").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.data)return;var seen={},api=[];j.data.forEach(function(x){var a=x.attributes||{},c=a.color||{},u=a.imageWeb||a.image;if(!u||!c.name||seen[c.name])return;seen[c.name]=1;api.push({n:c.name,h:c.value,u:u})});
+  var pm=petaWarna(m,api),ci={};Object.keys(pm).forEach(function(k){ci[k]=pm[k].u});CI[slug]=ci;m.ci=ci;if(M===m)setFoto()}).catch(function(){})}
+function setFoto(){var u=(M.ci&&M.ci[MC])||M.f;var e=$("dim");e.classList.remove("ok");e.innerHTML=fb(M.c)+(u?'<img referrerpolicy="no-referrer" alt="'+esc(ttl(M.n))+'" src="'+esc(u)+'" onload="this.parentNode.classList.add(\'ok\')" onerror="this.remove()">':"")}
+function buka(i){M=D[i];var cs=warna(M);MC=cs[0]||"";MZ=null;$("dim").innerHTML=foto(M,1);detail();muatWarna(M);if(M.ci)setFoto();var d=$("dlg");d.showModal();d.scrollTop=0;$("dd").scrollTop=0;d.querySelector(".dg").scrollTop=0}
 function detail(){var m=M,cs=warna(m),rows=sizesOf(MC),sel=MZ&&rows.filter(function(v){return v[1]===MZ})[0],lim=sel?sel[2]===1:rows.every(function(v){return v[2]===1});
  var nos=rows.length===1&&(rows[0][1]==="NOS"||!rows[0][1]);
  var pilih=ttl(m.n)+(cs.length>1||MC?" warna "+wn(MC):"")+(sel&&!nos?" ukuran "+sel[1]:"");
@@ -203,7 +219,7 @@ function detail(){var m=M,cs=warna(m),rows=sizesOf(MC),sel=MZ&&rows.filter(funct
  $("dd").innerHTML=h}
 function toast(t){var e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1800)}
 $("dd").addEventListener("click",function(e){var c=e.target.closest(".cc"),z=e.target.closest(".zz"),p=e.target.closest("#cpy");
- if(c){MC=c.dataset.c;MZ=null;detail()}else if(z){MZ=MZ===z.dataset.z?null:z.dataset.z;detail()}
+ if(c){MC=c.dataset.c;MZ=null;detail();setFoto()}else if(z){MZ=MZ===z.dataset.z?null:z.dataset.z;detail()}
  else if(p){var t=p.dataset.t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Info produk disalin")},function(){toast("Salin manual: "+t)})}});
 $("tgl").textContent=TGL_DATA;
 $("q").addEventListener("input",function(e){S.q=e.target.value;S.n=48;render()});
@@ -221,7 +237,7 @@ $("sub1").textContent=D.length+" produk. Cek warna dan ukuran yang tersedia sebe
 (function(){var o="",R=function(a){var x=Math.sin(a*127.1)*43758.5;return x-Math.floor(x)};
  [[560,250,1],[250,430,.55]].forEach(function(p,pi){for(var k=1;k<=11;k++){var pts=[],r0=k*(pi?20:26);for(var a=0;a<=96;a++){var t=a/96*Math.PI*2,r=r0*(1+.16*Math.sin(3*t+k*.13+pi)+.09*Math.sin(5*t+pi*2+k*.07)+.05*Math.sin(8*t));pts.push((p[0]+Math.cos(t)*r*1.25).toFixed(1)+","+(p[1]+Math.sin(t)*r).toFixed(1))}
  o+='<path d="M'+pts.join("L")+'Z" stroke="'+(k%4===0?"#ff6a1a":"#6fb3a6")+'" stroke-opacity="'+(k%4===0?.75:.28)+'" stroke-width="'+(k%4===0?1.6:1)+'"/>'}});$("kt").innerHTML=o})();
-function pasang(J){var B=J.base,I=J.items||{},n=0;D.forEach(function(m){var k=slug(m.n),e=I[k]||I[k.replace(/-e$/,"")];if(!e)return;n++;m.f=B+e.i;m.u="https://www.eigeradventure.com/d/"+e.s;if(e.p)m.p=e.p});if(n){render();chips()}}
+function pasang(J){var B=J.base,I=J.items||{},n=0;D.forEach(function(m){var k=slug(m.n),e=I[k]||I[k.replace(/-e$/,"")];if(!e)return;n++;m.f=B+e.i;m.u="https://www.eigeradventure.com/d/"+e.s;if(e.p&&!m.d)m.p=e.p});if(n){render();chips()}}
 fetch(DATA_FOTO).then(function(r){return r.ok?r.json():null}).then(function(J){if(J)pasang(J)}).catch(function(){});
 if(PM_ON&&npm()){var pb=$("pbn");pb.className="pbn on";pb.innerHTML='<button type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span>'+PINFO.t+'<small>'+npm()+' produk ready di toko, sampai '+PINFO.l+'. Ketuk untuk lihat.</small></span></button>';pb.firstChild.onclick=function(){S.c="PROMO";S.l="ALL";S.s="ALL";S.n=48;chips();opts();render();window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"})}}
 chips();opts();render();
