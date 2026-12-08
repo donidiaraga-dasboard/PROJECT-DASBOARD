@@ -214,7 +214,6 @@ function detail(){var m=M,cs=warna(m),rows=sizesOf(MC),sel=MZ&&rows.filter(funct
  h+='<div class="ac">';
  if(WA_NO)h+='<a class="btn wa" href="https://wa.me/'+WA_NO+'?text='+encodeURIComponent(tx)+'" target="_blank" rel="noopener">Tanya via WhatsApp</a>';
  else h+='<button class="btn cp" id="cpy" data-t="'+esc(tx)+'">Salin info produk</button>';
- if(m.u)h+='<a class="btn ln" href="'+esc(m.u)+'" target="_blank" rel="noopener">Lihat di eigeradventure.com</a>';
  h+='<p class="nt">Data ketersediaan per '+esc(TGL_DATA)+'. Titik oranye menandai stok terbatas. Warna asli bisa berbeda tipis dari foto.</p></div>';
  $("dd").innerHTML=h}
 function toast(t){var e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1800)}
