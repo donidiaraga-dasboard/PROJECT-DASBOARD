@@ -199,10 +199,10 @@ function petaWarna(m,api){var out={},used={},codes=warna(m);
  if(rest.length===1&&left.length===1)out[rest[0]]=left[0];
  return out}
 function muatWarna(m){if(!m.u)return;var slug=m.u.split("/d/")[1];if(!slug)return;if(CI[slug]){m.ci=CI[slug];return}
- fetch("https://api.eigeradventure.com/api/v1/app/products/"+slug+"/variant-images").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.data)return;var seen={},api=[];j.data.forEach(function(x){var a=x.attributes||{},c=a.color||{},u=a.imageWeb||a.image;if(!u||!c.name||seen[c.name])return;seen[c.name]=1;api.push({n:c.name,h:c.value,u:u})});
-  var pm=petaWarna(m,api),ci={};Object.keys(pm).forEach(function(k){ci[k]=pm[k].u});CI[slug]=ci;m.ci=ci;if(M===m)setFoto()}).catch(function(){})}
+ fetch("https://api.eigeradventure.com/api/v1/app/products/"+slug+"/variant-images").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.data){if(M===m)setFoto();return}var seen={},api=[];j.data.forEach(function(x){var a=x.attributes||{},c=a.color||{},u=a.imageWeb||a.image;if(!u||!c.name||seen[c.name])return;seen[c.name]=1;api.push({n:c.name,h:c.value,u:u})});
+  var pm=petaWarna(m,api),ci={};Object.keys(pm).forEach(function(k){ci[k]=pm[k].u});CI[slug]=ci;m.ci=ci;if(M===m)setFoto()}).catch(function(){if(M===m)setFoto()})}
 function setFoto(){var u=(M.ci&&M.ci[MC])||M.f;var e=$("dim");e.classList.remove("ok");e.innerHTML=fb(M.c)+(u?'<img referrerpolicy="no-referrer" alt="'+esc(ttl(M.n))+'" src="'+esc(u)+'" onload="this.parentNode.classList.add(\'ok\')" onerror="this.remove()">':"")}
-function buka(i){M=D[i];var cs=warna(M);MC=cs[0]||"";MZ=null;$("dim").innerHTML=foto(M,1);detail();muatWarna(M);if(M.ci)setFoto();var d=$("dlg");d.showModal();d.scrollTop=0;$("dd").scrollTop=0;d.querySelector(".dg").scrollTop=0}
+function buka(i){M=D[i];var cs=warna(M);MC=cs[0]||"";MZ=null;var _sl=M.u&&M.u.split("/d/")[1];if(_sl&&!CI[_sl]){$("dim").classList.remove("ok");$("dim").innerHTML=fb(M.c);var _m=M;setTimeout(function(){if(M===_m&&!$("dim").querySelector("img"))setFoto()},4500)}else $("dim").innerHTML=foto(M,1);detail();muatWarna(M);if(M.ci)setFoto();var d=$("dlg");d.showModal();d.scrollTop=0;$("dd").scrollTop=0;d.querySelector(".dg").scrollTop=0}
 function detail(){var m=M,cs=warna(m),rows=sizesOf(MC),sel=MZ&&rows.filter(function(v){return v[1]===MZ})[0],lim=sel?sel[2]===1:rows.every(function(v){return v[2]===1});
  var nos=rows.length===1&&(rows[0][1]==="NOS"||!rows[0][1]);
  var pilih=ttl(m.n)+(cs.length>1||MC?" warna "+wn(MC):"")+(sel&&!nos?" ukuran "+sel[1]:"");
