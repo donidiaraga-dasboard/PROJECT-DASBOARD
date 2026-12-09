@@ -1514,7 +1514,7 @@ async function load(){
     let raw = r, dsrAda = false;
     if (d && Array.isArray(d.hari) && (d.hari.length || !isDemo)){ raw = gabungDsr(r, d.hari); dsrAda = true; }
     else if (!isDemo) throw new Error((d && d.error) || "Data DSR tidak bisa dibaca");
-    state.raw = raw; state.cur = buildModel(raw); state.dsr = (d && Array.isArray(d.hari)) ? d.hari : []; state.promoRows = (d && Array.isArray(d.kategori)) ? d.kategori.filter(x => String(x[1]).indexOf("PROMO:") === 0).map(x => [String(x[0]), String(x[1]).slice(6), numv(x[2]), numv(x[3])]) : []; pilihBulan();
+    state.raw = raw; state.cur = buildModel(raw); state.dsr = (d && Array.isArray(d.hari)) ? d.hari : []; state.promoRows = (d && Array.isArray(d.kategori)) ? d.kategori.filter(x => String(x[1]).indexOf("PROMO:") === 0).map(x => [String(x[0]), String(x[1]).slice(6), numv(x[2]), numv(x[3])]).filter(x => !/shopping\s*bag/i.test(x[1])) : []; pilihBulan();
     $("tUpd").textContent = "Diperbarui " + new Date().toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
     setStatus(isDemo ? "demo" : "ok", isDemo ? "Data contoh" : "Live");
   } catch (e) {
@@ -1655,7 +1655,7 @@ function agregasiDsr(aoa){
     }
     if (cPn >= 0){
       const pn = String(r[cPn] == null ? "" : r[cPn]).replace(/\s+/g, " ").trim().slice(0, 70);
-      if (pn && pn !== "-"){
+      if (pn && pn !== "-" && !/shopping\s*bag/i.test(pn)){
         const pv = numv(r[c.promo]) + (cCv >= 0 ? numv(r[cCv]) : 0);
         if (pv > 0){ const pk = tg + "|" + pn, pe = prg[pk] || (prg[pk] = {t:tg, n:pn, inv:new Set(), v:0}); pe.inv.add(String(r[c.inv])); pe.v += pv; }
       }
