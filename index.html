@@ -1684,7 +1684,30 @@ function muatXlsx(){
   });
 }
 
-const dsr = {data:null};
+const dsr = {data:null, raw:null};
+function mentahDsr(aoa){
+  let h = -1;
+  for (let i = 0; i < Math.min(aoa.length, 40); i++) if (aoa[i] && String(aoa[i][0]).trim() === "Order No"){ h = i; break; }
+  if (h < 0) return null;
+  const head = aoa[h].map(x => String(x == null ? "" : x).trim()), n = head.indexOf("Customer Name") + 1;
+  if (n < 20) return null;
+  const rows = [];
+  for (let i = h + 1; i < aoa.length; i++){
+    const r = aoa[i]; if (!r || r[0] == null || r[0] === "") continue;
+    const o = []; for (let j = 0; j < n; j++){ const v = r[j]; o.push(v == null ? "" : (v instanceof Date ? v.toISOString().slice(0, 19).replace("T", " ") : v)); }
+    rows.push(o);
+  }
+  return {n, head:head.slice(0, n), rows};
+}
+async function kirimSheetDsr(){
+  if (!dsr.raw || !dsr.raw.rows.length) return "";
+  const s = readSess(); if (!s) return "";
+  try {
+    const r = await api({aksi:"dsr_sheet", token:s.token, head:dsr.raw.head, rows:dsr.raw.rows});
+    if (r && r.ok) return " Tab 7_ITEM DSR REPORT_ terisi " + nf0(r.baris) + " baris" + (r.file ? " (file " + r.file + ")" : "") + ".";
+    return " Tab 7_ITEM DSR REPORT_ belum terisi: " + ((r && r.error) || "server belum mendukung, perbarui kode Apps Script") + ".";
+  } catch (e) { return " Tab 7_ITEM DSR REPORT_ belum terisi: " + e.message + "."; }
+}
 function dsrErr(msg){ const e = $("dsrErr"); e.hidden = !msg; e.textContent = msg || ""; }
 
 async function bacaFile(file){
@@ -1700,7 +1723,7 @@ async function bacaFile(file){
     const r = agregasiDsr(aoa);
     dyHitung(aoa);
     if (r.error) throw new Error(r.error);
-    dsr.data = r; $("dsrNama").textContent = file.name; tampilDsr(r);
+    dsr.raw = mentahDsr(aoa); dsr.data = r; $("dsrNama").textContent = file.name; tampilDsr(r);
   } catch (e) { dsrErr(e.message || "Gagal membaca file."); }
   finally { $("dz").classList.remove("busy"); $("dzTxt").textContent = "Pilih file atau seret ke sini"; $("dsrFile").value = ""; }
 }
@@ -1742,6 +1765,7 @@ async function kirimDsr(){
     if (!r || !r.ok) throw new Error((r && r.error) || "Gagal menyimpan.");
     m.className = "okbox"; m.textContent = "Tersimpan: " + nf0(r.hari) + " hari dan " + nf0(r.kategori) + " baris kategori. Buka menu Bulanan untuk melihat ringkasannya.";
     state.busy = false; load(); raMuatTarget();
+    kirimSheetDsr().then(t => { if (t) m.textContent += t; });
   } catch (e) { m.className = "mut neg"; m.textContent = "Gagal menyimpan: " + e.message; b.disabled = false; }
 }
 
@@ -2557,6 +2581,7 @@ async function dyKirim(){
     if (r && r.error === "unauthorized"){ clearSess(); showLogin("Sesi berakhir. Silakan masuk lagi."); return; }
     if (!r || !r.ok) throw new Error((r && r.error) || "Gagal mengisi sheet.");
     m.className = "okbox"; m.textContent = "Terisi: " + r.tanggal.length + " hari ke file " + r.file + ".";
+    kirimSheetDsr().then(t => { if (t) m.textContent += t; });
     let html = "";
     if (r.dilewati && r.dilewati.length) html += `<div class="df">Dilewati karena di luar 31 baris tanggal pada file DAILY: ${esc(r.dilewati.join(", "))}.</div>`;
     if (r.orangTanpaBlok && r.orangTanpaBlok.length) html += `<div class="df">Tidak ada blok di tab 8_RUMUS untuk: ${esc(r.orangTanpaBlok.join(", "))}.</div>`;
