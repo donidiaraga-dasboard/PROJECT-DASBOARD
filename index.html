@@ -2525,7 +2525,7 @@ function dyHitung(aoa){
     const q = numv(r[c.qty]), g = numv(r[c.gross]), iv = String(r[c.inv]);
     const nm = String(r[c.org] == null ? "" : r[c.org]).replace(/\s+/g, " ").trim().toUpperCase();
     d.qty += q; d.bruto += g; d.disc += numv(r[c.disc]); d.kup += numv(r[c.kup]);
-    if (String(r[c.tipe]).trim() === "Endless Aisle"){ d.eaQ += q; d.eaS += g; }
+    if (String(r[c.tipe]).trim() === "Endless Aisle"){ d.eaI = d.eaI || {}; d.eaI[iv] = 1; d.eaQ = Object.keys(d.eaI).length; d.eaS += g; }
     if (r[c.kode] != null && String(r[c.kode]).trim() !== "") d.ecS += g;
     const o = nm ? (d.org[nm] || (d.org[nm] = [0, 0, 0])) : null;
     if (o){ o[0] += g; o[1] += q; }
