@@ -1644,7 +1644,7 @@ function agregasiDsr(aoa){
   for (let i = h + 1; i < aoa.length; i++){
     const r = aoa[i]; if (!r) continue;
     const tg = tglIso(r[c.tgl]); if (!tg) continue;
-    if (/paper\s*bag/i.test(String(r[c.sku] || "")) && numv(r[c.harga]) <= 5000){ dikecualikan++; continue; }
+    if (((/paper\s*bag/i.test(String(r[c.sku] || "")) && numv(r[c.harga]) <= 5000) || /packing\s*wab/i.test(String(r[c.sku] || "")))){ dikecualikan++; continue; }
     baris++;
     const d = hari[tg] || (hari[tg] = {inv:new Set(), qty:0, bruto:0, promo:0, net:0});
     d.inv.add(String(r[c.inv])); d.qty += numv(r[c.qty]); d.bruto += numv(r[c.gross]); d.promo += numv(r[c.promo]); d.net += numv(r[c.net]);
@@ -2544,12 +2544,12 @@ function dyHitung(aoa){
   for (let i = h + 1; i < aoa.length; i++){
     const r = aoa[i]; if (!r) continue;
     const t = tglIso(r[c.tgl]); if (!t) continue;
-    if (/paper\s*bag/i.test(String(r[c.sku] || "")) && numv(r[c.harga]) <= 5000) continue;
+    if (((/paper\s*bag/i.test(String(r[c.sku] || "")) && numv(r[c.harga]) <= 5000) || /packing\s*wab/i.test(String(r[c.sku] || "")))) continue;
     const d = H[t] || (H[t] = {t, qty:0, bruto:0, disc:0, kup:0, inv:{}, trx:[0, 0, 0, 0], eaQ:0, eaS:0, ecS:0, org:{}});
     const q = numv(r[c.qty]), g = numv(r[c.gross]), iv = String(r[c.inv]);
     const nm = String(r[c.org] == null ? "" : r[c.org]).replace(/\s+/g, " ").trim().toUpperCase();
     d.qty += q; d.bruto += g; d.disc += numv(r[c.disc]); d.kup += numv(r[c.kup]);
-    if (String(r[c.tipe]).trim() === "Endless Aisle"){ d.eaI = d.eaI || {}; d.eaI[iv] = 1; d.eaQ = Object.keys(d.eaI).length; d.eaS += g; }
+    if (String(r[c.tipe]).trim() === "Endless Aisle"){ d.eaQ += q; d.eaS += g; }
     if (r[c.kode] != null && String(r[c.kode]).trim() !== "") d.ecS += g;
     const o = nm ? (d.org[nm] || (d.org[nm] = [0, 0, 0])) : null;
     if (o){ o[0] += g; o[1] += q; }
