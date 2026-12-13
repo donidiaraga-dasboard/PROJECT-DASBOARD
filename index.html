@@ -1692,23 +1692,32 @@ function mentahDsr(aoa){
   if (h < 0) return null;
   const head = aoa[h].map(x => String(x == null ? "" : x).trim()), n = head.indexOf("Customer Name") + 1;
   if (n < 20) return null;
-  const rows = [], iQ = head.indexOf("Quantity"), iN = head.indexOf("Sku Name");
+  const rows = [], asli = [], iQ = head.indexOf("Quantity"), iN = head.indexOf("Sku Name");
   for (let i = h + 1; i < aoa.length; i++){
     const r = aoa[i]; if (!r || r[0] == null || r[0] === "") continue;
     const o = []; for (let j = 0; j < n; j++){ const v = r[j]; o.push(v == null ? "" : (v instanceof Date ? v.toISOString().slice(0, 19).replace("T", " ") : v)); }
+    asli.push(o.slice());
     if (iQ >= 0 && iN >= 0 && /voucher/i.test(String(o[iN]))) o[iQ] = 0;
     rows.push(o);
   }
-  return {n, head:head.slice(0, n), rows};
+  return {n, head:head.slice(0, n), rows, asli};
+}
+async function kirimDriveDsr(s){
+  try {
+    const r = await api({aksi:"dsr_drive", token:s.token, head:dsr.raw.head, rows:dsr.raw.asli});
+    if (r && r.ok) return " Tersimpan di Drive: " + r.nama + ".";
+    return " Belum tersimpan di Drive: " + ((r && r.error) || "perbarui kode Apps Script") + ".";
+  } catch (e) { return " Belum tersimpan di Drive: " + e.message + "."; }
 }
 async function kirimSheetDsr(){
   if (!dsr.raw || !dsr.raw.rows.length) return "";
   const s = readSess(); if (!s) return "";
+  const dv = kirimDriveDsr(s);
   try {
     const r = await api({aksi:"dsr_sheet", token:s.token, head:dsr.raw.head, rows:dsr.raw.rows});
-    if (r && r.ok) return " Tab 7_ITEM DSR REPORT_ terisi " + nf0(r.baris) + " baris" + (r.file ? " (file " + r.file + ")" : "") + ".";
-    return " Tab 7_ITEM DSR REPORT_ belum terisi: " + ((r && r.error) || "server belum mendukung, perbarui kode Apps Script") + ".";
-  } catch (e) { return " Tab 7_ITEM DSR REPORT_ belum terisi: " + e.message + "."; }
+    if (r && r.ok) return " Tab 7_ITEM DSR REPORT_ terisi " + nf0(r.baris) + " baris" + (r.file ? " (file " + r.file + ")" : "") + "." + await dv;
+    return " Tab 7_ITEM DSR REPORT_ belum terisi: " + ((r && r.error) || "server belum mendukung, perbarui kode Apps Script") + "." + await dv;
+  } catch (e) { return " Tab 7_ITEM DSR REPORT_ belum terisi: " + e.message + "." + await dv; }
 }
 function dsrErr(msg){ const e = $("dsrErr"); e.hidden = !msg; e.textContent = msg || ""; }
 
