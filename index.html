@@ -1063,10 +1063,6 @@ header.top .hbar{max-width:none}
       <h3 id="arT1">Artikel terlaris</h3><p class="sub">Klik baris untuk melihat varian warna dan ukuran beserta stok saat ini</p>
       <div class="ar-rk" id="arRank"></div>
     </section>
-    <section class="card cp-sec ar-sec" id="arDay">
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div><h3 style="margin:0">Artikel terlaris per hari</h3><p class="sub" id="arDaySub" style="margin:4px 0 0"></p></div><div class="sp" style="flex:1"></div><select id="arDaySel" aria-label="Pilih tanggal" style="height:40px;border-radius:12px;border:1px solid #d5dcec;padding:0 12px;font-weight:700"></select></div>
-      <div class="ar-tw" style="margin-top:12px"><table class="ar-t" id="arDayT"></table></div>
-    </section>
     <section class="card cp-sec ar-sec">
       <h3>Juara tiap bulan</h3><p class="sub">Tiga artikel teratas per bulan. Klik kartu untuk membuka bulan itu</p>
       <div class="ar-grid" id="arMon"></div>
@@ -2412,25 +2408,7 @@ function arVar(m){
   if (!m[6].length) return '<div class="ar-det">Detail varian hanya tersedia untuk artikel dengan penjualan atau stok besar.</div>';
   return '<div class="ar-det"><table class="ar-vt"><tr><th>Warna, ukuran</th><th>Terjual 2026</th><th>Stok</th></tr>' + m[6].map(v => '<tr class="' + (v[1] > 0 && v[2] === 0 ? "z" : "") + '"><td>' + arE(v[0]) + '</td><td>' + v[1] + '</td><td>' + (v[1] > 0 && v[2] === 0 ? "habis" : v[2]) + '</td></tr>').join("") + '</table></div>';
 }
-const arDS = {v:""};
-function renderArDay(){
-  const rows = state.artRows || [], sel = $("arDaySel"), T = $("arDayT"), sub = $("arDaySub");
-  if (!rows.length){ sel.innerHTML = ""; sub.textContent = "Belum ada data harian. Upload Item DSR lalu klik Simpan ke spreadsheet."; T.innerHTML = ""; return; }
-  const dts = Array.from(new Set(rows.map(r => r[0]))).sort().reverse(), bl = dts[0].slice(0, 7), mdt = dts.filter(d => d.slice(0, 7) === bl), aw = mdt[mdt.length - 1], ak = mdt[0];
-  const tg = d => +d.slice(8, 10) + " " + AR_BLN[+d.slice(5, 7) - 1].slice(0, 3);
-  const opts = [["range", "Sejak awal bulan (" + tg(aw) + " sampai " + tg(ak) + ")"]].concat(dts.map(d => [d, tg(d) + " " + d.slice(0, 4)]));
-  const cur = opts.some(o => o[0] === arDS.v) ? arDS.v : dts[0];
-  sel.innerHTML = opts.map(o => '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>").join("");
-  const use = cur === "range" ? rows.filter(r => r[0].slice(0, 7) === bl) : rows.filter(r => r[0] === cur), A = {};
-  use.forEach(r => { const a = A[r[1]] || (A[r[1]] = {n:r[1], k:r[3] || r[2], q:0, g:0}); a.q += r[4]; a.g += r[5]; });
-  const L = Object.keys(A).map(k => A[k]).sort((a, b) => arS.met === "q" ? (b.q - a.q || b.g - a.g) : (b.g - a.g || b.q - a.q)).slice(0, 15);
-  const tq = L.length ? Object.keys(A).reduce((t, k) => t + A[k].q, 0) : 0, tr = Object.keys(A).reduce((t, k) => t + A[k].g, 0);
-  sub.textContent = (cur === "range" ? "Total dari " + tg(aw) + " sampai " + tg(ak) : "Tanggal " + tg(cur)) + ": " + nf0(tq) + " pcs, " + rp(tr) + ". Urut berdasarkan " + (arS.met === "q" ? "qty" : "rupiah") + ".";
-  T.innerHTML = "<thead><tr><th>#</th><th>Artikel</th><th>Kategori</th><th>Qty</th><th>Rupiah</th></tr></thead><tbody>" + (L.length ? L.map((a, i) => "<tr><td>" + (i + 1) + "</td><td><b>" + arE(a.n) + "</b></td><td>" + arE(a.k) + "</td><td>" + nf0(a.q) + "</td><td>" + rp(a.g) + "</td></tr>").join("") : '<tr><td colspan="5">Tidak ada penjualan.</td></tr>') + "</tbody>";
-}
-$("arDaySel").addEventListener("change", e => { arDS.v = e.target.value; renderArDay(); });
 function renderAr(){
-  renderArDay();
   $("arSt").innerHTML = "Stok per <b>" + arE(AR_STOK) + "</b>, sumber: " + arE(arX.src) + (arX.err ? '<br><span class="er">Pembacaan stok belum berhasil (' + arE(arX.err) + "). Dashboard memakai data terakhir yang ada.</span>" : "");
   if (!arX.tried){ arAuto(); }
   const mi = arS.m === "all" ? "all" : +arS.m, mt = arS.met === "q" ? arQ : arB, sel = $("arBln");
