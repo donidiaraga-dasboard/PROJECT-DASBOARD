@@ -1647,11 +1647,12 @@ function agregasiDsr(aoa){
     if ((numv(r[c.harga]) === 3000 || numv(r[c.harga]) === 5000 || /(paper\s*bag|packing\s*wab|shopping\s*bag)/i.test(String(r[c.sku] || "")))){ dikecualikan++; continue; }
     baris++;
     const d = hari[tg] || (hari[tg] = {inv:new Set(), qty:0, bruto:0, promo:0, net:0});
-    d.inv.add(String(r[c.inv])); d.qty += numv(r[c.qty]); d.bruto += numv(r[c.gross]); d.promo += numv(r[c.promo]); d.net += numv(r[c.net]);
+    const qv = /voucher/i.test(String(r[c.sku] || "")) ? 0 : numv(r[c.qty]);
+    d.inv.add(String(r[c.inv])); d.qty += qv; d.bruto += numv(r[c.gross]); d.promo += numv(r[c.promo]); d.net += numv(r[c.net]);
     if (cRa >= 0){
       const rn = String(r[cRa] == null ? "" : r[cRa]).replace(/\s+/g, " ").trim().toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase());
       if (rn){ const mk = tg.slice(0, 7), mo = raM[mk] || (raM[mk] = {}), e = mo[rn] || (mo[rn] = {inv:{}, b:0, p:0, q:0});
-        const iv = String(r[c.inv]); e.inv[iv] = (e.inv[iv] || 0) + numv(r[c.qty]); e.b += numv(r[c.gross]); e.p += numv(r[c.promo]); e.q += numv(r[c.qty]); }
+        const iv = String(r[c.inv]); e.inv[iv] = (e.inv[iv] || 0) + qv; e.b += numv(r[c.gross]); e.p += numv(r[c.promo]); e.q += qv; }
     }
     if (cPn >= 0){
       const pn = String(r[cPn] == null ? "" : r[cPn]).replace(/\s+/g, " ").trim().slice(0, 70);
@@ -1691,10 +1692,11 @@ function mentahDsr(aoa){
   if (h < 0) return null;
   const head = aoa[h].map(x => String(x == null ? "" : x).trim()), n = head.indexOf("Customer Name") + 1;
   if (n < 20) return null;
-  const rows = [];
+  const rows = [], iQ = head.indexOf("Quantity"), iN = head.indexOf("Sku Name");
   for (let i = h + 1; i < aoa.length; i++){
     const r = aoa[i]; if (!r || r[0] == null || r[0] === "") continue;
     const o = []; for (let j = 0; j < n; j++){ const v = r[j]; o.push(v == null ? "" : (v instanceof Date ? v.toISOString().slice(0, 19).replace("T", " ") : v)); }
+    if (iQ >= 0 && iN >= 0 && /voucher/i.test(String(o[iN]))) o[iQ] = 0;
     rows.push(o);
   }
   return {n, head:head.slice(0, n), rows};
@@ -2251,7 +2253,7 @@ function renderRa(){
     const dv = tu && a.upt != null ? a.upt / tu - 1 : null;
     return `<tr><td>${esc(a.n)}</td><td>${nf0(a.struk)}</td><td>${nf0(a.qty)}</td><td><b>${a.upt == null ? "-" : nf2(a.upt)}</b></td><td>${a.atv ? "Rp " + nf0(a.atv / 1000) + " rb" : "-"}</td><td>${rp(a.bruto)}</td><td>${dv == null ? "-" : Math.abs(dv) < .02 ? `<span class="cp-g n">≈ setara</span>` : cpGr(dv)}</td><td>${isFinite(tg) && tg > 0 && a.upt != null ? `<span class="cp-g ${a.upt >= tg ? "u" : "d"}">${a.upt >= tg ? "Tercapai" : "-" + nf2(tg - a.upt)}</span>` : "-"}</td><td>${T.b ? nf1(a.bruto / T.b * 100) + "%" : "-"}</td>${tgOn ? (a.tgt ? `<td>${rp(a.tgt)}</td><td><span class="cp-g ${a.bruto >= a.tgt ? "u" : "d"}">${nf0(a.bruto / a.tgt * 100)}%</span></td>` : "<td>-</td><td>-</td>") : ""}</tr>`;
   }).join("") + `<tr class="tot"><td>Tim</td><td>${nf0(T.s)}</td><td>${nf0(T.q)}</td><td>${tu == null ? "-" : nf2(tu)}</td><td>${ta ? "Rp " + nf0(ta / 1000) + " rb" : "-"}</td><td>${rp(T.b)}</td><td></td><td>${isFinite(tg) && tg > 0 && tu != null ? `<span class="cp-g ${tu >= tg ? "u" : "d"}">${tu >= tg ? "Tercapai" : "-" + nf2(tg - tu)}</span>` : ""}</td><td>100%</td>${tgOn ? (TT > 0 ? `<td>${rp(TT)}</td><td><span class="cp-g ${T.b >= TT ? "u" : "d"}">${nf0(T.b / TT * 100)}%</span></td>` : "<td></td><td></td>") : ""}</tr></tbody>`;
-  $("raNote").textContent = "Paper bag Rp 3.000 dan Rp 5.000 tidak dihitung. UPT = qty dibagi struk. Struk dihitung per RA yang melayani transaksi. " + (raS.adj ? "Transaksi 30 qty ke atas (borongan) dikeluarkan dari UPT supaya penilaian adil; bruto, qty, dan struk di tabel tetap utuh." : "");
+  $("raNote").textContent = "Paper bag Rp 3.000 dan Rp 5.000 tidak dihitung, qty voucher tidak masuk UPT. UPT = qty dibagi struk. Struk dihitung per RA yang melayani transaksi. " + (raS.adj ? "Transaksi 30 qty ke atas (borongan) dikeluarkan dari UPT supaya penilaian adil; bruto, qty, dan struk di tabel tetap utuh." : "");
   if (tgOn) $("raNote").textContent += " Target sales per RA diambil dari tab 6_TARGET INDIVIDU_ (offline + endless aisle). " + (dariSheet ? "Realisasi, struk, qty, UPT, dan ATV bulan ini diambil langsung dari tab 8_RUMUS (akumulasi sejak awal bulan)." : "Realisasi memakai bruto Item DSR yang sudah diunggah, tanpa paper bag.");
   /* tren */
   const tr = ms.map(m => ({m, L:raAgg([m], raS.adj)})), names = Array.from(new Set([].concat(...tr.map(x => x.L.map(a => a.n))))).sort();
@@ -2546,7 +2548,7 @@ function dyHitung(aoa){
     const t = tglIso(r[c.tgl]); if (!t) continue;
     if ((numv(r[c.harga]) === 3000 || numv(r[c.harga]) === 5000 || /(paper\s*bag|packing\s*wab|shopping\s*bag)/i.test(String(r[c.sku] || "")))) continue;
     const d = H[t] || (H[t] = {t, qty:0, bruto:0, disc:0, kup:0, inv:{}, trx:[0, 0, 0, 0], eaQ:0, eaS:0, ecS:0, org:{}});
-    const q = numv(r[c.qty]), g = numv(r[c.gross]), iv = String(r[c.inv]);
+    const q = /voucher/i.test(String(r[c.sku] || "")) ? 0 : numv(r[c.qty]), g = numv(r[c.gross]), iv = String(r[c.inv]);
     const nm = String(r[c.org] == null ? "" : r[c.org]).replace(/\s+/g, " ").trim().toUpperCase();
     d.qty += q; d.bruto += g; d.disc += numv(r[c.disc]); d.kup += numv(r[c.kup]);
     if (String(r[c.tipe]).trim() === "Endless Aisle"){ d.eaQ += q; d.eaS += g; }
