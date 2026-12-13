@@ -1514,7 +1514,7 @@ async function load(){
     let raw = r, dsrAda = false;
     if (d && Array.isArray(d.hari) && (d.hari.length || !isDemo)){ raw = gabungDsr(r, d.hari); dsrAda = true; }
     else if (!isDemo) throw new Error((d && d.error) || "Data DSR tidak bisa dibaca");
-    state.raw = raw; state.cur = buildModel(raw); state.dsr = (d && Array.isArray(d.hari)) ? d.hari : []; state.promoRows = (d && Array.isArray(d.kategori)) ? d.kategori.filter(x => String(x[1]).indexOf("PROMO:") === 0).map(x => [String(x[0]), String(x[1]).slice(6), numv(x[2]), numv(x[3])]).filter(x => !/shopping\s*bag/i.test(x[1])) : []; pilihBulan();
+    state.raw = raw; state.cur = buildModel(raw); state.dsr = (d && Array.isArray(d.hari)) ? d.hari : []; state.promoRows = (d && Array.isArray(d.kategori)) ? d.kategori.filter(x => String(x[1]).indexOf("PROMO:") === 0).map(x => [String(x[0]), String(x[1]).slice(6), numv(x[2]), numv(x[3])]).filter(x => !/shopping\s*bag/i.test(x[1])) : []; state.artRows = (d && Array.isArray(d.kategori)) ? d.kategori.filter(x => String(x[1]).indexOf("ART:") === 0).map(x => { const p = String(x[1]).slice(4).split("|"); return [String(x[0]).slice(0, 10), p[0], p[1] || "", p[2] || "", numv(x[2]), numv(x[3])]; }) : []; try { arPick(); if (!$("pgAr").hidden) renderAr(); } catch (e) {} pilihBulan();
     $("tUpd").textContent = "Diperbarui " + new Date().toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
     setStatus(isDemo ? "demo" : "ok", isDemo ? "Data contoh" : "Live");
   } catch (e) {
@@ -1640,7 +1640,7 @@ function agregasiDsr(aoa){
   const miss = Object.keys(c).filter(k => c[k] < 0);
   if (miss.length) return {error:"Kolom tidak ditemukan di file: " + miss.join(", ")};
   const cPn = head.indexOf("Promotion Name"), cCv = head.indexOf("Coupon Value"), prg = {};
-  const hari = {}, kat = {}, raM = {}, cRa = head.indexOf("Sales Person"); let baris = 0, dikecualikan = 0;
+  const hari = {}, kat = {}, raM = {}, art = {}, cRa = head.indexOf("Sales Person"), cL3 = head.indexOf("Category Lv.3"), cL4 = head.indexOf("Category Lv.4"); let baris = 0, dikecualikan = 0;
   for (let i = h + 1; i < aoa.length; i++){
     const r = aoa[i]; if (!r) continue;
     const tg = tglIso(r[c.tgl]); if (!tg) continue;
@@ -1648,6 +1648,10 @@ function agregasiDsr(aoa){
     baris++;
     const d = hari[tg] || (hari[tg] = {inv:new Set(), qty:0, bruto:0, promo:0, net:0});
     const qv = /voucher/i.test(String(r[c.sku] || "")) ? 0 : numv(r[c.qty]);
+    if (cL3 >= 0 && qv > 0 && AR_OK.indexOf(String(r[cL3])) >= 0 && !/PAPER BAG|VOUCHER|FREE GIFT|PACKING|STUFFING|HANGER|SHOPPING/i.test(String(r[c.sku] || ""))){
+      const md = String(r[c.sku] || "").split(",")[0].trim().slice(0, 60);
+      if (md){ const ak = tg + "|" + md + "|" + r[cL3] + "|" + (cL4 >= 0 ? r[cL4] : ""), ae = art[ak] || (art[ak] = {t:tg, n:md + "|" + r[cL3] + "|" + (cL4 >= 0 ? r[cL4] : ""), q:0, g:0}); ae.q += qv; ae.g += numv(r[c.gross]); }
+    }
     d.inv.add(String(r[c.inv])); d.qty += qv; d.bruto += numv(r[c.gross]); d.promo += numv(r[c.promo]); d.net += numv(r[c.net]);
     if (cRa >= 0){
       const rn = String(r[cRa] == null ? "" : r[cRa]).replace(/\s+/g, " ").trim().toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase());
@@ -1671,7 +1675,7 @@ function agregasiDsr(aoa){
     baris, dikecualikan, dari:hs[0], sampai:hs[hs.length - 1],
     ra: Object.keys(raM).length ? Object.keys(raM).reduce((o, mk) => { o[mk] = Object.keys(raM[mk]).reduce((p, n) => { const e = raM[mk][n], iv = Object.keys(e.inv); p[n] = [iv.length, Math.round(e.q), Math.round(e.b), Math.round(e.p), Math.max.apply(null, iv.map(i => e.inv[i]))]; return p; }, {}); return o; }, {}) : null,
     hari: hs.map(t => { const d = hari[t]; return [t, d.inv.size, r2(d.qty), r2(d.bruto), r2(d.promo), r2(d.net)]; }),
-    kategori: Object.keys(kat).sort().map(k => { const e = kat[k]; return [e.t, e.k, r2(e.qty), r2(e.net)]; }).concat(Object.keys(prg).sort().map(k => { const e = prg[k]; return [e.t, "PROMO:" + e.n, e.inv.size, r2(e.v)]; }))
+    kategori: Object.keys(kat).sort().map(k => { const e = kat[k]; return [e.t, e.k, r2(e.qty), r2(e.net)]; }).concat(Object.keys(prg).sort().map(k => { const e = prg[k]; return [e.t, "PROMO:" + e.n, e.inv.size, r2(e.v)]; })).concat((() => { const ks = Object.keys(art), bl = ks.reduce((m, k) => art[k].t.slice(0, 7) > m ? art[k].t.slice(0, 7) : m, ""); return ks.filter(k => art[k].t.slice(0, 7) === bl).sort().map(k => { const e = art[k]; return [e.t, "ART:" + e.n, r2(e.q), r2(e.g)]; }); })())
   };
 }
 
@@ -1791,7 +1795,7 @@ async function loadBulan(){
     if (!r || !Array.isArray(r.hari)) throw new Error((r && r.error) || "Format data tidak dikenal");
     const hari = r.hari.map(x => [String(x[0]), numv(x[1]), numv(x[2]), numv(x[3]), numv(x[4]), numv(x[5])]).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x[0]));
     bl.list = perBulan(hari);
-    bl.kat = (r.kategori || []).map(x => [String(x[0]), String(x[1]), numv(x[2]), numv(x[3])]).filter(x => x[1].indexOf("PROMO:") !== 0);
+    bl.kat = (r.kategori || []).map(x => [String(x[0]), String(x[1]), numv(x[2]), numv(x[3])]).filter(x => x[1].indexOf("PROMO:") !== 0 && x[1].indexOf("ART:") !== 0);
     renderBulan(); blStatus(isDemo ? "demo" : "ok", isDemo ? "Data contoh" : "Live");
   } catch (e) { blStatus("err", "Gagal memuat"); $("blnWarn").hidden = false; $("blnWarn").textContent = "Gagal memuat data: " + e.message; }
 }
@@ -2299,6 +2303,18 @@ function arApply(rows){
   AR = M.filter(m => m[5] > 0 || m[3].some(x => x > 0));
 }
 function arManual(){ try { return JSON.parse(localStorage.getItem("arStok") || "null"); } catch(e){ return null; } }
+function arOver(src){
+  const add = (state.artRows || []).filter(r => r[0] > "2026-12-03");
+  if (!add.length) return src;
+  const M = src.map(m => { const c = m.slice(); c[3] = m[3].slice(); c[4] = m[4].slice(); return c; }), idx = {};
+  M.forEach(m => idx[m[0]] = m);
+  add.forEach(r => {
+    const mi = +r[0].slice(5, 7) - 1; let m = idx[r[1]];
+    if (!m){ m = idx[r[1]] = [r[1], r[2], r[3], Array(12).fill(0), Array(12).fill(0), 0, [], AR_LV2[r[1]] || ""]; M.push(m); }
+    m[3][mi] += r[4]; m[4][mi] += Math.round(r[5] / 1000);
+  });
+  return M;
+}
 function arPick(){
   const c = [], mn = arManual();
   if (arX.auto) c.push({t:arX.auto.t, rows:arX.auto.rows, src:"otomatis dari Drive: " + arX.auto.name});
@@ -2306,6 +2322,7 @@ function arPick(){
   c.sort((a, b) => b.t - a.t);
   if (c.length && c[0].t > arX.base){ arApply(c[0].rows); AR_STOK = arFt(c[0].t); arX.src = c[0].src; }
   else { AR = AR0; AR_STOK = "3 Des 2026 16:50"; arX.src = "bawaan dashboard (3 Des 2026 16:50)"; }
+  AR = arOver(AR);
 }
 async function arAuto(){
   const s = readSess(); if (!s) return;
