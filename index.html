@@ -2412,7 +2412,9 @@ function renderAr(){
   $("arSt").innerHTML = "Stok per <b>" + arE(AR_STOK) + "</b>, sumber: " + arE(arX.src) + (arX.err ? '<br><span class="er">Pembacaan stok belum berhasil (' + arE(arX.err) + "). Dashboard memakai data terakhir yang ada.</span>" : "");
   if (!arX.tried){ arAuto(); }
   const mi = arS.m === "all" ? "all" : +arS.m, mt = arS.met === "q" ? arQ : arB, sel = $("arBln");
-  if (!sel.options.length) sel.innerHTML = '<option value="all">Setahun (Jan sampai 3 Des)</option>' + AR_BLN.map((n, i) => '<option value="' + i + '">' + n + (i === 11 ? " (1 sampai 3 Des)" : "") + '</option>').join("");
+  const ld = (state.artRows || []).reduce((m, r) => r[0] > m ? r[0] : m, "2026-12-03"), dd = +ld.slice(8, 10), pv = sel.value;
+  const lbl = "Setahun (Jan sampai " + dd + " Des)";
+  if (!sel.options.length || sel.options[0].textContent !== lbl){ sel.innerHTML = '<option value="all">' + lbl + '</option>' + AR_BLN.map((n, i) => '<option value="' + i + '">' + n + (i === 11 ? " (1 sampai " + dd + " Des)" : "") + '</option>').join(""); if (pv) sel.value = pv; }
   sel.value = String(arS.m);
   [].forEach.call(document.querySelectorAll("#arMet button"), b => b.classList.toggle("on", b.dataset.m === arS.met));
   const lab = mi === "all" ? "2026" : AR_BLN[mi] + " 2026";
